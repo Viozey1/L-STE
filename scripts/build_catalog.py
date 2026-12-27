@@ -115,6 +115,14 @@ def group_cameras(products):
         if item["category"] != "Kamera":
             result[(item["category"], item["brand"].upper(), item["model"].upper())] = item
             continue
+        # Exclude zero/invalid megapixel cameras; catalog starts at 1 MP.
+        raw_mp = str(item.get("megapixels", "")).strip().lower().replace("mp", "").replace(",", ".")
+        try:
+            mp_value = float(raw_mp)
+        except (TypeError, ValueError):
+            continue
+        if mp_value < 1:
+            continue
         name = camera_group_name(item)
         if not name:
             continue
