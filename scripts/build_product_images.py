@@ -19,12 +19,12 @@ def token_present(text, model):
 
 class Images(HTMLParser):
     def __init__(self):
-        super().__init__(); self.candidates=[]
+        super().__init__(); self.candidates=[]; self.og=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="meta" and (a.get("property") in ("og:image","og:image:secure_url") or a.get("name")=="twitter:image"):
             v=a.get("content","")
-            if v:self.candidates.append(v)
+            if v:self.candidates.append(v); self.og.append(v)
         if tag=="img":
             v=a.get("src") or a.get("data-src") or a.get("data-original")
             if v:self.candidates.append(v)
@@ -71,7 +71,8 @@ def main():
         if not source.startswith("https://") or not model:
             missing+=1; continue
         try:
-            if source not in source_cache:
+            cache_key=source+'|'+norm(model)
+            if cache_key not in source_cache:
                 data,ctype,final=get(source)
                 page_text=""; candidates=[]
                 if "pdf" in ctype or data.startswith(b"%PDF"):
@@ -91,9 +92,11 @@ def main():
                     decoded=data.decode("utf-8","ignore")
                     page_text=re.sub(r"<[^>]+>"," ",decoded)
                     parser=Images(); parser.feed(decoded)
-                    candidates=[(urllib.request.urljoin(final,html.unescape(u)),"url") for u in parser.candidates]
-                source_cache[source]=(page_text,candidates)
-            page_text,candidates=source_cache[source]
+                    # Prefer the page's declared primary image. If absent, accept a lone image only.
+                    selected=parser.og[:1] if parser.og else (parser.candidates[:1] if len(parser.candidates)==1 else [])
+                    candidates=[(urllib.request.urljoin(final,html.unescape(u)),"url") for u in selected]
+                source_cache[cache_key]=(page_text,candidates)
+            page_text,candidates=source_cache[cache_key]
             if not token_present(page_text,model): raise ValueError("model not verified on source page")
             accepted=False
             for candidate,kind in candidates:
