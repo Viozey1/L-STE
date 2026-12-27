@@ -30,10 +30,6 @@ jobs:
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
       - name: Prepare actual offline CC0 catalog
         run: python3 scripts/build_catalog.py
-      - name: Fetch verified photos for grouped products
-        run: |
-          python3 -m pip install --disable-pip-version-check --quiet Pillow PyMuPDF
-          python3 scripts/build_product_images.py
       - name: Build release and lint
         run: gradle --no-daemon --no-build-cache :app:assembleRelease :app:lintRelease
       - name: Verify offline catalog is inside APK
@@ -45,7 +41,6 @@ jobs:
           with zipfile.ZipFile(apk) as z:
               rows = json.loads(z.read('assets/catalog_seed.json'))['items']
               accessories = json.loads(z.read('assets/catalog_accessories.json'))
-              photos = json.loads(z.read('assets/product_images.json'))
           cameras = [r for r in rows if r['category'] == 'Kamera']
           recorders = [r for r in rows if r['category'] == 'Kayıt Cihazı']
           assert len(recorders) > 0
@@ -56,8 +51,7 @@ jobs:
           assert len({(r['brand'],r['model'],r['category']) for r in accessories}) == len(accessories)
           assert all(r['category'] != 'Montaj' for r in accessories)
           assert all(r['source'].startswith('https://') and 'price' not in r and 'cost' not in r for r in accessories)
-          assert isinstance(photos.get('images'), dict)
-          print('APK includes ' + str(len(cameras)) + ' generic camera type/MP groups + ' + str(len(recorders)) + ' recorder models + ' + str(len(accessories)) + ' accessories + ' + str(len(photos['images'])) + ' verified unique photos')
+          print('APK includes ' + str(len(cameras)) + ' generic camera type/MP groups + ' + str(len(recorders)) + ' recorder models + ' + str(len(accessories)) + ' accessories')
           PY
       - name: Sign and verify permanent release certificate
         env:
