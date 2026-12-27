@@ -526,7 +526,7 @@ final class AnkaUi {
             while(true){
                 PdfDocument.Page p=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,page).create());Canvas c=p.getCanvas();
                 Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);c.drawColor(PAPER);
-                pdfWaves(c,0,595,41,false);pdfBrand(c,22,15,265,137);
+                pdfWaves(c,0,595,41,false);pdfBrand(c,22,31,265,137);
                 pdfText(c,"Teklif No: "+q.number,568,92,15,0xff121923,true,Paint.Align.RIGHT);
                 pdfText(c,"Tarih: "+date(q.created),568,115,13,0xff121923,true,Paint.Align.RIGHT);
                 pdfText(c,"Geçerlilik: "+q.validity+" Gün",568,136,13,0xff121923,true,Paint.Align.RIGHT);
@@ -537,21 +537,19 @@ final class AnkaUi {
                 pdfText(c,"Ürün / Hizmet",37,y+22,13,WHITE,true,Paint.Align.LEFT);pdfText(c,"Adet",337,y+22,13,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Birim Fiyat",443,y+22,13,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Tutar",557,y+22,13,WHITE,true,Paint.Align.RIGHT);y+=34;
                 while(index<q.lines.size()&&y+32<=520){Line l=q.lines.get(index++);paint.setColor(index%2==0?0xffedf3fa:WHITE);c.drawRect(26,y,570,y+32,paint);pdfWrap(c,l.name,37,y+12,260,11,0xff111827,false,2);pdfText(c,String.valueOf(l.qty),337,y+21,12,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.price),443,y+21,12,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.amount()),557,y+21,12,0xff111827,true,Paint.Align.RIGHT);paint.setColor(0xffd5e0eb);c.drawLine(26,y+32,570,y+32,paint);y+=32;}
                 boolean last=index==q.lines.size();
-                if(last){y+=22;pdfText(c,"Ara Toplam",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.subtotal()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=22;pdfText(c,"İndirim",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,"−"+Money.format(q.discount),557,y,14,0xff08733e,true,Paint.Align.RIGHT);y+=22;pdfText(c,"KDV (%"+q.vat+")",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.tax()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=9;paint.setColor(BLUE_DARK);c.drawRoundRect(245,y,570,y+43,9,9,paint);pdfText(c,"Genel Toplam",263,y+28,17,WHITE,true,Paint.Align.LEFT);pdfText(c,Money.format(q.total()),557,y+28,17,WHITE,true,Paint.Align.RIGHT);y+=50;}
+                if(last){y+=22;pdfText(c,"Ara Toplam",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.subtotal()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=22;pdfText(c,"İndirim",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,"−"+Money.format(q.discount),557,y,14,0xff08733e,true,Paint.Align.RIGHT);y+=22;pdfText(c,"KDV (%"+q.vat+")",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.tax()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=9;paint.setColor(BLUE_DARK);c.drawRoundRect(320,y,570,y+30,6,6,paint);pdfText(c,"Genel Toplam",335,y+20,14,WHITE,true,Paint.Align.LEFT);String total=Money.format(q.total());float amountSize=14f;float labelEnd=335+pdfPaint(14,WHITE,true,Paint.Align.LEFT).measureText("Genel Toplam");float available=557-labelEnd-10;while(amountSize>8f&&pdfPaint(amountSize,WHITE,true,Paint.Align.RIGHT).measureText(total)>available)amountSize-=.5f;pdfText(c,total,557,y+20,amountSize,WHITE,true,Paint.Align.RIGHT);y+=37;}
                 // Notes use additional pages if the text needs more space.
-                if(last){pdfFooter(c,q,page);doc.finishPage(p);page++;if(!q.notes.trim().isEmpty()){List<String> noteLines=pdfLines(q.notes,531,11,false);int ni=0;while(ni<noteLines.size()){PdfDocument.Page np=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,page).create());Canvas nc=np.getCanvas();nc.drawColor(PAPER);pdfWaves(nc,0,595,32,false);pdfBrand(nc,32,45,172,88);pdfText(nc,q.number+" • Notlar",563,61,12,NAVY,true,Paint.Align.RIGHT);int ny=160;while(ni<noteLines.size()&&ny<667){pdfText(nc,noteLines.get(ni++),32,ny,11,0xff142031,false,Paint.Align.LEFT);ny+=17;}pdfFooter(nc,q,page);doc.finishPage(np);page++;}}break;}
+                if(last){pdfFooter(c,q,page);doc.finishPage(p);page++;if(!q.notes.trim().isEmpty()){List<String> noteLines=pdfLines(q.notes,531,11,false);int ni=0;while(ni<noteLines.size()){PdfDocument.Page np=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,page).create());Canvas nc=np.getCanvas();nc.drawColor(PAPER);pdfWaves(nc,0,595,41,false);pdfBrand(nc,32,45,172,88);pdfText(nc,q.number+" • Notlar",563,61,12,NAVY,true,Paint.Align.RIGHT);int ny=160;while(ni<noteLines.size()&&ny<667){pdfText(nc,noteLines.get(ni++),32,ny,11,0xff142031,false,Paint.Align.LEFT);ny+=17;}pdfFooter(nc,q,page);doc.finishPage(np);page++;}}break;}
                 pdfFooter(c,q,page);doc.finishPage(p);first=false;page++;
             }
             try(FileOutputStream out=new FileOutputStream(file)){doc.writeTo(out);}return file;
         }finally{doc.close();}
     }
     private void pdfFooter(Canvas c,Quote q,int page){
-        pdfText(c,"Teklif geçerlilik süresi "+q.validity+" gündür.",28,690,13,0xff142031,false,Paint.Align.LEFT);
-        pdfText(c,"Bizi tercih ettiğiniz için teşekkür ederiz.",28,712,13,0xff142031,false,Paint.Align.LEFT);
-        pdfWaves(c,723,595,52,true);
-        Paint blue=new Paint();blue.setColor(0xff07346c);c.drawRect(0,775,595,842,blue);
+        pdfText(c,"Bizi tercih ettiğiniz için teşekkür ederiz.",28,741,13,0xff142031,false,Paint.Align.LEFT);
+        pdfWaves(c,801,595,41,true);
         String contact=String.join("  •  ",nonempty(data.phone,data.email,data.address));
-        if(!contact.isEmpty())pdfWrap(c,contact,25,806,545,11,WHITE,true,2);
+        if(!contact.isEmpty())pdfWrap(c,contact,28,765,539,11,NAVY,true,2);
         pdfText(c,String.valueOf(page),573,833,9,WHITE,false,Paint.Align.RIGHT);
     }
     private List<String> nonempty(String... s){List<String> r=new ArrayList<>();for(String x:s)if(!x.trim().isEmpty())r.add(x.trim());return r;}
@@ -576,7 +574,7 @@ final class AnkaUi {
         Paint p=pdfPaint(h*.29f,NAVY,true,Paint.Align.CENTER);p.setTypeface(Typeface.create("sans-serif-black",Typeface.NORMAL));c.drawText("ANKA",x+w/2,y+h*.80f,p);
         pdfText(c,"GÜVENLİK SİSTEMLERİ",x+w/2,y+h*.96f,h*.125f,NAVY,true,Paint.Align.CENTER);
     }
-    private void pdfWaves(Canvas c,float top,float width,float height,boolean bottom){c.save();c.translate(0,top);if(!bottom){c.translate(width,0);c.scale(-1,-1);c.translate(0,-height);width*=.65f;}waves(c,width,height,true);c.restore();}
+    private void pdfWaves(Canvas c,float top,float width,float height,boolean bottom){c.save();c.translate(0,top);if(!bottom){c.translate(width,0);c.scale(-1,-1);c.translate(0,-height);}waves(c,width,height,true);c.restore();}
     private class Trend extends View {
         final long[] values;final String[] labels;Trend(long[] v,String[] l){super(a);values=v;labels=l;setContentDescription("Son altı ayın onaylanan teklif cirosu");}
         @Override protected void onDraw(Canvas c){float w=getWidth(),h=getHeight(),left=dp(35),top=dp(12),right=w-dp(7),base=h-dp(25);long max=10000;for(long v:values)max=Math.max(max,v);long tickUnit=100;while(tickUnit<max/4&&tickUnit<Long.MAX_VALUE/10)tickUnit*=10;max=Math.max(tickUnit*4,((max+tickUnit*4-1)/(tickUnit*4))*tickUnit*4);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setStrokeWidth(dp(1));for(int i=0;i<=4;i++){float y=base-(base-top)*i/4;p.setColor(BORDER);c.drawLine(left,y,right,y,p);pdfText(c,i==0?"0":(max/100.0*i/4>=1000?String.format(Money.TR,"%.0fK",(max/100000.0)*i/4):String.format(Money.TR,"%.0f",(max/100.0)*i/4)),left-dp(4),y+dp(3),dp(9),MUTED,false,Paint.Align.RIGHT);}
