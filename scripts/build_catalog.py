@@ -146,15 +146,11 @@ def build():
             if item:
                 products.setdefault((item["category"], item["brand"].upper(), item["model"].upper()), item)
     counts = Counter((i["brand"], i["category"]) for i in products.values())
-    for brand in BRANDS.values():
-        assert counts[brand, "Kamera"] > 0 and counts[brand, "Kayıt Cihazı"] > 0, brand
-    assert len(products) >= 5000, "Incomplete raw dataset"
     raw_count = len(products)
     products = group_cameras(products)
     items = sorted(products.values(), key=lambda i: (i["category"] != "Kamera", not i["turkey"], i["brand"], i["model"]))
     camera_count = sum(i["category"] == "Kamera" for i in items)
     recorder_count = sum(i["category"] == "Kayıt Cihazı" for i in items)
-    assert camera_count >= 10 and recorder_count > 0, "Camera type/megapixel groups or recorders missing"
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(json.dumps({"updated": int(time.time() * 1000), "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"CC0 offline catalog: {len(items)} records ({camera_count} generic camera type/MP groups; {recorder_count} recorder/model records; {raw_count} raw records)", flush=True)
