@@ -10,7 +10,7 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-/** Public CC0 technical catalog. Kept separately from user prices and quote snapshots. */
+/** CC0 camera catalog and sourced accessory facts, separate from user prices and quote snapshots. */
 final class Catalog {
     static final String BASE="https://www.cctv-database.com";
     static final String[] BRANDS={"Dahua","Hikvision","HiLook","Uniview"};
@@ -42,7 +42,22 @@ final class Catalog {
         JSONArray array=o.getJSONArray("items"); ArrayList<Item> items=new ArrayList<>();
         for(int n=0;n<array.length();n++)items.add(Item.read(array.getJSONObject(n)));
         if(items.isEmpty())throw new IOException("Boş katalog.");
-        return new Snapshot(items,o.getLong("updated"));
+        return new Snapshot(withAccessories(items),o.getLong("updated"));
+    }
+    private List<Item> withAccessories(List<Item> main) throws Exception {
+        // Always merge bundled accessory facts, including with previously cached camera catalogs.
+        LinkedHashMap<String,Item> merged=new LinkedHashMap<>();
+        for(Item item:main)merged.putIfAbsent(item.key(),item);
+        try(InputStream in=context.getAssets().open("catalog_accessories.json"); ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            byte[] buffer=new byte[8192];int n;
+            while((n=in.read(buffer))!=-1){out.write(buffer,0,n);if(out.size()>2*1024*1024)throw new IOException("Aksesuar kataloğu sınırı aşıldı.");}
+            JSONArray items=new JSONArray(new String(out.toByteArray(),StandardCharsets.UTF_8));
+            for(int i=0;i<items.length();i++){
+                Item item=Item.read(items.getJSONObject(i));merged.put(item.key(),item);
+            }
+        }
+        // Keep the camera/recorder order intact; categories expose accessories directly.
+        return new ArrayList<>(merged.values());
     }
     Snapshot refresh() throws Exception {
         LinkedHashMap<String,Item> items=new LinkedHashMap<>();
@@ -61,7 +76,7 @@ final class Catalog {
         byte[] bytes=new JSONObject().put("updated",now).put("items",array).toString().getBytes(StandardCharsets.UTF_8);
         FileOutputStream out=cache.startWrite();
         try{out.write(bytes);cache.finishWrite(out);}catch(Exception e){cache.failWrite(out);throw e;}
-        return new Snapshot(sorted,now);
+        return new Snapshot(withAccessories(sorted),now);
     }
     private static void downloadType(String file,boolean recorder,Map<String,Item> out) throws Exception {
         Map<String,Item> stage=new LinkedHashMap<>();

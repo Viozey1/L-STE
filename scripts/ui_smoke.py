@@ -98,6 +98,8 @@ def main():
     adb("root");adb("wait-for-device")
     shell("wm size 720x1280");shell("wm density 320")
     adb("install","-r",apk)
+    # Confirm a real, unpriced HDD is visible on a fresh offline catalog.
+    launch();tap("Ürünler");tap("Disk / HDD");find("WD Purple WD11PURZ");find("Fiyat belirle");shot("13-offline-hdd.png")
     fixture()
     launch();find("Yeni Teklif Oluştur");shot("01-home.png")
     # Reinstall the published APK over a populated install, then verify data.
@@ -114,7 +116,7 @@ def main():
     assert not any("PDF oluşturulamadı" in (n.get("text") or "") for n in nodes())
     launch();tap("Raporlar");find("Aylık Ciro");shot("06-reports.png");tap("Özel");tap("Tarih aralığı seç");find("Başlangıç Tarihi");shot("12-date-picker.png");tap("Vazgeç")
     shell("wm size 1080x2400");shell("wm density 440");launch();find("Yeni Teklif Oluştur");shot("07-home-tall.png")
-    assert len(list(OUT.glob("*.png")))==12
+    assert len(list(OUT.glob("*.png")))==13
     print("ANKA emulator smoke test passed",flush=True)
 
 if __name__=="__main__":
@@ -123,3 +125,4 @@ if __name__=="__main__":
         try:shot("failure.png");(OUT/"logcat.txt").write_bytes(adb("logcat","-d","-t","350"))
         except Exception:pass
         raise
+

@@ -1,0 +1,706 @@
+[
+  {
+    "brand": "WD Purple",
+    "model": "WD11PURZ",
+    "category": "Disk",
+    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD10PURZ",
+    "category": "Disk",
+    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD23PURZ",
+    "category": "Disk",
+    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD22PURZ",
+    "category": "Disk",
+    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD34PURZ",
+    "category": "Disk",
+    "spec": "3 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD33PURZ",
+    "category": "Disk",
+    "spec": "3 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD44PURZ",
+    "category": "Disk",
+    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD43PURZ",
+    "category": "Disk",
+    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD42PURZ",
+    "category": "Disk",
+    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD64PURZ",
+    "category": "Disk",
+    "spec": "6 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD63PURZ",
+    "category": "Disk",
+    "spec": "6 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD85PURZ",
+    "category": "Disk",
+    "spec": "8 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "WD Purple",
+    "model": "WD84PURZ",
+    "category": "Disk",
+    "spec": "8 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST2000VX017",
+    "category": "Disk",
+    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST3000VX015",
+    "category": "Disk",
+    "spec": "3 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST4000VX016",
+    "category": "Disk",
+    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST6000VX009",
+    "category": "Disk",
+    "spec": "6 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST8000VX010",
+    "category": "Disk",
+    "spec": "8 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST1000VX013",
+    "category": "Disk",
+    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST1000VX005",
+    "category": "Disk",
+    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST2000VX015",
+    "category": "Disk",
+    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Seagate SkyHawk",
+    "model": "ST2000VX008",
+    "category": "Disk",
+    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
+    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Reçber",
+    "model": "CCTV RG 59 MiniCoax",
+    "category": "Kablo",
+    "spec": "75 Ω CCTV koaksiyel kablo",
+    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-minicoax/",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "CCTV PE RG 59 MiniCoax",
+    "category": "Kablo",
+    "spec": "75 Ω dış ortam CCTV kablo",
+    "source": "https://www.recber.com.tr/product-detail/cctv-pe-rg-59-minicoax/",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "CCTV RG 59 U/6",
+    "category": "Kablo",
+    "spec": "75 Ω CCTV koaksiyel kablo",
+    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-u-6-2/",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "CCTV HF RG 59 U/6",
+    "category": "Kablo",
+    "spec": "Halojensiz CCTV kablo",
+    "source": "https://www.recber.com.tr/product-detail/cctv-hf-rg-59-u-6/",
+    "turkey": true
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-1LN5E-S",
+    "category": "Kablo",
+    "spec": "CAT5e UTP • 305 m",
+    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-1LN6-UU",
+    "category": "Kablo",
+    "spec": "CAT6 UTP • 305 m",
+    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-1LN5E-E/E",
+    "category": "Kablo",
+    "spec": "CAT5e UTP • 305 m",
+    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-1LN6-UE-W",
+    "category": "Kablo",
+    "spec": "CAT6 UTP • 305 m",
+    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM920I-6UN-C",
+    "category": "Kablo",
+    "spec": "CAT6 UTP • 305 m",
+    "source": "https://www.dahuasecurity.com/tr/products/Accessories/Cabling/Cables/Network-Cable/PFM920I-6UN-C",
+    "turkey": true
+  },
+  {
+    "brand": "Neutrik",
+    "model": "NBNC75BLP7",
+    "category": "BNC / Konnektör",
+    "spec": "75 Ω BNC • RG59B/U",
+    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
+    "turkey": false
+  },
+  {
+    "brand": "Neutrik",
+    "model": "NBNC75BLP7X",
+    "category": "BNC / Konnektör",
+    "spec": "75 Ω BNC • RG59B/U",
+    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
+    "turkey": false
+  },
+  {
+    "brand": "Neutrik",
+    "model": "NBNC75BFG7",
+    "category": "BNC / Konnektör",
+    "spec": "75 Ω BNC konnektör",
+    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
+    "turkey": false
+  },
+  {
+    "brand": "Neutrik",
+    "model": "NBNC75BJJ9",
+    "category": "BNC / Konnektör",
+    "spec": "75 Ω BNC konnektör",
+    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
+    "turkey": false
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC",
+    "category": "BNC / Konnektör",
+    "spec": "CCTV BNC koaksiyel bağlantı konnektörü",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlar/bnc",
+    "turkey": true
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM800B-4K",
+    "category": "BNC / Konnektör",
+    "spec": "Video balun • koaksiyel/UTP bağlantı",
+    "source": "https://www.dahuasecurity.com/tr/products/All-Products/HDCVI-Cameras/HDCVI-Accessories/Baluns/PFM800B-4K",
+    "turkey": true
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM800-E",
+    "category": "BNC / Konnektör",
+    "spec": "Video balun • koaksiyel/UTP bağlantı",
+    "source": "https://www.dahuasecurity.com/tr/products/All-Products/HDCVI-Cameras/HDCVI-Accessories/Baluns/PFM800-E",
+    "turkey": true
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM800-4K",
+    "category": "BNC / Konnektör",
+    "spec": "Video balun • koaksiyel/UTP bağlantı",
+    "source": "https://www.dahuasecurity.com/tr/products/hdcvi-products/hdcvi-accessories/baluns/pfm800-4k",
+    "turkey": true
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM800B-2CH",
+    "category": "BNC / Konnektör",
+    "spec": "Video balun • koaksiyel/UTP bağlantı",
+    "source": "https://www.dahuasecurity.com/products/accessories/camera-accessories/hdcvi-accessories/pfm800b-2ch",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-1H18",
+    "category": "BNC / Konnektör",
+    "spec": "Pasif video balun • BNC/UTP",
+    "source": "https://us-legacy.hikvision.com/sites/default/files/data_sheet/510816_ninformationproductinformation05dsdatasheetssourcefiles8currentdatasheetsaccaccessoriesaccds1h18accds1h18102715us.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-1H18-A",
+    "category": "BNC / Konnektör",
+    "spec": "Video balun • HD analog/UTP",
+    "source": "https://assets.hikvision.com/prd/normal/all/doc/m000161531/DS-1H18-A-SPEC-20250820.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "TP-Link",
+    "model": "TL-SG1005P",
+    "category": "PoE Switch",
+    "spec": "5 port • 4 PoE",
+    "source": "https://www.tp-link.com/tr/business-networking/soho-switch-poe/tl-sg1005p/",
+    "turkey": true
+  },
+  {
+    "brand": "TP-Link",
+    "model": "TL-SF1009P",
+    "category": "PoE Switch",
+    "spec": "9 port • 8 PoE",
+    "source": "https://www.tp-link.com/tr/business-networking/poe-switch/tl-sf1009p/",
+    "turkey": true
+  },
+  {
+    "brand": "TP-Link",
+    "model": "TL-SF1005P",
+    "category": "PoE Switch",
+    "spec": "5 port • 4 PoE",
+    "source": "https://www.tp-link.com/tr/business-networking/soho-switch-unmanaged/tl-sf1005p/v5/",
+    "turkey": true
+  },
+  {
+    "brand": "TP-Link",
+    "model": "TL-SG1008P",
+    "category": "PoE Switch",
+    "spec": "8 port • 4 PoE",
+    "source": "https://www.tp-link.com/tr/business-networking/soho-switch-unmanaged/tl-sg1008p/v7/",
+    "turkey": true
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFS3005-4ET-60",
+    "category": "PoE Switch",
+    "spec": "5 port • 4 PoE",
+    "source": "https://www.dahuasecurity.com/uk/products/transmission/poe-switches/desktop-poe-switch/pfs3005-4et-60",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFS3010-8ET-96",
+    "category": "PoE Switch",
+    "spec": "8 PoE port",
+    "source": "https://www.dahuasecurity.com/in/products/Transmission/PoE-Switches/Desktop-PoE-Switch/PFS3010-8ET-96",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-3E0105P-E",
+    "category": "PoE Switch",
+    "spec": "5 port • 4 PoE",
+    "source": "https://www.hikvision.com/tr/products/transmission/Network-Switches/Pro-Series/ds-3e0105p-e/",
+    "turkey": true
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-3E0310P-E/M",
+    "category": "PoE Switch",
+    "spec": "10 port PoE ağ anahtarı",
+    "source": "https://www.hikvision.com/content/dam/hikvision/fr/brochures/Quick-guide-for-electricians_FR_Oct21-LR.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM320D-015",
+    "category": "Adaptör",
+    "spec": "12 V DC • 1,5 A",
+    "source": "https://www.dahuasecurity.com/tr/products/All-Products/Accessories/Power/DC-Power-Adapter/PFM320D-015",
+    "turkey": true
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFA130-E",
+    "category": "Montaj",
+    "spec": "Kamera montaj aksesuarı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFA137",
+    "category": "Montaj",
+    "spec": "Kamera montaj aksesuarı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFA152-E",
+    "category": "Montaj",
+    "spec": "Kamera montaj aksesuarı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFA150",
+    "category": "Montaj",
+    "spec": "Kamera montaj aksesuarı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFA136",
+    "category": "Montaj",
+    "spec": "Kamera montaj aksesuarı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "HiLook",
+    "model": "NS-0105P-35(B)",
+    "category": "PoE Switch",
+    "spec": "5 port • 4 PoE",
+    "source": "https://www.hikvision.com/tr/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0105p-35-b-/",
+    "turkey": true
+  },
+  {
+    "brand": "HiLook",
+    "model": "NS-0106P-45(B)",
+    "category": "PoE Switch",
+    "spec": "6 port • 4 PoE",
+    "source": "https://www.hikvision.com/en/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0106p-45-b-/",
+    "turkey": false
+  },
+  {
+    "brand": "HiLook",
+    "model": "NS-0505P-35",
+    "category": "PoE Switch",
+    "spec": "5 gigabit port • 4 PoE",
+    "source": "https://assets.hikvision.com/prd/public/all/doc/m000114360/NS-0505P-35_Datasheet_20250611.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Uniview",
+    "model": "NSW2010-6T-PoE-IN",
+    "category": "PoE Switch",
+    "spec": "6 port • 4 PoE",
+    "source": "https://global.uniview.com/Products/Transmission/Switches/Access_Switches/NSW2010-6T-PoE-IN/",
+    "turkey": false
+  },
+  {
+    "brand": "Uniview",
+    "model": "NSW2010-10T-PoE-IN",
+    "category": "PoE Switch",
+    "spec": "10 port • 8 PoE",
+    "source": "https://global.uniview.com/Products/Transmission/Switches/Access_Switches/NSW2010-10T-PoE-IN/",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-2FA1205-C8(EUR)",
+    "category": "Adaptör",
+    "spec": "12 V DC • toplam 5 A",
+    "source": "https://www.hikvision.com/europe/products/IP-Products/cctv-accessories/power-adapter/ds-2fa1205-c8-eur-/",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFM321D-EN",
+    "category": "Adaptör",
+    "spec": "12 V DC • 1 A",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20220117/PFM321D-EN_datasheet_20220117.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Reçber",
+    "model": "CCTV RG 59 U/4",
+    "category": "Kablo",
+    "spec": "75 Ω CCTV koaksiyel kablo",
+    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-u-4/",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306080",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG59 Mini 1+2 • 2×0,50 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306081",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG59 Mini 1+4 • 2×0,50 + 2×0,22 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306082",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG59 Mini 1+12 • 12×0,22 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306083",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG59 U/4 1+4 • 2×0,75 + 2×0,22 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306084",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/4 1+2 • 2×0,75 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306085",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/4 1+2 • 2×1,5 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306085E",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/4 1+2 • 2×1,5 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306086",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/4 1+4 • 2×0,75 + 2×0,50 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306086E",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/4 1+4 • 2×0,75 + 2×0,50 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306087",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/6 1+2 • 2×0,75 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306087E",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/6 1+2 • 2×0,75 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306088",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/6 1+2 • 2×1,5 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306088E",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/6 1+2 • 2×1,5 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306089",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG6 U/6 1+4 • 2×0,75 + 2×0,50 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306121",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG59 U/4 1+4 • 2×0,75 + 2×0,50 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306136",
+    "category": "Kablo",
+    "spec": "CCTV HF • RG59 Mini 1+4 • 4×0,50 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Reçber",
+    "model": "306146",
+    "category": "Kablo",
+    "spec": "CCTV HF • Mini U/4 1+4 • 4×0,22 mm²",
+    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC-RCA",
+    "category": "BNC / Konnektör",
+    "spec": "BNC/RCA dönüştürücü",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC-TOS",
+    "category": "BNC / Konnektör",
+    "spec": "BNC dönüştürücü",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC-I",
+    "category": "BNC / Konnektör",
+    "spec": "BNC birleştirici",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC-T",
+    "category": "BNC / Konnektör",
+    "spec": "T tipi BNC",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "ADJ",
+    "category": "BNC / Konnektör",
+    "spec": "DC güç jakı",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC-50",
+    "category": "Kablo",
+    "spec": "Hazır BNC kablo",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  },
+  {
+    "brand": "Digicam",
+    "model": "BNC-ADJ",
+    "category": "Kablo",
+    "spec": "BNC ve DC güç bağlantılı hazır kablo",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": true
+  }
+]

@@ -47,3 +47,6 @@ mevcut kurulumun üzerine yüklemeye izin vermez. Önemli verileri korumadan
 eski uygulamayı kaldırmayın. Release'ten sonraki güncellemeler aynı anahtarla
 ve artan sürüm koduyla yapılır.
 
+
+### Hazır disk ve aksesuarlar
+APK içinde ayrı bir JSON var: `catalog_accessories.json`. Kayıtlar üretici ve satıcı ürün belgelerinden derlenen model ve teknik bilgilerden oluşur; her kayıtta kaynak bağlantısı bulunur. WD Purple, Seagate SkyHawk, CCTV/CAT kabloları, BNC/DC konnektörler, PoE anahtarları, güç adaptörleri ve montaj parçaları dahil. Kamera kataloğu güncellense bile bu çevrimdışı liste korunur. Fiyatlar kullanıcı tarafından belirlenir, görseller kategoriye özel temsilidir; kaynakların günlük stok veya fiyat bilgileri APK içine alınmaz.
