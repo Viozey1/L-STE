@@ -19,7 +19,7 @@ final class Store {
         try {
             JSONObject data = new JSONObject(prefs.getString("data","{}"));
             JSONArray p=data.optJSONArray("products"), c=data.optJSONArray("customers"), q=data.optJSONArray("quotes");
-            if(p!=null) for(int i=0;i<p.length();i++){Product item=Product.read(p.getJSONObject(i));if("BNC / Konnektör".equals(item.category)||"Power Jak".equals(item.category)||"Montaj".equals(item.category))item.category="Aksesuar";products.add(item);}
+            if(p!=null) for(int i=0;i<p.length();i++){Product item=Product.read(p.getJSONObject(i));if("BNC / Konnektör".equals(item.category)||"Power Jak".equals(item.category)||"Montaj".equals(item.category))item.category="Aksesuar";if("Kamera".equals(item.category)&&!item.catalogKey.isEmpty())continue;products.add(item);}
             if(c!=null) for(int i=0;i<c.length();i++) customers.add(Customer.read(c.getJSONObject(i)));
             if(q!=null) for(int i=0;i<q.length();i++) quotes.add(Quote.read(q.getJSONObject(i)));
             nextNumber=Math.max(1,data.optInt("nextNumber",1));
