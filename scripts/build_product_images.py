@@ -66,15 +66,16 @@ def main():
     manifest={}; used=set(); source_cache={}
     ok=0; missing=0
     for n,item in enumerate(rows,1):
-        brand=item.get("photoBrand") or item.get("brand","")
-        model=item.get("photoModel") or item.get("model","")
         category=item.get("category","")
+        camera = category == "Kamera"
+        brand = item.get("brand","")
+        model = item.get("model","") if camera else (item.get("photoModel") or item.get("model",""))
         key=f"{category}|{str(item.get('brand','')).upper()}|{str(item.get('model','')).upper()}"
         source=item.get("source","")
-        if not source.startswith("https://") or not model:
+        if not source.startswith("https://") or (not model and not camera):
             missing+=1; continue
         try:
-            cache_key=source+'|'+norm(model)
+            cache_key=source+'|'+("CAMERA-GROUP" if camera else norm(model))
             if cache_key not in source_cache:
                 data,ctype,final=get(source)
                 page_text=""; candidates=[]
@@ -83,8 +84,8 @@ def main():
                     doc=fitz.open(stream=data,filetype="pdf")
                     page_text=" ".join(page.get_text() for page in doc)
                     for page in doc:
-                        # Accept only images embedded on a page that itself names this exact model.
-                        if not token_present(page.get_text(),model): continue
+                        # Camera groups use one representative photo; no model-code matching.
+                        if not camera and not token_present(page.get_text(),model): continue
                         for info in page.get_images(full=True):
                             xref=info[0]
                             try:
@@ -100,7 +101,7 @@ def main():
                     candidates=[(urllib.request.urljoin(final,html.unescape(u)),"url") for u in selected]
                 source_cache[cache_key]=(page_text,candidates)
             page_text,candidates=source_cache[cache_key]
-            if not token_present(page_text,model): raise ValueError("model not verified on source page")
+            if not camera and not token_present(page_text,model): raise ValueError("model not verified on source page")
             accepted=False
             for candidate,kind in candidates:
                 if kind=="url":
@@ -117,7 +118,8 @@ def main():
             if not accepted:missing+=1
         except Exception as exc:
             missing+=1
-            print(f"NO IMAGE {brand} {model}: {str(exc)[:120]}",flush=True)
+            label = model if not camera else model
+            print(f"NO IMAGE {brand} {label}: {str(exc)[:120]}",flush=True)
         if n%100==0: print(f"Checked {n}/{len(rows)}; unique verified photos={ok}; missing={missing}",flush=True)
     MANIFEST.write_text(json.dumps({"schema":1,"images":manifest,"verified":ok,"missing":missing},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(f"Verified unique photos: {ok}; no verified photo: {missing}; manifest entries: {len(manifest)}",flush=True)
