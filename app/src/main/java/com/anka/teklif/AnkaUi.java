@@ -617,7 +617,7 @@ final class AnkaUi {
             case "powerFemale":c.drawRoundRect(3,8,21,16,2,2,p);c.drawCircle(17,12,2.5f,p);c.drawCircle(17,12,0.8f,p);break;
             case "powerSplitter":c.drawLine(3,12,10,12,p);c.drawLine(10,12,17,6,p);c.drawLine(10,12,17,18,p);c.drawCircle(19,5,2,p);c.drawCircle(19,19,2,p);break;
             case "bncScrew":c.drawRoundRect(5,7,19,17,2,2,p);for(int stripeY=9;stripeY<16;stripeY+=3)c.drawLine(8,stripeY,16,stripeY,p);c.drawLine(19,10,22,10,p);c.drawLine(19,14,22,14,p);break;
-            case "bncSpring":c.drawRoundRect(5,7,19,17,2,2,p);for(int y=9;y<16;y+=3)c.drawLine(8,y,16,y,p);c.drawLine(19,12,23,12,p);break;
+            case "bncSpring":c.drawRoundRect(5,7,19,17,2,2,p);for(int stripeY=9;stripeY<16;stripeY+=3)c.drawLine(8,stripeY,16,stripeY,p);c.drawLine(19,12,23,12,p);break;
             case "bncCrimp":c.drawRoundRect(5,7,19,17,2,2,p);c.drawLine(8,7,8,17,p);c.drawLine(16,7,16,17,p);c.drawLine(19,12,23,12,p);break;
             case "bncSolder":c.drawRoundRect(5,7,19,17,2,2,p);c.drawLine(8,12,16,12,p);c.drawLine(12,3,12,7,p);c.drawCircle(12,3,1,p);break;
             case "bncFemale":c.drawRoundRect(4,7,20,17,2,2,p);c.drawCircle(12,12,3,p);break;

@@ -17,7 +17,7 @@ final class Catalog {
     static final int MAX_RECORDS=120000;
     private final AtomicFile cache;
     private final Context context;
-    Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v1.json"));}
+    Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v2.json"));}
     static final class Item {
         String brand="",model="",category="",spec="",source="",type="",subCategory="";
         boolean turkey;
@@ -132,7 +132,7 @@ final class Catalog {
             if(!recorder){
                 i.subCategory=classifyCamera(connectivity,features);
                 if(!connectivity.isEmpty())specs.put("Bağlantı",connectivity.replace("coax","Koaksiyel"));
-                if(connectivity.contains("coax")||connectivity.contains("analog"))specs.put("Video formatı",i.subCategory.replace("|","").replace(" kamera","").replace("|",", "));
+                if(connectivity.contains("coax")||connectivity.contains("analog"))specs.put("Video formatı",i.subCategory.substring(1,i.subCategory.length()-1).replace("|",", ").replace(" kamera",""));
             }
             String type=translatedType(i.type);
             StringJoiner description=new StringJoiner(" • ");if(!type.isEmpty())description.add(type);
