@@ -71,7 +71,8 @@ def normalize(row, recorder):
         megapixels = match.group(1).replace(",", ".") if match else ""
     return dict(brand=brand, model=model, category=category, spec=" • ".join(details), source=source,
                 turkey=turkey, subCategory=sub_category, megapixels=megapixels,
-                photoModel=model if not recorder else "", photoBrand=brand if not recorder else "")
+                type=TYPES.get(kind.lower(), kind), photoModel=model if not recorder else "",
+                photoBrand=brand if not recorder else "")
 
 
 def camera_group_name(item):
@@ -152,10 +153,11 @@ def build():
     products = group_cameras(products)
     items = sorted(products.values(), key=lambda i: (i["category"] != "Kamera", not i["turkey"], i["brand"], i["model"]))
     camera_count = sum(i["category"] == "Kamera" for i in items)
-    assert camera_count >= 10, "Camera type/megapixel groups missing"
+    recorder_count = sum(i["category"] == "Kayıt Cihazı" for i in items)
+    assert camera_count >= 10 and recorder_count > 0, "Camera type/megapixel groups or recorders missing"
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(json.dumps({"updated": int(time.time() * 1000), "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"CC0 offline catalog: {len(items)} records ({camera_count} generic camera type/MP groups; {raw_count-camera_count} recorder/model records)", flush=True)
+    print(f"CC0 offline catalog: {len(items)} records ({camera_count} generic camera type/MP groups; {recorder_count} recorder/model records; {raw_count} raw records)", flush=True)
 
 
 if __name__ == "__main__":
