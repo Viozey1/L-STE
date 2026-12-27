@@ -88,6 +88,30 @@ def group_cameras(products):
     grouped = {}
     result = {}
     for item in products.values():
+        if item["category"] == "Kayıt Cihazı":
+            # Hide brand/model identity and group recorders only by total channel capacity.
+            channels = re.findall(r"(?:IP kanal|Analog kanal):\\s*(\\d+)", item.get("spec", ""), re.I)
+            counts = [int(value) for value in channels]
+            if not counts:
+                continue
+            total = sum(counts)
+            name = f"{total} Kanal Kayıt Cihazı"
+            key = ("Kayıt Cihazı", "GENEL", name.upper())
+            if key not in grouped:
+                grouped[key] = dict(
+                    brand="Genel", model=name, category="Kayıt Cihazı",
+                    spec=f"{total} kanal", source=item.get("source", ""),
+                    turkey=item.get("turkey", False), subCategory="",
+                    megapixels="", type="",
+                    photoModel=item.get("model", ""),
+                    photoBrand=item.get("brand", ""))
+            elif not grouped[key].get("source") and item.get("source"):
+                grouped[key]["source"] = item["source"]
+                grouped[key]["photoModel"] = item.get("model", "")
+                grouped[key]["photoBrand"] = item.get("brand", "")
+            if item.get("turkey"):
+                grouped[key]["turkey"] = True
+            continue
         if item["category"] != "Kamera":
             result[(item["category"], item["brand"].upper(), item["model"].upper())] = item
             continue
