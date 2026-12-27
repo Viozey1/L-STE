@@ -1,197 +1,5 @@
 [
   {
-    "brand": "Seagate SkyHawk",
-    "model": "ST500VX000",
-    "category": "Disk",
-    "spec": "500 GB • 3,5 inç SATA gözetim HDD • eski nesil model",
-    "source": "https://www.seagate.com/products/video-3-5/surveillance-drives/skyhawk/",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD05PURX",
-    "category": "Disk",
-    "spec": "500 GB • 3,5 inç SATA güvenlik HDD • eski nesil model",
-    "source": "https://www.westerndigital.com/products/internal-drives/wd-purple-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD11PURZ",
-    "category": "Disk",
-    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD10PURZ",
-    "category": "Disk",
-    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD23PURZ",
-    "category": "Disk",
-    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD22PURZ",
-    "category": "Disk",
-    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD34PURZ",
-    "category": "Disk",
-    "spec": "3 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD33PURZ",
-    "category": "Disk",
-    "spec": "3 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD44PURZ",
-    "category": "Disk",
-    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD43PURZ",
-    "category": "Disk",
-    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD42PURZ",
-    "category": "Disk",
-    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD64PURZ",
-    "category": "Disk",
-    "spec": "6 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD63PURZ",
-    "category": "Disk",
-    "spec": "6 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD85PURZ",
-    "category": "Disk",
-    "spec": "8 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "WD Purple",
-    "model": "WD84PURZ",
-    "category": "Disk",
-    "spec": "8 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST2000VX017",
-    "category": "Disk",
-    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST3000VX015",
-    "category": "Disk",
-    "spec": "3 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST4000VX016",
-    "category": "Disk",
-    "spec": "4 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST6000VX009",
-    "category": "Disk",
-    "spec": "6 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST8000VX010",
-    "category": "Disk",
-    "spec": "8 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/content/dam/seagate/tr_tr/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-tr_TR.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST1000VX013",
-    "category": "Disk",
-    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST1000VX005",
-    "category": "Disk",
-    "spec": "1 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST2000VX015",
-    "category": "Disk",
-    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Seagate SkyHawk",
-    "model": "ST2000VX008",
-    "category": "Disk",
-    "spec": "2 TB • 3,5 inç SATA güvenlik HDD",
-    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-GB-en_GB.pdf",
-    "turkey": false
-  },
-  {
     "brand": "Dahua",
     "model": "PFM800B-4K",
     "category": "Aksesuar",
@@ -406,150 +214,6 @@
     "spec": "DC güç jakı",
     "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
     "turkey": true
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD8003PURP",
-    "category": "Disk",
-    "spec": "8 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD101PURP",
-    "category": "Disk",
-    "spec": "10 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD102PURP",
-    "category": "Disk",
-    "spec": "10 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD121PURP",
-    "category": "Disk",
-    "spec": "12 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD122PURP",
-    "category": "Disk",
-    "spec": "12 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD142PURP",
-    "category": "Disk",
-    "spec": "14 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD181PURP",
-    "category": "Disk",
-    "spec": "18 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD221PURP",
-    "category": "Disk",
-    "spec": "22 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD241PURP",
-    "category": "Disk",
-    "spec": "24 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "WD Purple Pro",
-    "model": "WD260PURP",
-    "category": "Disk",
-    "spec": "26 TB • 3,5 inç SATA • AI video kayıt diski",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false
-  },
-  {
-    "brand": "Seagate SkyHawk AI",
-    "model": "ST8000VE001",
-    "category": "Disk",
-    "spec": "8 TB • 3,5 inç SATA • AI kayıt diski",
-    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-ai-DS1960-14C-2204TR-tr_TR.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Seagate SkyHawk AI",
-    "model": "ST10000VE001",
-    "category": "Disk",
-    "spec": "10 TB • 3,5 inç SATA • AI kayıt diski",
-    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-ai-DS1960-14C-2204TR-tr_TR.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Toshiba S300",
-    "model": "HDWV110UZSVA",
-    "category": "Disk",
-    "spec": "1 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
-    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
-    "turkey": false
-  },
-  {
-    "brand": "Toshiba S300",
-    "model": "HDWT720UZSVA",
-    "category": "Disk",
-    "spec": "2 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
-    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
-    "turkey": false
-  },
-  {
-    "brand": "Toshiba S300",
-    "model": "HDWT840UZSVA",
-    "category": "Disk",
-    "spec": "4 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
-    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
-    "turkey": false
-  },
-  {
-    "brand": "Toshiba S300",
-    "model": "HDWT860UZSVA",
-    "category": "Disk",
-    "spec": "6 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
-    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
-    "turkey": false
-  },
-  {
-    "brand": "Toshiba S300",
-    "model": "HDWT380UZSVA",
-    "category": "Disk",
-    "spec": "8 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
-    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
-    "turkey": false
-  },
-  {
-    "brand": "Toshiba S300",
-    "model": "HDWT31AUZSVA",
-    "category": "Disk",
-    "spec": "10 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
-    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
-    "turkey": false
   },
   {
     "brand": "HiLook",
@@ -805,5 +469,194 @@
     "photoModel": "DS-1LN6-UU",
     "photoBrand": "",
     "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "500 GB HDD",
+    "category": "Disk",
+    "spec": "500 GB",
+    "source": "https://www.seagate.com/products/video-3-5/surveillance-drives/skyhawk/",
+    "turkey": false,
+    "photoModel": "ST500VX000"
+  },
+  {
+    "brand": "Genel",
+    "model": "1 TB HDD",
+    "category": "Disk",
+    "spec": "1 TB",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true,
+    "photoModel": "WD11PURZ"
+  },
+  {
+    "brand": "Genel",
+    "model": "2 TB HDD",
+    "category": "Disk",
+    "spec": "2 TB",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true,
+    "photoModel": "WD23PURZ"
+  },
+  {
+    "brand": "Genel",
+    "model": "3 TB HDD",
+    "category": "Disk",
+    "spec": "3 TB",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true,
+    "photoModel": "WD34PURZ"
+  },
+  {
+    "brand": "Genel",
+    "model": "4 TB HDD",
+    "category": "Disk",
+    "spec": "4 TB",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true,
+    "photoModel": "WD44PURZ"
+  },
+  {
+    "brand": "Genel",
+    "model": "6 TB HDD",
+    "category": "Disk",
+    "spec": "6 TB",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true,
+    "photoModel": "WD64PURZ"
+  },
+  {
+    "brand": "Genel",
+    "model": "8 TB HDD",
+    "category": "Disk",
+    "spec": "8 TB",
+    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
+    "turkey": true,
+    "photoModel": "WD85PURZ"
+  },
+  {
+    "brand": "Genel",
+    "model": "10 TB HDD",
+    "category": "Disk",
+    "spec": "10 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD101PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "12 TB HDD",
+    "category": "Disk",
+    "spec": "12 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD121PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "14 TB HDD",
+    "category": "Disk",
+    "spec": "14 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD142PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "18 TB HDD",
+    "category": "Disk",
+    "spec": "18 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD181PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "22 TB HDD",
+    "category": "Disk",
+    "spec": "22 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD221PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "24 TB HDD",
+    "category": "Disk",
+    "spec": "24 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD241PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "26 TB HDD",
+    "category": "Disk",
+    "spec": "26 TB",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false,
+    "photoModel": "WD260PURP"
+  },
+  {
+    "brand": "Genel",
+    "model": "16 GB SD Kart",
+    "category": "Disk",
+    "spec": "16 GB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUNC-016G-AN6IN"
+  },
+  {
+    "brand": "Genel",
+    "model": "32 GB SD Kart",
+    "category": "Disk",
+    "spec": "32 GB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUN4-032G-GN6IN"
+  },
+  {
+    "brand": "Genel",
+    "model": "64 GB SD Kart",
+    "category": "Disk",
+    "spec": "64 GB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUNB-064G-GN6IN"
+  },
+  {
+    "brand": "Genel",
+    "model": "128 GB SD Kart",
+    "category": "Disk",
+    "spec": "128 GB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUNB-128G-GN6IN"
+  },
+  {
+    "brand": "Genel",
+    "model": "256 GB SD Kart",
+    "category": "Disk",
+    "spec": "256 GB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUNC-256G-GN6IN"
+  },
+  {
+    "brand": "Genel",
+    "model": "512 GB SD Kart",
+    "category": "Disk",
+    "spec": "512 GB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUNC-512G-GN6IN"
+  },
+  {
+    "brand": "Genel",
+    "model": "1 TB SD Kart",
+    "category": "Disk",
+    "spec": "1 TB",
+    "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
+    "turkey": false,
+    "photoModel": "SDSDUNC-512G-GN6IN"
   }
 ]
