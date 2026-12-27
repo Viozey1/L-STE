@@ -9,6 +9,7 @@ import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.regex.*;
 
 /** CC0 camera catalog and sourced accessory facts, separate from user prices and quote snapshots. */
 final class Catalog {
@@ -25,7 +26,16 @@ final class Catalog {
         String name(){return "Kamera".equals(category)?model:brand+" "+model;}
         String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
         JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory).put("type",type).put("megapixels",megapixels).put("photoModel",photoModel).put("photoBrand",photoBrand);}
-        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");i.type=o.optString("type");i.megapixels=o.optString("megapixels");i.photoModel=o.optString("photoModel");i.photoBrand=o.optString("photoBrand");if(i.subCategory.isEmpty()&&"Kamera".equals(i.category))i.subCategory="|IP kamera|";return i;}
+        static Item read(JSONObject o){
+            Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");i.type=o.optString("type");i.megapixels=o.optString("megapixels");i.photoModel=o.optString("photoModel");i.photoBrand=o.optString("photoBrand");
+            if("Kamera".equals(i.category)){
+                if(i.subCategory.isEmpty())i.subCategory="|IP kamera|";
+                if(i.type.isEmpty()){String first=i.spec.split(" • ",2)[0].trim();if(first.toLowerCase(Locale.ROOT).endsWith("kamera"))i.type=first;}
+                if(i.megapixels.isEmpty()){Matcher m=Pattern.compile("(?i)(\\d+(?:[.,]\\d+)?)\\s*MP").matcher(i.spec);if(m.find())i.megapixels=m.group(1).replace(",",".");}
+                if(i.photoModel.isEmpty()){i.photoModel=i.model;i.photoBrand=i.brand;}
+            }
+            return i;
+        }
     }
     static final class Snapshot {
         final List<Item> items; final long updated;
