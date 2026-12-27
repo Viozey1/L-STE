@@ -355,8 +355,11 @@ final class AnkaUi {
     private View productArtwork(Catalog.Item item,boolean wizard){
         String m=item.model.toUpperCase(Locale.ROOT);
         if("Power Jak".equals(item.category))return new Glyph(m.contains("ERKEK")?"powerMale":m.contains("DISI")?"powerFemale":m.contains("COKL")?"powerSplitter":"powerAdapter",BLUE);
-        if("BNC / Konnektör".equals(item.category))return new Glyph(m.contains("VIDALI")?"bncScrew":m.contains("YAYLI")?"bncSpring":m.contains("SIKMALI")?"bncCrimp":m.contains("LEHIMLI")?"bncSolder":m.contains("DIS")?"bncFemale":m.contains("BIRLESTIRICI")?"bncJoin":m.startsWith("RJ45")?"rj45":"connector",BLUE);
-        if("Aksesuar".equals(item.category))return new Glyph(m.startsWith("KARE")?"boxSquare":m.startsWith("YUVARLAK")?"boxRound":m.startsWith("SU-GECIRMEZ")?"boxWater":m.startsWith("DIREK")?"mountPole":m.startsWith("KOS")?"mountCorner":"mount",BLUE);
+        if("BNC / Konnektör".equals(item.category))return new Glyph(m.contains("VIDALI")?"bncScrew":m.contains("YAYLI")?"bncSpring":m.contains("SIKMALI")?"bncCrimp":m.contains("LEHIMLI")?"bncSolder":m.contains("DISI")?"bncFemale":m.contains("BIRLESTIRICI")?"bncJoin":m.startsWith("RJ45")?"rj45":m.contains("BALUN")?"videoBalun":"connector",BLUE);
+        if("Kablo".equals(item.category))return new Glyph((m.contains("RG")||item.spec.toUpperCase(Locale.ROOT).contains("75 Ω"))?"coaxCable":"ethernetCable",BLUE);
+        if("PoE Switch".equals(item.category))return new Glyph("networkSwitch",BLUE);
+        if("Adaptör".equals(item.category))return new Glyph("powerAdapter",BLUE);
+        if("Aksesuar".equals(item.category))return new Glyph(m.startsWith("KARE")?"boxSquare":m.startsWith("YUVARLAK")?"boxRound":m.startsWith("SU-GECIRMEZ")?"boxWater":m.startsWith("DIREK")?"mountPole":m.startsWith("KOS")?"mountCorner":m.contains("KAMERA")?"cameraBracket":"mount",BLUE);
         return productArtwork(item.category,wizard);
     }
     private void productMenu(Product p){choose(p.name,new String[]{"Düzenle","Sil"},i->{if(i==0)productEdit(p);else confirm("Ürün silinsin mi?","Önceden kaydedilmiş teklifler değişmez.",()->{data.products.remove(p);if(saved())products();});});}
@@ -612,7 +615,11 @@ final class AnkaUi {
             case "coins":p.setStyle(Paint.Style.FILL);c.drawOval(3,2,21,9,p);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2.3f);c.drawArc(3,6,21,14,0,180,false,p);c.drawArc(3,11,21,19,0,180,false,p);c.drawArc(3,16,21,23,0,180,false,p);c.drawLine(3,6,3,19,p);c.drawLine(21,6,21,19,p);break;
             case "file":path.moveTo(5,2);path.lineTo(14,2);path.lineTo(20,8);path.lineTo(20,22);path.lineTo(5,22);path.close();path.moveTo(14,2);path.lineTo(14,8);path.lineTo(20,8);c.drawPath(path,p);c.drawLine(8,12,17,12,p);c.drawLine(8,16,17,16,p);break;
             case "connector":c.drawRoundRect(7,5,17,19,1.5f,1.5f,p);c.drawRect(5,8,7,16,p);c.drawRect(17,8,19,16,p);c.drawLine(12,2,12,5,p);c.drawLine(12,19,12,22,p);c.drawLine(10,9,14,9,p);c.drawLine(10,12,14,12,p);c.drawLine(10,15,14,15,p);break;
-            case "networkSwitch":c.drawRoundRect(2,6,22,18,2,2,p);for(int i=0;i<4;i++){float portX=4+i*4.5f;c.drawRect(portX,10,portX+3,14,p);}break;
+            case "networkSwitch":c.drawRoundRect(1.5f,5,22.5f,19,2,2,p);c.drawLine(4,8,20,8,p);for(int i=0;i<5;i++){float portX=3.5f+i*3.5f;c.drawRoundRect(portX,11,portX+2.5f,15,0.5f,0.5f,p);}c.drawCircle(19.5f,17,0.8f,p);break;
+            case "coaxCable":c.drawArc(2,4,22,20,205,290,false,p);c.drawArc(5,7,19,17,205,290,false,p);c.drawRoundRect(2,2,7,7,1,1,p);c.drawRoundRect(17,17,22,22,1,1,p);c.drawLine(4.5f,3,4.5f,6,p);c.drawLine(19.5f,18,19.5f,21,p);break;
+            case "ethernetCable":path.moveTo(3,5);path.cubicTo(3,1,10,1,10,5);path.lineTo(10,12);path.cubicTo(10,17,17,17,17,12);path.lineTo(17,8);path.cubicTo(17,4,22,4,22,8);c.drawPath(path,p);c.drawRoundRect(1,2,6,7,1,1,p);c.drawRoundRect(19,6,23,11,1,1,p);for(int j=0;j<4;j++)c.drawLine(2+j,3,2+j,5,p);break;
+            case "videoBalun":c.drawRoundRect(3,7,21,17,2,2,p);c.drawLine(3,12,0,12,p);c.drawLine(21,12,24,12,p);c.drawLine(8,9,8,15,p);c.drawLine(12,9,12,15,p);c.drawLine(16,9,16,15,p);break;
+            case "cameraBracket":c.drawRoundRect(3,4,21,10,2,2,p);path.moveTo(7,10);path.lineTo(7,18);path.lineTo(17,18);path.lineTo(17,10);c.drawPath(path,p);c.drawCircle(12,18,2,p);break;
             case "powerMale":c.drawRoundRect(3,8,17,16,2,2,p);c.drawLine(17,10,22,10,p);c.drawLine(17,14,22,14,p);c.drawCircle(22,12,1.3f,p);break;
             case "powerFemale":c.drawRoundRect(3,8,21,16,2,2,p);c.drawCircle(17,12,2.5f,p);c.drawCircle(17,12,0.8f,p);break;
             case "powerSplitter":c.drawLine(3,12,10,12,p);c.drawLine(10,12,17,6,p);c.drawLine(10,12,17,18,p);c.drawCircle(19,5,2,p);c.drawCircle(19,19,2,p);break;
