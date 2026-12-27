@@ -38,7 +38,7 @@ final class Store {
     static final class Product {
         String id=Store.id(), name="", category="Kamera", catalogKey="", catalogSpec="", catalogSource=""; long cost,price;
         JSONObject json() throws JSONException { return new JSONObject().put("id",id).put("name",name).put("category",category).put("cost",cost).put("price",price).put("catalogKey",catalogKey).put("catalogSpec",catalogSpec).put("catalogSource",catalogSource); }
-        static Product read(JSONObject j) { Product p=new Product(); p.id=j.optString("id",p.id); p.name=j.optString("name"); p.category=j.optString("category","Kamera"); p.cost=j.optLong("cost"); p.price=j.optLong("price"); p.catalogKey=j.optString("catalogKey"); p.catalogSpec=j.optString("catalogSpec"); p.catalogSource=j.optString("catalogSource"); return p; }
+        static Product read(JSONObject j) { Product p=new Product(); p.id=j.optString("id",p.id); p.name=j.optString("name"); p.category=j.optString("category","Kamera"); p.cost=j.optLong("cost"); p.price=j.optLong("price"); p.catalogKey=j.optString("catalogKey"); if(p.catalogKey.startsWith("BNC / Konnektör|")||p.catalogKey.startsWith("Power Jak|")||p.catalogKey.startsWith("Montaj|"))p.catalogKey="Aksesuar|"+p.catalogKey.substring(p.catalogKey.indexOf("|")+1); p.catalogSpec=j.optString("catalogSpec"); p.catalogSource=j.optString("catalogSource"); return p; }
     }
     static final class Customer {
         String id=Store.id(),name="",phone="",address="";
