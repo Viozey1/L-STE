@@ -262,7 +262,7 @@ final class AnkaUi {
     }
     private void connectCatalogList(LinearLayout list,boolean inWizard){
         if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizardCameraSubcategory="Tümü";wizard();});
-        if((inWizard?wizardCategory:productCategory).equals("Kamera"))chips(body,new String[]{"Tümü","IP kamera","AHD kamera","HD-TVI kamera","HD-CVI kamera","Analog kamera","Wi-Fi kamera"},inWizard?wizardCameraSubcategory:cameraSubcategory,c->{if(inWizard)wizardCameraSubcategory=c;else cameraSubcategory=c;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
+        if((inWizard?wizardCategory:productCategory).equals("Kamera"))chips(body,new String[]{"Tümü","Kamera","Dome kamera","IP kamera","Wi-Fi kamera"},inWizard?wizardCameraSubcategory:cameraSubcategory,c->{if(inWizard)wizardCameraSubcategory=c;else cameraSubcategory=c;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         add(body,list);
         catalogRedraw=()->{if(inWizard)renderWizardProducts(list,"");else renderProducts(list,"");};
         catalogRedraw.run();
@@ -292,8 +292,20 @@ final class AnkaUi {
     }
     private void appendCatalog(LinearLayout list,String query,String category,boolean inWizard){
         if(catalogSnapshot==null||catalogSnapshot.items.isEmpty()){
-            add(list,empty("Bu kategoride henüz ürün yok. Ürünleri sen gönderdikçe buraya eklenecek.",null,null));
+            add(list,empty("Bu kategoride henüz ürün yok.",null,null));return;
         }
+        int shown=0;
+        for(Catalog.Item item:catalogSnapshot.items){
+            if(!categoryMatches(item.category,category)||("Kamera".equals(category)&&!cameraSubcategoryMatches(item,inWizard))||catalogProduct(item)!=null)continue;
+            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(inWizard?70:76));
+            b.addView(productPhoto(item.imageAsset),new LinearLayout.LayoutParams(dp(inWizard?56:60),dp(inWizard?54:60)));gap(b,8);
+            LinearLayout c=column();add(c,text(item.name(),14,TEXT,true));
+            if(!item.spec.isEmpty()){gap(c,4);add(c,text(item.spec,12,MUTED,false));}
+            gap(c,4);add(c,text("Fiyat belirle",12,BLUE,true));weight(b,c);
+            b.addView(square("next","Fiyat belirle: "+item.name(),()->catalogPrice(item,inWizard)),new LinearLayout.LayoutParams(dp(40),dp(42)));
+            click(b,()->catalogPrice(item,inWizard));add(list,b);gap(list,10);shown++;
+        }
+        if(shown==0&&list.getChildCount()==0)add(list,empty("Bu kategoride ürün bulunamadı.",null,null));
     }
     private void openCatalogSource(String url){
         try{if(!url.startsWith("https://"))return;a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(RuntimeException ex){toast("Bağlantı açılamadı.");}

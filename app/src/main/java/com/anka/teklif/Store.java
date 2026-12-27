@@ -7,7 +7,7 @@ import java.util.*;
 
 /** Local persistent storage. Quotes retain snapshots of products and customer information. */
 final class Store {
-    static final String[] CATEGORIES = {"Kamera","Kayıt Cihazı","Disk","Aksesuar","Kablo","PoE Switch","Adaptör","İşçilik"};
+    static final String[] CATEGORIES = {"Kamera","Kayıt Cihazı","HDD / SD","Aksesuar","PoE Switch","Adaptör","Kablo","İşçilik"};
     final List<Product> products = new ArrayList<>();
     final List<Customer> customers = new ArrayList<>();
     final List<Quote> quotes = new ArrayList<>();

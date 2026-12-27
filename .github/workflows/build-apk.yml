@@ -42,8 +42,16 @@ jobs:
           with zipfile.ZipFile(apk) as z:
               rows = json.loads(z.read('assets/catalog_seed.json'))['items']
               accessories = json.loads(z.read('assets/catalog_accessories.json'))
-          if rows or accessories:
-              raise SystemExit('Category-only build must not contain product records.')
+          if accessories:
+              raise SystemExit('Accessory products must be included in the single generic catalog.')
+          if not rows:
+              raise SystemExit('Generic catalog is empty.')
+          if any(r.get('brand') or r.get('photoBrand') for r in rows):
+              raise SystemExit('Product catalog must not contain brands.')
+          categories = {r['category'] for r in rows}
+          required = {'Kamera','Kayıt Cihazı','HDD / SD','Aksesuar','PoE Switch','Adaptör','Kablo'}
+          if not required.issubset(categories):
+              raise SystemExit('Missing product categories: ' + ', '.join(sorted(required-categories)))
           cameras = [r for r in rows if r['category'] == 'Kamera']
           recorders = [r for r in rows if r['category'] == 'Kayıt Cihazı']
           referenced = {r.get('imageAsset') for r in rows + accessories if r.get('imageAsset')}
@@ -52,11 +60,13 @@ jobs:
               raise SystemExit('Missing bundled catalog photos: ' + ', '.join(missing))
           dome = [r for r in cameras if 'dome' in str(r.get('type', '')).casefold()]
           other = [r for r in cameras if r not in dome]
-          if any(r.get('imageAsset') != 'product_images/dome-camera.webp' for r in dome):
-              raise SystemExit('Dome cameras must share the dome photo.')
-          if any(r.get('imageAsset') != 'product_images/camera.webp' for r in other):
-              raise SystemExit('All other cameras must share the generic camera photo.')
-          print('Offline catalog assets loaded: ' + str(len(cameras)) + ' camera groups (' + str(len(dome)) + ' dome), ' + str(len(recorders)) + ' recorders, ' + str(len(accessories)) + ' accessories')
+          if len(cameras) != 40:
+              raise SystemExit('Expected 4 camera types × 10 megapixel options.')
+          if len(recorders) != 4:
+              raise SystemExit('Expected 4 recorder channel options.')
+          if any(r.get('brand') or r.get('photoBrand') for r in rows):
+              raise SystemExit('Brand metadata must remain empty.')
+          print('Offline generic catalog loaded: ' + str(len(cameras)) + ' camera options, ' + str(len(recorders)) + ' recorder options, ' + str(len(rows)) + ' total options')
           print('Verified all ' + str(len(referenced)) + ' referenced photos are bundled in the APK.')
           PY
       - name: Sign and verify permanent release certificate

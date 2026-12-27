@@ -21,7 +21,7 @@ final class Catalog {
         String brand="",model="",category="",spec="",source="",type="",subCategory="",imageAsset="",megapixels="",photoModel="",photoBrand="";
         boolean turkey;
         String key(){return category+"|"+brand.toUpperCase(Locale.ROOT)+"|"+model.toUpperCase(Locale.ROOT);}
-        String name(){return "Kamera".equals(category)?model:brand+" "+model;}
+        String name(){return model;}
         String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
         JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory).put("type",type).put("megapixels",megapixels).put("photoModel",photoModel).put("photoBrand",photoBrand);}
         static Item read(JSONObject o){
@@ -42,7 +42,15 @@ final class Catalog {
     // The catalog is bundled in the APK. No local cache is created or read;
     // the first launch and all later launches work without an internet connection.
     Snapshot load() {
-        return new Snapshot(new ArrayList<>(),System.currentTimeMillis());
+        ArrayList<Item> items=new ArrayList<>();
+        try(InputStream in=context.getAssets().open("catalog_seed.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            byte[] buffer=new byte[8192];int n;
+            while((n=in.read(buffer))!=-1){out.write(buffer,0,n);if(out.size()>8*1024*1024)throw new IOException("Katalog sınırı aşıldı.");}
+            JSONObject root=new JSONObject(new String(out.toByteArray(),StandardCharsets.UTF_8));
+            JSONArray rows=root.getJSONArray("items");
+            for(int i=0;i<rows.length();i++)items.add(Item.read(rows.getJSONObject(i)));
+            return new Snapshot(items,root.optLong("updated",System.currentTimeMillis()));
+        }catch(Exception ex){return new Snapshot(new ArrayList<>(),System.currentTimeMillis());}
     }
     private void attachImages(List<Item> items) {
         try(InputStream in=context.getAssets().open("product_images.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){

@@ -65,14 +65,14 @@ def shot(name):
 
 def fixture():
     items=[
-        ("p1","Dahua 5 MP Bullet Kamera","Kamera",110000,150000,4),
-        ("p2","Dahua 8 Kanal XVR Kayıt Cihazı","Kayıt Cihazı",240000,320000,1),
-        ("p3","1 TB Güvenlik Diski (HDD)","Disk",130000,180000,1),
-        ("p4","Kablo ve Aksesuar","Aksesuar",70000,100000,1),
-        ("p5","Montaj ve İşçilik","İşçilik",50000,200000,1),
+        ("p1","Kamera 5 MP","Kamera",110000,150000,4),
+        ("p2","Kayıt cihazı 8 Kanal","Kayıt Cihazı",240000,320000,1),
+        ("p3","HDD 1 TB","HDD / SD",130000,180000,1),
+        ("p4","BNC + Power jak set","Aksesuar",70000,100000,1),
+        ("p5","İşçilik","İşçilik",50000,200000,1),
     ]
     products=[dict(id=i,name=n,category=c,cost=k,price=p) for i,n,c,k,p,_ in items]
-    products.insert(3,dict(id="p6",name="Cat6 UTP Kablo (305 m)",category="Aksesuar",cost=220000,price=280000))
+    products.insert(3,dict(id="p6",name="CAT6 kablo",category="Kablo",cost=220000,price=280000))
     lines=[dict(productId=i,name=n,category=c,cost=k,price=p,qty=q) for i,n,c,k,p,q in items]
     now=dt.datetime.now()
     def stamp(months):
@@ -109,17 +109,18 @@ def main():
     adb("install","-r",apk)
     # Confirm the app starts with category tabs only and no preloaded products.
     launch();tap("Ürünler")
-    for category in ["Kamera","Kayıt Cihazı","Disk / HDD","Aksesuar","Kablo","PoE Switch","Adaptör","İşçilik"]:
+    for category in ["Kamera","Kayıt Cihazı","HDD / SD","Aksesuar"]:
         find(category)
-    find_contains("Bu kategoride henüz ürün yok")
+    find_contains("Kamera 1 MP")
+    find("Dome kamera")
     shot("13-category-only.png")
     fixture()
     launch();find("Yeni Teklif Oluştur");shot("01-home.png")
     # Reinstall the published APK over a populated install, then verify data.
     adb("install","-r",apk)
-    launch();tap("Ürünler");find("Dahua 5 MP Bullet Kamera")
+    launch();tap("Ürünler");find("Kamera 5 MP")
     launch()
-    tap("Ürünler");find("Dahua 5 MP Bullet Kamera");shot("02-products.png")
+    tap("Ürünler");find("Kamera 5 MP");shot("02-products.png")
     tap("Ürün işlemleri",0);find("Düzenle");shot("08-product-menu.png");tap("Düzenle");tap("Kategori seç");find("Kategori");shot("09-category-picker.png");tap("Vazgeç")
     launch();tap("Yeni Teklif Oluştur");tap("Kayıtlı Müşteri Seç");find("Müşteri Seç");shot("10-customer-picker.png");tap("Örnek Müşteri");tap("Devam Et");find("Adedi artır")
     for _ in range(4):tap("Adedi artır",0)
