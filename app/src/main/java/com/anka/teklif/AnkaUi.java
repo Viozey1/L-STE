@@ -519,7 +519,8 @@ final class AnkaUi {
     }
     private File makePdf(Quote q) throws IOException {
         File folder=new File(a.getCacheDir(),"quotes");if(!folder.isDirectory()&&!folder.mkdirs())throw new IOException("PDF klasörü açılamadı.");
-        File file=new File(folder,q.number+"-"+q.id+".pdf");
+        if(q.number==null||!q.number.matches("[A-Za-z0-9_-]+"))throw new IOException("Teklif numarası geçersiz.");
+        File file=new File(folder,q.number+".pdf");
         PdfDocument doc=new PdfDocument();
         try{
             int page=1,index=0;boolean first=true;
