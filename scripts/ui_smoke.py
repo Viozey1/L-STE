@@ -91,15 +91,16 @@ def main():
     fixture()
     launch();find("Yeni Teklif Oluştur");shot("01-home.png")
     tap("Ürünler");find("Dahua 5 MP Bullet Kamera");shot("02-products.png")
-    launch();tap("Yeni Teklif Oluştur");tap("Kayıtlı Müşteri Seç");tap("Örnek Müşteri");tap("Devam Et");find("Adedi artır")
+    tap("Ürün işlemleri",0);find("Düzenle");shot("08-product-menu.png");tap("Düzenle");tap("Kategori seç");find("Kategori");shot("09-category-picker.png");tap("Vazgeç")
+    launch();tap("Yeni Teklif Oluştur");tap("Kayıtlı Müşteri Seç");find("Müşteri Seç");shot("10-customer-picker.png");tap("Örnek Müşteri");tap("Devam Et");find("Adedi artır")
     for _ in range(4):tap("Adedi artır",0)
     tap("Adedi artır",1);tap("Adedi artır",2);shot("03-new-quote.png")
-    launch();tap("Teklifler");tap("TKL-0001");find("Genel Toplam");shot("04-quote-detail.png")
+    launch();tap("Teklifler");tap("TKL-0001");find("Genel Toplam");shot("04-quote-detail.png");tap("Onaylandı");find("Teklif Durumu");shot("11-status-dialog.png");tap("Vazgeç")
     tap("PDF");find("Teklif PDF Önizleme");shot("05-pdf.png")
     assert not any("PDF oluşturulamadı" in (n.get("text") or "") for n in nodes())
-    launch();tap("Raporlar");find("Aylık Ciro");shot("06-reports.png")
+    launch();tap("Raporlar");find("Aylık Ciro");shot("06-reports.png");tap("Özel");tap("Tarih aralığı seç");find("Başlangıç Tarihi");shot("12-date-picker.png");tap("Vazgeç")
     shell("wm size 1080x2400");shell("wm density 440");launch();find("Yeni Teklif Oluştur");shot("07-home-tall.png")
-    assert len(list(OUT.glob("*.png")))==7
+    assert len(list(OUT.glob("*.png")))==12
     print("ANKA emulator smoke test passed",flush=True)
 
 if __name__=="__main__":
