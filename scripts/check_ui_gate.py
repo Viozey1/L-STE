@@ -14,12 +14,16 @@ for p in (source/'java').rglob('*.java'):
 print('ANKA centralized UI gate passed')
 import base64
 asset_file=source/'assets/reference_art.txt'
-required={'hero','stat_file','stat_check','stat_clock','stat_coins','tile_box','tile_users','tile_file','tile_chart','product_camera','product_xvr','product_disk','product_cable','wizard_camera','wizard_xvr','wizard_disk','detail_pdf','detail_share','detail_edit','detail_avatar','pdf_brand','pdf_wave_top','pdf_wave_bottom','report_coins','report_chart','report_trophy'}
+required={'product_camera','product_xvr','product_disk','product_cable','wizard_camera','wizard_xvr','wizard_disk'}
 assets={}
 for entry in asset_file.read_text().splitlines():
     key,encoded=entry.split('=',1)
     raw=base64.b64decode(encoded,validate=True)
     assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP', f'Invalid reference artwork: {key}'
     assets[key]=raw
-assert required <= assets.keys(), f'Missing design artwork: {required-assets.keys()}'
+assert required == assets.keys(), f'Only unchanged product photos may be raster assets: {assets.keys()}'
+text=ui.read_text()
+for forbidden in ('new AlertDialog.Builder', 'new android.app.DatePickerDialog', 'new Spinner(', 'Toast.makeText(', 'ReferenceStage', 'artwork("hero"', 'artwork("stat_', 'artwork("tile_'):
+    assert forbidden not in text, f'Centralized vector/popup rule violated: {forbidden}'
+assert text.count('new Dialog(a)') == 1, 'All owned dialogs must use the same panel' 
 print('Reference artwork gate passed')
