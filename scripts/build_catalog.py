@@ -77,13 +77,11 @@ def normalize(row, recorder):
 
 def camera_group_name(item):
     kind = item.get("type", "")
-    prefix = item.get("subCategory", "|IP kamera|").strip("|").split("|")
-    connection = " / ".join(x.replace(" kamera", "") for x in prefix if x)
     model_type = kind or "Genel kamera"
-    mp = item.get("megapixels") or "MP bilgisi belirtilmemiş"
+    mp = item.get("megapixels") or ""
     if str(mp).lower().endswith("mp"):
         mp = str(mp)[:-2].strip()
-    return f"{connection} {model_type} • {mp} MP".strip()
+    return f"{model_type} • {mp} MP".strip() if mp else ""
 
 
 def group_cameras(products):
@@ -94,6 +92,8 @@ def group_cameras(products):
             result[(item["category"], item["brand"].upper(), item["model"].upper())] = item
             continue
         name = camera_group_name(item)
+        if not name:
+            continue
         key = ("Kamera", "GENEL", name.upper())
         if key not in grouped:
             grouped[key] = dict(brand="Genel", model=name, category="Kamera",
