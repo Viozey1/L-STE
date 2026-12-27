@@ -1,0 +1,37 @@
+name: ANKA APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Verify UI and calculations
+        run: |
+          python3 scripts/check_ui_gate.py
+          mkdir -p /tmp/anka-tests
+          javac -encoding UTF-8 -d /tmp/anka-tests app/src/main/java/com/anka/teklif/Money.java tests/MoneyTest.java
+          java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
+      - name: Build and lint
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ANKA-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
