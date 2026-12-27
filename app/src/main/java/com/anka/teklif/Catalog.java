@@ -19,13 +19,13 @@ final class Catalog {
     private final Context context;
     Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v2.json"));}
     static final class Item {
-        String brand="",model="",category="",spec="",source="",type="",subCategory="",imageAsset="";
+        String brand="",model="",category="",spec="",source="",type="",subCategory="",imageAsset="",megapixels="",photoModel="",photoBrand="";
         boolean turkey;
         String key(){return category+"|"+brand.toUpperCase(Locale.ROOT)+"|"+model.toUpperCase(Locale.ROOT);}
-        String name(){return brand+" "+model;}
+        String name(){return "Kamera".equals(category)?model:brand+" "+model;}
         String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
-        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory);}
-        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");if(i.subCategory.isEmpty()&&"Kamera".equals(i.category))i.subCategory="|IP kamera|";return i;}
+        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory).put("type",type).put("megapixels",megapixels).put("photoModel",photoModel).put("photoBrand",photoBrand);}
+        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");i.type=o.optString("type");i.megapixels=o.optString("megapixels");i.photoModel=o.optString("photoModel");i.photoBrand=o.optString("photoBrand");if(i.subCategory.isEmpty()&&"Kamera".equals(i.category))i.subCategory="|IP kamera|";return i;}
     }
     static final class Snapshot {
         final List<Item> items; final long updated;
@@ -42,7 +42,7 @@ final class Catalog {
         JSONArray array=o.getJSONArray("items"); ArrayList<Item> items=new ArrayList<>();
         for(int n=0;n<array.length();n++)items.add(Item.read(array.getJSONObject(n)));
         if(items.isEmpty())throw new IOException("Boş katalog.");
-        List<Item> merged=withAccessories(items);attachImages(merged);return new Snapshot(merged,o.getLong("updated"));
+        List<Item> merged=withAccessories(groupCameras(items));attachImages(merged);return new Snapshot(merged,o.getLong("updated"));
     }
     private void attachImages(List<Item> items) {
         try(InputStream in=context.getAssets().open("product_images.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
@@ -84,7 +84,32 @@ final class Catalog {
         byte[] bytes=new JSONObject().put("updated",now).put("items",array).toString().getBytes(StandardCharsets.UTF_8);
         FileOutputStream out=cache.startWrite();
         try{out.write(bytes);cache.finishWrite(out);}catch(Exception e){cache.failWrite(out);throw e;}
-        List<Item> merged=withAccessories(sorted);attachImages(merged);return new Snapshot(merged,now);
+        List<Item> merged=withAccessories(groupCameras(sorted));attachImages(merged);return new Snapshot(merged,now);
+    }
+    private static List<Item> groupCameras(List<Item> source){
+        LinkedHashMap<String,Item> grouped=new LinkedHashMap<>();
+        for(Item original:source){
+            if(!"Kamera".equals(original.category)||("Genel".equals(original.brand)&&!original.photoModel.isEmpty())){
+                grouped.putIfAbsent(original.key(),original);continue;
+            }
+            StringJoiner connection=new StringJoiner(" / ");
+            for(String part:original.subCategory.split("\\|"))if(!part.isEmpty())connection.add(part.replace(" kamera",""));
+            String mp=original.megapixels==null?"":original.megapixels.trim();
+            if(mp.toLowerCase(Locale.ROOT).endsWith("mp"))mp=mp.substring(0,mp.length()-2).trim();
+            String kind=original.type==null||original.type.isEmpty()?"Genel kamera":original.type;
+            String model=(connection.length()==0?"IP":connection.toString())+" "+kind+" • "+(mp.isEmpty()?"MP bilgisi belirtilmemiş":mp+" MP");
+            Item item=new Item();item.brand="Genel";item.model=model;item.category="Kamera";item.type=kind;
+            item.megapixels=mp;item.subCategory=original.subCategory;item.source=original.source;
+            item.photoModel=original.model;item.photoBrand=original.brand;item.turkey=original.turkey;
+            item.spec=mp.isEmpty()?"Megapiksel bilgisi belirtilmemiş":mp+" MP";
+            Item previous=grouped.get(item.key());
+            if(previous==null)grouped.put(item.key(),item);
+            else{
+                if(previous.source.isEmpty()&&!item.source.isEmpty()){previous.source=item.source;previous.photoModel=item.photoModel;previous.photoBrand=item.photoBrand;}
+                if(item.turkey)previous.turkey=true;
+            }
+        }
+        return new ArrayList<>(grouped.values());
     }
     private static void downloadType(String file,boolean recorder,Map<String,Item> out) throws Exception {
         Map<String,Item> stage=new LinkedHashMap<>();
@@ -121,7 +146,7 @@ final class Catalog {
                     case "model":i.model=value(r);break;
                     case "type":case "kind":i.type=value(r);break;
                     case "ip_rating":specs.put("Koruma",value(r));break;
-                    case "resolution":nested(r,specs,"label","Çözünürlük","megapixels","MP");break;
+                    case "resolution":nested(r,specs,"label","Çözünürlük","megapixels","MP");i.megapixels=specs.getOrDefault("MP","");break;
                     case "lens":nested(r,specs,"focal_length_mm","Lens (mm)");break;
                     case "night_vision":nested(r,specs,"range_m","Gece görüşü (m)");break;
                     case "channels":nested(r,specs,"ip","IP kanal","analog","Analog kanal");break;
@@ -142,10 +167,12 @@ final class Catalog {
                 if(!connectivity.isEmpty())specs.put("Bağlantı",connectivity.replace("coax","Koaksiyel"));
                 if(connectivity.contains("coax")||connectivity.contains("analog"))specs.put("Video formatı",i.subCategory.substring(1,i.subCategory.length()-1).replace("|",", ").replace(" kamera",""));
             }
-            String type=translatedType(i.type);
+            String type=translatedType(i.type);i.type=type;
             StringJoiner description=new StringJoiner(" • ");if(!type.isEmpty())description.add(type);
             for(Map.Entry<String,String> s:specs.entrySet())if(!s.getValue().isEmpty())description.add(s.getKey()+": "+s.getValue());
-            i.spec=description.toString();out.putIfAbsent(i.key(),i);
+            i.spec=description.toString();
+            if(!recorder){i.photoModel=i.model;i.photoBrand=i.brand;}
+            out.putIfAbsent(i.key(),i);
         }
         r.endArray();
     }
