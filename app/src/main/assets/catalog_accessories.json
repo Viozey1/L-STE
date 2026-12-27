@@ -517,84 +517,11 @@
   },
   {
     "brand": "Genel",
-    "model": "6 TB HDD",
+    "model": "5 TB HDD",
     "category": "Disk",
-    "spec": "6 TB",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true,
-    "photoModel": "WD64PURZ"
-  },
-  {
-    "brand": "Genel",
-    "model": "8 TB HDD",
-    "category": "Disk",
-    "spec": "8 TB",
-    "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
-    "turkey": true,
-    "photoModel": "WD85PURZ"
-  },
-  {
-    "brand": "Genel",
-    "model": "10 TB HDD",
-    "category": "Disk",
-    "spec": "10 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD101PURP"
-  },
-  {
-    "brand": "Genel",
-    "model": "12 TB HDD",
-    "category": "Disk",
-    "spec": "12 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD121PURP"
-  },
-  {
-    "brand": "Genel",
-    "model": "14 TB HDD",
-    "category": "Disk",
-    "spec": "14 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD142PURP"
-  },
-  {
-    "brand": "Genel",
-    "model": "18 TB HDD",
-    "category": "Disk",
-    "spec": "18 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD181PURP"
-  },
-  {
-    "brand": "Genel",
-    "model": "22 TB HDD",
-    "category": "Disk",
-    "spec": "22 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD221PURP"
-  },
-  {
-    "brand": "Genel",
-    "model": "24 TB HDD",
-    "category": "Disk",
-    "spec": "24 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD241PURP"
-  },
-  {
-    "brand": "Genel",
-    "model": "26 TB HDD",
-    "category": "Disk",
-    "spec": "26 TB",
-    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
-    "turkey": false,
-    "photoModel": "WD260PURP"
+    "spec": "5 TB",
+    "source": "https://www.seagate.com/products/video-3-5/surveillance-drives/skyhawk/",
+    "turkey": false
   },
   {
     "brand": "Genel",
