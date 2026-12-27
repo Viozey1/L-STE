@@ -254,13 +254,16 @@ final class AnkaUi {
     }
     private boolean cameraSubcategoryMatches(Catalog.Item item,boolean inWizard){String filter=inWizard?wizardCameraSubcategory:cameraSubcategory;return "Tümü".equals(filter)||item.subCategory.contains("|"+filter+"|")||filter.equals(item.subCategory);}
     private boolean matches(String text,String query){return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));}
-    // Product imports are paused until the user supplies the new catalog.
+    // Load the brand-free catalog bundled into the APK; it works fully offline.
     private void requestCatalog(boolean force){
         catalogAttempted=true;catalogBusy=false;catalogError="";
-        catalogSnapshot=new Catalog.Snapshot(new ArrayList<>(),System.currentTimeMillis());
+        catalogSnapshot=remoteCatalog.load();
+        if(catalogSnapshot==null||catalogSnapshot.items.isEmpty())
+            catalogError="Yerel ürün kataloğu yüklenemedi.";
         if(catalogRedraw!=null)catalogRedraw.run();
     }
     private void connectCatalogList(LinearLayout list,boolean inWizard){
+        if(!catalogAttempted)requestCatalog(false);
         if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizardCameraSubcategory="Tümü";wizard();});
         if((inWizard?wizardCategory:productCategory).equals("Kamera"))chips(body,new String[]{"Tümü","Kamera","Dome kamera","IP kamera","Wi-Fi kamera"},inWizard?wizardCameraSubcategory:cameraSubcategory,c->{if(inWizard)wizardCameraSubcategory=c;else cameraSubcategory=c;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         add(body,list);
