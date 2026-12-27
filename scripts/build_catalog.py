@@ -28,6 +28,8 @@ def normalize(row, recorder):
         return None
     category = "Kayıt Cihazı" if recorder else "Kamera"
     kind = scalar(row.get("kind" if recorder else "type"))
+    connectivity = [scalar(v).casefold() for v in row.get("connectivity", []) or []] if not recorder else []
+    sub_category = "Wi-Fi kamera" if any(v in {"wifi", "wi-fi"} for v in connectivity) else ("IP kamera" if not recorder else "")
     details = [TYPES.get(kind.lower(), kind)] if kind else []
     fields = [("resolution", "label", "Çözünürlük"),
               ("resolution", "megapixels", "MP"), ("lens", "focal_length_mm", "Lens (mm)"),
@@ -45,7 +47,7 @@ def normalize(row, recorder):
         details.append("Koruma: " + scalar(row["ip_rating"]))
     source = next((s[:512] for s in row.get("sources", []) or [] if isinstance(s, str) and s.startswith("https://")), "")
     turkey = any(scalar(s).casefold() in {"tr", "turkey", "türkiye"} for s in row.get("markets", []) or [])
-    return dict(brand=brand, model=model, category=category, spec=" • ".join(details), source=source, turkey=turkey)
+    return dict(brand=brand, model=model, category=category, spec=" • ".join(details), source=source, turkey=turkey, subCategory=sub_category)
 
 
 def fetch(file):

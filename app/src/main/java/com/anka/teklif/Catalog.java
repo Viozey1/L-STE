@@ -19,13 +19,13 @@ final class Catalog {
     private final Context context;
     Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v1.json"));}
     static final class Item {
-        String brand="",model="",category="",spec="",source="",type="";
+        String brand="",model="",category="",spec="",source="",type="",subCategory="";
         boolean turkey;
         String key(){return category+"|"+brand.toUpperCase(Locale.ROOT)+"|"+model.toUpperCase(Locale.ROOT);}
         String name(){return brand+" "+model;}
         String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
-        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey);}
-        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");return i;}
+        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory);}
+        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");if(i.subCategory.isEmpty()&&"Kamera".equals(i.category))i.subCategory="IP kamera";return i;}
     }
     static final class Snapshot {
         final List<Item> items; final long updated;
@@ -120,6 +120,7 @@ final class Catalog {
                     case "storage":if(recorder)nested(r,specs,"bays","Disk yuvası","max_capacity_per_bay_tb","Disk başına TB");else r.skipValue();break;
                     case "poe":nested(r,specs,"ports","PoE port");break;
                     case "audio":nested(r,specs,"microphone","Mikrofon","two_way","Çift yönlü ses");break;
+                    case "connectivity":i.subCategory=connectivity(r);break;
                     case "markets":i.turkey=containsTurkey(r);break;
                     case "sources":i.source=firstSource(r);break;
                     default:r.skipValue();
@@ -127,12 +128,17 @@ final class Catalog {
             }
             r.endObject();
             String brand=canonical(i.brand);if(brand==null||i.model.isEmpty())continue;i.brand=brand;
+            if(i.subCategory.isEmpty())i.subCategory="IP kamera";
             String type=translatedType(i.type);
             StringJoiner description=new StringJoiner(" • ");if(!type.isEmpty())description.add(type);
             for(Map.Entry<String,String> s:specs.entrySet())if(!s.getValue().isEmpty())description.add(s.getKey()+": "+s.getValue());
             i.spec=description.toString();out.putIfAbsent(i.key(),i);
         }
         r.endArray();
+    }
+    private static String connectivity(JsonReader r) throws IOException{
+        if(r.peek()!=JsonToken.BEGIN_ARRAY){r.skipValue();return "IP kamera";}
+        boolean wifi=false;r.beginArray();while(r.hasNext()){String v=value(r);if(v.equalsIgnoreCase("wifi")||v.equalsIgnoreCase("wi-fi"))wifi=true;}r.endArray();return wifi?"Wi-Fi kamera":"IP kamera";
     }
     private static String canonical(String s){for(String b:BRANDS)if(b.equalsIgnoreCase(s))return b;return null;}
     private static String value(JsonReader r) throws IOException {

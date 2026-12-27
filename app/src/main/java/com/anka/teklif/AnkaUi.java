@@ -57,6 +57,7 @@ final class AnkaUi {
     private final Activity a; private final Store data;
     private LinearLayout root, body;
     private String screen="home", productCategory="Tümü", wizardCategory="Tümü", quoteFilter="Tümü", reportRange="Bu Ay";
+    private String cameraSubcategory="Tümü",wizardCameraSubcategory="Tümü";
     private int step=0;
     private Quote draft,selected;
     private EditText wizardName,wizardPhone,wizardAddress,wizardDiscount,wizardVat,wizardValidity,wizardNotes;
@@ -244,8 +245,9 @@ final class AnkaUi {
     }
     private boolean categoryMatches(String category,String filter){
         if("Tümü".equals(filter)||filter.equals(category))return true;
-        return "Aksesuar".equals(filter)&&Arrays.asList("Kablo","BNC / Konnektör","PoE Switch","Adaptör","Montaj").contains(category);
+        return "Aksesuar".equals(filter)&&"Aksesuar".equals(category);
     }
+    private boolean cameraSubcategoryMatches(Catalog.Item item,boolean inWizard){String filter=inWizard?wizardCameraSubcategory:cameraSubcategory;return "Tümü".equals(filter)||filter.equals(item.subCategory);}
     private boolean matches(String text,String query){return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));}
     // No sample product creation. Catalog is downloaded only on first use or explicit refresh.
     private void requestCatalog(boolean force){
@@ -268,7 +270,8 @@ final class AnkaUi {
     private void connectCatalogList(LinearLayout list,boolean inWizard){
         final String[] query={""};
         if((!inWizard&&productSearchOpen)||inWizard)search(body,"Marka, model veya ürün ara...",q->{query[0]=q;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
-        if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizard();});
+        if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizardCameraSubcategory="Tümü";wizard();});
+        if((inWizard?wizardCategory:productCategory).equals("Kamera"))chips(body,new String[]{"Tümü","IP kamera","AHD kamera","HD-TVI kamera","HD-CVI kamera","Analog kamera","Wi-Fi kamera"},inWizard?wizardCameraSubcategory:cameraSubcategory,c->{if(inWizard)wizardCameraSubcategory=c;else cameraSubcategory=c;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         add(body,list);
         catalogRedraw=()->{if(inWizard)renderWizardProducts(list,query[0]);else renderProducts(list,query[0]);};
         catalogRedraw.run();requestCatalog(false);
@@ -285,10 +288,10 @@ final class AnkaUi {
         if(inWizard)for(Line line:draft.lines)if(line.productId.startsWith("catalog:"))owned.add(line.productId.substring(8));
         String q=query.trim().toLowerCase(Locale.ROOT);int matching=0,shown=0;
         for(Catalog.Item item:catalogSnapshot.items){
-            if(owned.contains(item.key())||!categoryMatches(item.category,category)||!item.search().contains(q))continue;
+            if(owned.contains(item.key())||!categoryMatches(item.category,category)||("Kamera".equals(category)&&!cameraSubcategoryMatches(item,inWizard))||!item.search().contains(q))continue;
             matching++;if(shown>=catalogLimit)continue;shown++;
             LinearLayout b=row();card(b);pad(b,8,8);
-            b.setMinimumHeight(dp(inWizard?70:76));b.addView(productArtwork(item.category,inWizard),new LinearLayout.LayoutParams(dp(inWizard?56:60),dp(inWizard?54:60)));gap(b,8);
+            b.setMinimumHeight(dp(inWizard?70:76));b.addView(productArtwork(item,inWizard),new LinearLayout.LayoutParams(dp(inWizard?56:60),dp(inWizard?54:60)));gap(b,8);
             LinearLayout c=column();add(c,text(item.name(),14,TEXT,true));if(!item.spec.isEmpty()){gap(c,4);add(c,text(item.spec,12,MUTED,false));}
             gap(c,4);add(c,text("Fiyat belirle",12,BLUE,true));weight(b,c);
             b.addView(square("next","Fiyat belirle: "+item.name(),()->catalogPrice(item,inWizard)),new LinearLayout.LayoutParams(dp(40),dp(42)));
@@ -332,7 +335,7 @@ final class AnkaUi {
     }
     private void renderProducts(LinearLayout list,String q){
         list.removeAllViews();for(Product p:data.products){
-            if(!categoryMatches(p.category,productCategory)||!matches(p.name+" "+p.category+" "+p.catalogSpec,q))continue;
+            if(!categoryMatches(p.category,productCategory)||("Kamera".equals(productCategory)&&!"Tümü".equals(cameraSubcategory))||!matches(p.name+" "+p.category+" "+p.catalogSpec,q))continue;
             LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(76));b.addView(productArtwork(p.category,false),new LinearLayout.LayoutParams(dp(60),dp(60)));gap(b,10);
             LinearLayout c=column();add(c,text(p.name,14,TEXT,true));gap(c,4);TextView price=text("Alış: "+Money.format(p.cost)+"    Satış: "+Money.format(p.price),12,TEXT,false);add(c,price);gap(c,3);add(c,text("Kâr: "+Money.markup(p.cost,p.price),12,GREEN,true));if(!p.catalogSpec.isEmpty())add(c,text(p.catalogSpec,11,MUTED,false));weight(b,c);
             b.addView(square("more","Ürün işlemleri",()->productMenu(p)),new LinearLayout.LayoutParams(dp(24),dp(42)));click(b,()->productEdit(p));add(list,b);gap(list,10);
@@ -348,6 +351,13 @@ final class AnkaUi {
         if(key==null)return new Glyph("edit",BLUE);
         String asset=(wizard&&!"cable".equals(key)?"wizard_":"product_")+key;
         return artwork(asset);
+    }
+    private View productArtwork(Catalog.Item item,boolean wizard){
+        String m=item.model.toUpperCase(Locale.ROOT);
+        if("Power Jak".equals(item.category))return new Glyph(m.contains("ERKEK")?"powerMale":m.contains("DISI")?"powerFemale":m.contains("COKL")?"powerSplitter":"powerAdapter",BLUE);
+        if("BNC / Konnektör".equals(item.category))return new Glyph(m.contains("VIDALI")?"bncScrew":m.contains("YAYLI")?"bncSpring":m.contains("SIKMALI")?"bncCrimp":m.contains("LEHIMLI")?"bncSolder":m.contains("DIS")?"bncFemale":m.contains("BIRLESTIRICI")?"bncJoin":m.startsWith("RJ45")?"rj45":"connector",BLUE);
+        if("Aksesuar".equals(item.category))return new Glyph(m.startsWith("KARE")?"boxSquare":m.startsWith("YUVARLAK")?"boxRound":m.startsWith("SU-GECIRMEZ")?"boxWater":m.startsWith("DIREK")?"mountPole":m.startsWith("KOS")?"mountCorner":"mount",BLUE);
+        return productArtwork(item.category,wizard);
     }
     private void productMenu(Product p){choose(p.name,new String[]{"Düzenle","Sil"},i->{if(i==0)productEdit(p);else confirm("Ürün silinsin mi?","Önceden kaydedilmiş teklifler değişmez.",()->{data.products.remove(p);if(saved())products();});});}
     private void productEdit(Product p){
@@ -405,7 +415,7 @@ final class AnkaUi {
         // Existing quote snapshots stay selectable even if catalog items were deleted.
         List<Product> catalog=new ArrayList<>(data.products);
         for(Line snap:draft.lines){boolean found=false;for(Product p:catalog)if(p.id.equals(snap.productId)){found=true;break;}if(!found){Product p=new Product();p.id=snap.productId;p.name=snap.name;p.category=snap.category;p.price=snap.price;p.cost=snap.cost;catalog.add(p);}}
-        for(Product p:catalog){if(!categoryMatches(p.category,wizardCategory)||!matches(p.name+" "+p.catalogSpec,query))continue;
+        for(Product p:catalog){if(!categoryMatches(p.category,wizardCategory)||("Kamera".equals(wizardCategory)&&!"Tümü".equals(wizardCameraSubcategory))||!matches(p.name+" "+p.catalogSpec,query))continue;
             LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(70));b.addView(productArtwork(p.category,true),new LinearLayout.LayoutParams(dp(56),dp(54)));gap(b,8);
             LinearLayout c=column();Line existing=draftLine(p.id);add(c,text(existing==null?p.name:existing.name,13,TEXT,true));gap(c,4);add(c,text(Money.format(existing==null?p.price:existing.price),14,TEXT,true));weight(b,c);gap(b,5);
             LinearLayout qty=row();TextView count=text(String.valueOf(existing==null?0:existing.qty),16,TEXT,true);count.setGravity(Gravity.CENTER);
@@ -603,6 +613,21 @@ final class AnkaUi {
             case "file":path.moveTo(5,2);path.lineTo(14,2);path.lineTo(20,8);path.lineTo(20,22);path.lineTo(5,22);path.close();path.moveTo(14,2);path.lineTo(14,8);path.lineTo(20,8);c.drawPath(path,p);c.drawLine(8,12,17,12,p);c.drawLine(8,16,17,16,p);break;
             case "connector":c.drawRoundRect(7,5,17,19,1.5f,1.5f,p);c.drawRect(5,8,7,16,p);c.drawRect(17,8,19,16,p);c.drawLine(12,2,12,5,p);c.drawLine(12,19,12,22,p);c.drawLine(10,9,14,9,p);c.drawLine(10,12,14,12,p);c.drawLine(10,15,14,15,p);break;
             case "networkSwitch":c.drawRoundRect(2,6,22,18,2,2,p);for(int i=0;i<4;i++){float portX=4+i*4.5f;c.drawRect(portX,10,portX+3,14,p);}break;
+            case "powerMale":c.drawRoundRect(3,8,17,16,2,2,p);c.drawLine(17,10,22,10,p);c.drawLine(17,14,22,14,p);c.drawCircle(22,12,1.3f,p);break;
+            case "powerFemale":c.drawRoundRect(3,8,21,16,2,2,p);c.drawCircle(17,12,2.5f,p);c.drawCircle(17,12,0.8f,p);break;
+            case "powerSplitter":c.drawLine(3,12,10,12,p);c.drawLine(10,12,17,6,p);c.drawLine(10,12,17,18,p);c.drawCircle(19,5,2,p);c.drawCircle(19,19,2,p);break;
+            case "bncScrew":c.drawRoundRect(5,7,19,17,2,2,p);for(int y=9;y<16;y+=3)c.drawLine(8,y,16,y,p);c.drawLine(19,10,22,10,p);c.drawLine(19,14,22,14,p);break;
+            case "bncSpring":c.drawRoundRect(5,7,19,17,2,2,p);for(int y=9;y<16;y+=3)c.drawLine(8,y,16,y,p);c.drawLine(19,12,23,12,p);break;
+            case "bncCrimp":c.drawRoundRect(5,7,19,17,2,2,p);c.drawLine(8,7,8,17,p);c.drawLine(16,7,16,17,p);c.drawLine(19,12,23,12,p);break;
+            case "bncSolder":c.drawRoundRect(5,7,19,17,2,2,p);c.drawLine(8,12,16,12,p);c.drawLine(12,3,12,7,p);c.drawCircle(12,3,1,p);break;
+            case "bncFemale":c.drawRoundRect(4,7,20,17,2,2,p);c.drawCircle(12,12,3,p);break;
+            case "bncJoin":c.drawRoundRect(2,8,22,16,3,3,p);c.drawLine(12,8,12,16,p);c.drawCircle(4,12,1,p);c.drawCircle(20,12,1,p);break;
+            case "rj45":c.drawRoundRect(4,5,20,19,2,2,p);for(int j=0;j<8;j++)c.drawLine(6+j*1.7f,2,6+j*1.7f,7,p);c.drawLine(7,13,17,13,p);break;
+            case "boxSquare":c.drawRect(3,4,21,20,p);c.drawCircle(12,12,3,p);break;
+            case "boxRound":c.drawCircle(12,12,9,p);c.drawCircle(12,12,3,p);break;
+            case "boxWater":c.drawRoundRect(3,4,21,20,5,5,p);c.drawLine(12,7,12,17,p);c.drawCircle(12,17,2,p);break;
+            case "mountPole":c.drawLine(5,3,5,21,p);c.drawRoundRect(8,7,20,17,2,2,p);c.drawLine(5,12,8,12,p);break;
+            case "mountCorner":path.moveTo(4,20);path.lineTo(4,5);path.lineTo(20,5);path.lineTo(20,9);path.lineTo(8,9);path.lineTo(8,20);path.close();c.drawPath(path,p);break;
             case "powerAdapter":c.drawRoundRect(6,5,18,16,2,2,p);c.drawLine(9,2,9,5,p);c.drawLine(15,2,15,5,p);path.moveTo(12,16);path.lineTo(12,19);path.lineTo(20,19);path.lineTo(20,22);c.drawPath(path,p);break;
             case "mount":c.drawRect(3,4,7,20,p);path.moveTo(7,8);path.lineTo(18,8);path.lineTo(18,12);path.lineTo(13,12);path.lineTo(13,17);c.drawPath(path,p);c.drawOval(9,15,20,20,p);break;
             case "box":path.moveTo(12,2);path.lineTo(22,8);path.lineTo(22,17);path.lineTo(12,22);path.lineTo(2,17);path.lineTo(2,8);path.close();path.moveTo(2,8);path.lineTo(12,14);path.lineTo(22,8);path.moveTo(12,14);path.lineTo(12,22);c.drawPath(path,p);break;

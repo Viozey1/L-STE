@@ -45,9 +45,10 @@ jobs:
           assert len(rows) >= 5000
           assert {r['brand'] for r in rows} == {'Dahua','Hikvision','HiLook','Uniview'}
           assert all('price' not in r and 'cost' not in r for r in rows)
-          assert len(accessories) >= 80
-          assert {r['category'] for r in accessories} >= {'Disk','Kablo','BNC / Konnektör','PoE Switch','Adaptör','Montaj'}
+          assert len(accessories) >= 130
+          assert {r['category'] for r in accessories} >= {'Disk','Kablo','BNC / Konnektör','Power Jak','PoE Switch','Adaptör','Aksesuar'}
           assert len({(r['brand'],r['model'],r['category']) for r in accessories}) == len(accessories)
+          assert all(r['category'] != 'Montaj' for r in accessories)
           assert all(r['source'].startswith('https://') and 'price' not in r and 'cost' not in r for r in accessories)
           print(f'APK includes {len(rows)} camera/recorder records + {len(accessories)} accessory records')
           PY

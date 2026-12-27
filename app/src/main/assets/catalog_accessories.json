@@ -410,7 +410,7 @@
   {
     "brand": "Dahua",
     "model": "PFA130-E",
-    "category": "Montaj",
+    "category": "Aksesuar",
     "spec": "Kamera montaj aksesuarı",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
     "turkey": false
@@ -418,7 +418,7 @@
   {
     "brand": "Dahua",
     "model": "PFA137",
-    "category": "Montaj",
+    "category": "Aksesuar",
     "spec": "Kamera montaj aksesuarı",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
     "turkey": false
@@ -426,7 +426,7 @@
   {
     "brand": "Dahua",
     "model": "PFA152-E",
-    "category": "Montaj",
+    "category": "Aksesuar",
     "spec": "Kamera montaj aksesuarı",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
     "turkey": false
@@ -434,7 +434,7 @@
   {
     "brand": "Dahua",
     "model": "PFA150",
-    "category": "Montaj",
+    "category": "Aksesuar",
     "spec": "Kamera montaj aksesuarı",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
     "turkey": false
@@ -442,7 +442,7 @@
   {
     "brand": "Dahua",
     "model": "PFA136",
-    "category": "Montaj",
+    "category": "Aksesuar",
     "spec": "Kamera montaj aksesuarı",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
     "turkey": false
@@ -702,5 +702,461 @@
     "spec": "BNC ve DC güç bağlantılı hazır kablo",
     "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
     "turkey": true
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD8003PURP",
+    "category": "Disk",
+    "spec": "8 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD101PURP",
+    "category": "Disk",
+    "spec": "10 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD102PURP",
+    "category": "Disk",
+    "spec": "10 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD121PURP",
+    "category": "Disk",
+    "spec": "12 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD122PURP",
+    "category": "Disk",
+    "spec": "12 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD142PURP",
+    "category": "Disk",
+    "spec": "14 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD181PURP",
+    "category": "Disk",
+    "spec": "18 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD221PURP",
+    "category": "Disk",
+    "spec": "22 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD241PURP",
+    "category": "Disk",
+    "spec": "24 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "WD Purple Pro",
+    "model": "WD260PURP",
+    "category": "Disk",
+    "spec": "26 TB • 3,5 inç SATA • AI video kayıt diski",
+    "source": "https://www.westerndigital.com/tr-tr/products/internal-drives/wd-purple-pro-sata-hdd",
+    "turkey": false
+  },
+  {
+    "brand": "Seagate SkyHawk AI",
+    "model": "ST8000VE001",
+    "category": "Disk",
+    "spec": "8 TB • 3,5 inç SATA • AI kayıt diski",
+    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-ai-DS1960-14C-2204TR-tr_TR.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Seagate SkyHawk AI",
+    "model": "ST10000VE001",
+    "category": "Disk",
+    "spec": "10 TB • 3,5 inç SATA • AI kayıt diski",
+    "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-ai-DS1960-14C-2204TR-tr_TR.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Toshiba S300",
+    "model": "HDWV110UZSVA",
+    "category": "Disk",
+    "spec": "1 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
+    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
+    "turkey": false
+  },
+  {
+    "brand": "Toshiba S300",
+    "model": "HDWT720UZSVA",
+    "category": "Disk",
+    "spec": "2 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
+    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
+    "turkey": false
+  },
+  {
+    "brand": "Toshiba S300",
+    "model": "HDWT840UZSVA",
+    "category": "Disk",
+    "spec": "4 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
+    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
+    "turkey": false
+  },
+  {
+    "brand": "Toshiba S300",
+    "model": "HDWT860UZSVA",
+    "category": "Disk",
+    "spec": "6 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
+    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
+    "turkey": false
+  },
+  {
+    "brand": "Toshiba S300",
+    "model": "HDWT380UZSVA",
+    "category": "Disk",
+    "spec": "8 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
+    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
+    "turkey": false
+  },
+  {
+    "brand": "Toshiba S300",
+    "model": "HDWT31AUZSVA",
+    "category": "Disk",
+    "spec": "10 TB • 3,5 inç SATA • 7/24 güvenlik HDD",
+    "source": "https://www.toshiba-storage.com/products/s300-surveillance-hard-drive-2020/",
+    "turkey": false
+  },
+  {
+    "brand": "HiLook",
+    "model": "NS-0518P-125",
+    "category": "PoE Switch",
+    "spec": "16 × Gigabit PoE • 2 × SFP • yönetilemez",
+    "source": "https://www.hikvision.com/tr/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0518p-125/",
+    "turkey": false
+  },
+  {
+    "brand": "Hikvision",
+    "model": "DS-3E1526P-E",
+    "category": "PoE Switch",
+    "spec": "24 × Gigabit PoE • 2 × SFP • web yönetimli",
+    "source": "https://www.hikvision.com/tr/products/transmission/Network-Switches/Pro-Series/ds-3e1526p-e/",
+    "turkey": true
+  },
+  {
+    "brand": "HiLook",
+    "model": "NS-0526P-225",
+    "category": "PoE Switch",
+    "spec": "24 × Gigabit PoE • 2 × SFP • yönetilemez",
+    "source": "https://www.hikvision.com/tr/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0526p-225/",
+    "turkey": false
+  },
+  {
+    "brand": "Dahua",
+    "model": "PFS4218-16GT-230",
+    "category": "PoE Switch",
+    "spec": "18 port • 16 × Gigabit PoE • yönetilebilir",
+    "source": "https://transmission.dahuasecurity.com/en/product-list/Business/Switches/PoESwitchForSecurity/PFS4218-16GT-230",
+    "turkey": true
+  },
+  {
+    "brand": "TP-Link",
+    "model": "TL-SG3428MP",
+    "category": "PoE Switch",
+    "spec": "28 port • 24 × Gigabit PoE+ • 4 × SFP • yönetilebilir",
+    "source": "https://www.tp-link.com/tr/business-networking/omada-switch-l3-l2-managed/tl-sg3428mp/v1/",
+    "turkey": true
+  },
+  {
+    "brand": "TP-Link",
+    "model": "S4500-16GP",
+    "category": "PoE Switch",
+    "spec": "16 × Gigabit • 8 PoE+ • akıllı yönetilebilir",
+    "source": "https://www.tp-link.com/tr/business-networking/omada-switch-poe/s4500-16gp/",
+    "turkey": true
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-VIDALI-ERKEK",
+    "category": "BNC / Konnektör",
+    "spec": "Erkek BNC • vidalı • RG59/RG6 koaksiyel",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-YAYLI-ERKEK",
+    "category": "BNC / Konnektör",
+    "spec": "Erkek BNC • yaylı geçmeli bağlantı",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-SIKMALI-ERKEK",
+    "category": "BNC / Konnektör",
+    "spec": "Erkek BNC • sıkmalı/crimp • RG59",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-LEHIMLI-ERKEK",
+    "category": "BNC / Konnektör",
+    "spec": "Erkek BNC • lehimli kablo bağlantısı",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-DIS-VIDALI",
+    "category": "BNC / Konnektör",
+    "spec": "Dişi BNC • vidalı bağlantı",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-DIS-PANEL",
+    "category": "BNC / Konnektör",
+    "spec": "Dişi BNC • panel montaj",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-ERKEK-ERKEK",
+    "category": "BNC / Konnektör",
+    "spec": "BNC erkek-erkek birleştirici",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-DIS-DIS",
+    "category": "BNC / Konnektör",
+    "spec": "BNC dişi-dişi barrel birleştirici",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-T-ADAPTOR",
+    "category": "BNC / Konnektör",
+    "spec": "BNC T tipi üçlü adaptör",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "BNC-RCA-ADAPTOR",
+    "category": "BNC / Konnektör",
+    "spec": "BNC-RCA dönüştürücü",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "RJ45-CAT5E",
+    "category": "BNC / Konnektör",
+    "spec": "RJ45 8P8C • CAT5e konnektör",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "RJ45-CAT6",
+    "category": "BNC / Konnektör",
+    "spec": "RJ45 8P8C • CAT6 konnektör",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "RJ45-CAT6-SHIELDED",
+    "category": "BNC / Konnektör",
+    "spec": "RJ45 8P8C • CAT6 ekranlı konnektör",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-ERKEK-KABLOLU",
+    "category": "Power Jak",
+    "spec": "DC 5.5 × 2.1 mm • kablolu erkek power jak",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-DISI-KABLOLU",
+    "category": "Power Jak",
+    "spec": "DC 5.5 × 2.1 mm • kablolu dişi power jak",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-ERKEK-VIDALI",
+    "category": "Power Jak",
+    "spec": "DC 5.5 × 2.1 mm • vidalı erkek power jak",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-DISI-VIDALI",
+    "category": "Power Jak",
+    "spec": "DC 5.5 × 2.1 mm • vidalı dişi power jak",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-1-2-GUC-COKL",
+    "category": "Power Jak",
+    "spec": "DC güç çoğaltıcı • 1 erkek giriş / 2 dişi çıkış",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-1-4-GUC-COKL",
+    "category": "Power Jak",
+    "spec": "DC güç çoğaltıcı • 1 erkek giriş / 4 dişi çıkış",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DC-5.5-2.1-PANEL",
+    "category": "Power Jak",
+    "spec": "DC 5.5 × 2.1 mm • panel tipi dişi jak",
+    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KARE-BUAT-100",
+    "category": "Aksesuar",
+    "spec": "Kare kamera buatı • kablo ve bağlantı muhafazası",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "YUVARLAK-BUAT-100",
+    "category": "Aksesuar",
+    "spec": "Yuvarlak kamera buatı • kablo ve bağlantı muhafazası",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "SU-GECIRMEZ-BUAT-IP66",
+    "category": "Aksesuar",
+    "spec": "Su geçirmez kamera buatı • dış ortam",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KAMERA-MONTAJ-AYAGI",
+    "category": "Aksesuar",
+    "spec": "Duvar/tavan kamera montaj ayağı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DIREK-MONTAJ-APARATI",
+    "category": "Aksesuar",
+    "spec": "Direk tipi kamera montaj aparatı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KOSЕ-MONTAJ-APARATI",
+    "category": "Aksesuar",
+    "spec": "Köşe montaj aparatı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KAMERA-BAGLANTI-KUTUSU",
+    "category": "Aksesuar",
+    "spec": "Kamera bağlantı kutusu",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "JUNCTION-BOX-PFA130",
+    "category": "Aksesuar",
+    "spec": "Kamera junction box • PFA130-E",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "JUNCTION-BOX-PFA137",
+    "category": "Aksesuar",
+    "spec": "Kamera junction box • PFA137",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DIREK-APARATI-PFA152",
+    "category": "Aksesuar",
+    "spec": "Direk montaj aparatı • PFA152-E",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KAMERA-ADAPTOR-PLAKA",
+    "category": "Aksesuar",
+    "spec": "Kamera montaj adaptör plakası",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KAMERA-TAVAN-ASKI",
+    "category": "Aksesuar",
+    "spec": "Tavan askı aparatı",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "KAMERA-DUVAR-AYAGI",
+    "category": "Aksesuar",
+    "spec": "Duvar tipi kamera braketi",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
   }
 ]
