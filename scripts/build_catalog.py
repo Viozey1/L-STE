@@ -90,7 +90,7 @@ def group_cameras(products):
     for item in products.values():
         if item["category"] == "Kayıt Cihazı":
             # Hide brand/model identity and group recorders only by total channel capacity.
-            channels = re.findall(r"(?:IP kanal|Analog kanal):\\s*(\\d+)", item.get("spec", ""), re.I)
+            channels = re.findall(r"(?:IP kanal|Analog kanal):\s*(\d+)", item.get("spec", ""), re.I)
             counts = [int(value) for value in channels]
             if not counts:
                 continue
