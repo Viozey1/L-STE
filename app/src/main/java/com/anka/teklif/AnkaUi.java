@@ -30,12 +30,17 @@ import static com.anka.teklif.Store.*;
 final class AnkaUi {
     // Design tokens: modify these to restyle all screens together.
     final int BG, BLUE;
-    static final int SURFACE=0xff0d1926, SURFACE_TOP=0xff122234,
-        BORDER=0xff203449, BLUE_DARK=0xff0054db,
-        TEXT=0xfff5f7fc, MUTED=0xffaabbd0, GREEN=0xff29e88b, PURPLE=0xffbe84fb,
-        GOLD=0xffffca49, NAVY=0xff08316a, WHITE=0xffffffff, PAPER=0xfff7faff;
-    static final int RADIUS=16, SPACE=14;
-    static final String FONT="sans-serif";
+    static final int SURFACE=0xff0a1521, SURFACE_TOP=0xff0f1c29,
+        BORDER=0xff1b2d3e, BLUE_DARK=0xff0050df,
+        TEXT=0xfff6f7fb, MUTED=0xffc2cbd6, GREEN=0xff29e88b, PURPLE=0xffbe84fb,
+        GOLD=0xffffca49, NAVY=0xff08316a, WHITE=0xffffffff, PAPER=0xfff4f5f9;
+    static final int RADIUS=15, SPACE=15;
+    static final float REF_WIDTH=372f, REF_HEIGHT=620f, HERO_HEIGHT=177f;
+    static final String FONT="sans-serif-condensed";
+    private final Map<String,Bitmap> referenceArt=new HashMap<>();
+    private LinearLayout headerRow;
+    private boolean productSearchOpen=false;
+    private long reportFrom=0,reportUntil=Long.MAX_VALUE;
     private final Activity a; private final Store data;
     private LinearLayout root, body;
     private String screen="home", productCategory="Tümü", wizardCategory="Tümü", quoteFilter="Tümü", reportRange="Bu Ay";
@@ -43,7 +48,7 @@ final class AnkaUi {
     private Quote draft,selected;
     private EditText wizardName,wizardPhone,wizardAddress,wizardDiscount,wizardVat,wizardValidity,wizardNotes;
     private boolean editing=false;
-    AnkaUi(Activity a, Store data){this.a=a;this.data=data;this.BG=a.getColor(R.color.anka_background);this.BLUE=a.getColor(R.color.anka_accent);}
+    AnkaUi(Activity a, Store data){this.a=a;this.data=data;this.BG=a.getColor(R.color.anka_background);this.BLUE=a.getColor(R.color.anka_accent);loadReferenceArt();}
     void start(){a.getWindow().setStatusBarColor(BG);a.getWindow().setNavigationBarColor(BG);home();}
     boolean back(){
         hideKeyboard();
@@ -58,7 +63,27 @@ final class AnkaUi {
         }
         return true;
     }
-    private int dp(float v){return Math.round(v*a.getResources().getDisplayMetrics().density);}
+    // All dimensions are proportions of the 372-pixel interior of the supplied design.
+    private float scale(){return Math.min(a.getResources().getDisplayMetrics().widthPixels/REF_WIDTH,a.getResources().getDisplayMetrics().density*1.45f);}
+    private int dp(float v){return Math.round(v*scale());}
+    private void loadReferenceArt(){
+        try(BufferedReader in=new BufferedReader(new InputStreamReader(a.getAssets().open("reference_art.txt"),java.nio.charset.StandardCharsets.UTF_8))){
+            String entry;while((entry=in.readLine())!=null){int split=entry.indexOf('=');if(split<1)continue;byte[] bytes=android.util.Base64.decode(entry.substring(split+1),android.util.Base64.DEFAULT);Bitmap bitmap=BitmapFactory.decodeByteArray(bytes,0,bytes.length);if(bitmap!=null)referenceArt.put(entry.substring(0,split),bitmap);}
+        }catch(IOException ex){throw new IllegalStateException("ANKA tasarım varlıkları eksik",ex);}
+    }
+    private ImageView artwork(String name){ImageView image=new ImageView(a);image.setImageBitmap(referenceArt.get(name));image.setScaleType(ImageView.ScaleType.FIT_CENTER);image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);return image;}
+    private boolean drawArtwork(Canvas c,String name,float x,float y,float width,float height){Bitmap b=referenceArt.get(name);if(b==null)return false;Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);c.drawBitmap(b,null,new RectF(x,y,x+width,y+height),p);return true;}
+    private class ReferenceStage extends ViewGroup{
+        private final List<RectF> positions=new ArrayList<>();
+        ReferenceStage(){super(a);}
+        void place(View view,float x,float y,float w,float h){positions.add(new RectF(x,y,x+w,y+h));addView(view,new ViewGroup.LayoutParams(-2,-2));}
+        private float y(float reference,int w,int h){float base=w/REF_WIDTH;float hero=HERO_HEIGHT*base;if(reference<=HERO_HEIGHT)return reference*base;return hero+(reference-HERO_HEIGHT)*(h-hero)/(REF_HEIGHT-HERO_HEIGHT);}
+        @Override protected void onMeasure(int ws,int hs){
+            int w=MeasureSpec.getSize(ws);int h=Math.max(MeasureSpec.getSize(hs),Math.round(w*REF_HEIGHT/REF_WIDTH));setMeasuredDimension(w,h);
+            for(int i=0;i<getChildCount();i++){RectF p=positions.get(i);getChildAt(i).measure(MeasureSpec.makeMeasureSpec(Math.max(1,Math.round(p.width()*w/REF_WIDTH)),MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(Math.max(1,Math.round(y(p.bottom,w,h)-y(p.top,w,h))),MeasureSpec.EXACTLY));}
+        }
+        @Override protected void onLayout(boolean changed,int l,int t,int r,int b){int w=r-l,h=b-t;for(int i=0;i<getChildCount();i++){RectF p=positions.get(i);int x=Math.round(p.left*w/REF_WIDTH),yy=Math.round(y(p.top,w,h));View v=getChildAt(i);v.layout(x,yy,x+v.getMeasuredWidth(),yy+v.getMeasuredHeight());}}
+    }
     private LinearLayout column(){LinearLayout v=new LinearLayout(a);v.setOrientation(LinearLayout.VERTICAL);return v;}
     private LinearLayout row(){LinearLayout v=new LinearLayout(a);v.setOrientation(LinearLayout.HORIZONTAL);v.setGravity(Gravity.CENTER_VERTICAL);return v;}
     private LinearLayout paddedColumn(){LinearLayout v=column();v.setPadding(dp(SPACE),dp(SPACE),dp(SPACE),dp(SPACE));return v;}
@@ -71,8 +96,8 @@ final class AnkaUi {
         v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x35ffffff),shape(primary?BLUE:SURFACE_TOP,primary?BLUE_DARK:SURFACE,rad,!primary),null));
     }
     private TextView text(String value,float size,int color,boolean bold){
-        TextView t=new TextView(a);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setFontFeatureSettings("tnum");
-        t.setTypeface(Typeface.create(FONT,bold?Typeface.BOLD:Typeface.NORMAL));t.setIncludeFontPadding(false);t.setLineSpacing(dp(2),1);return t;
+        TextView t=new TextView(a);t.setText(value);t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,dp(size)*a.getResources().getConfiguration().fontScale);t.setTextColor(color);t.setFontFeatureSettings("tnum");
+        t.setTypeface(Typeface.create(FONT,bold?Typeface.BOLD:Typeface.NORMAL));t.setIncludeFontPadding(false);t.setLineSpacing(dp(1),1);return t;
     }
     private TextView title(String value){return text(value,21,TEXT,true);}
     private void add(LinearLayout parent,View child){parent.addView(child,new LinearLayout.LayoutParams(-1,-2));}
@@ -82,21 +107,23 @@ final class AnkaUi {
     private void click(View v,Runnable run){v.setOnClickListener(x->run.run());v.setClickable(true);v.setFocusable(true);}
     private void pad(View v,int h,int vert){v.setPadding(dp(h),dp(vert),dp(h),dp(vert));}
     private View button(String label,String icon,boolean primary,Runnable action){
-        LinearLayout box=row();box.setGravity(Gravity.CENTER);ripple(box,primary,14);pad(box,14,15);
+        LinearLayout box=row();box.setGravity(Gravity.CENTER);ripple(box,primary,15);pad(box,14,12);box.setMinimumHeight(dp(primary?46:43));
         if(icon!=null){box.addView(new Glyph(icon,primary?WHITE:BLUE),new LinearLayout.LayoutParams(dp(22),dp(22)));gap(box,9);}
-        TextView t=text(label,15,TEXT,true);t.setGravity(Gravity.CENTER);box.addView(t,new LinearLayout.LayoutParams(-2,-2));click(box,action);box.setContentDescription(label);return box;
+        TextView t=text(label,16,TEXT,true);t.setGravity(Gravity.CENTER);box.addView(t,new LinearLayout.LayoutParams(-2,-2));click(box,action);box.setContentDescription(label);return box;
     }
     private View square(String icon,String desc,Runnable action){
-        LinearLayout b=row();b.setGravity(Gravity.CENTER);ripple(b,false,12);b.addView(new Glyph(icon,TEXT),new LinearLayout.LayoutParams(dp(23),dp(23)));b.setContentDescription(desc);click(b,action);return b;
+        LinearLayout b=row();b.setGravity(Gravity.CENTER);b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22ffffff),null,shape(WHITE,WHITE,12,false)));b.addView(new Glyph(icon,TEXT),new LinearLayout.LayoutParams(dp(23),dp(23)));b.setContentDescription(desc);click(b,action);return b;
     }
     private void begin(String key,String header){
-        screen=key;root=column();root.setBackgroundColor(BG);root.setFitsSystemWindows(false);
+        screen=key;root=column();root.setBackgroundColor(BG);root.setFitsSystemWindows(false);headerRow=null;
         a.setContentView(root);
-        if(header!=null){LinearLayout h=row();pad(h,14,12);h.addView(square("back","Geri",()->back()),new LinearLayout.LayoutParams(dp(42),dp(42)));gap(h,13);weight(h,title(header));add(root,h);}
+        if(header!=null){headerRow=row();pad(headerRow,14,6);headerRow.setMinimumHeight(dp(55));headerRow.addView(square("back","Geri",()->back()),new LinearLayout.LayoutParams(dp(35),dp(43)));gap(headerRow,14);weight(headerRow,title(header));add(root,headerRow);}
         ScrollView scroll=new ScrollView(a);scroll.setFillViewport(true);scroll.setClipToPadding(false);scroll.setVerticalScrollBarEnabled(false);
-        body=column();body.setPadding(dp(SPACE),dp(8),dp(SPACE),dp(18));scroll.addView(body,new ScrollView.LayoutParams(-1,-2));root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        body=column();body.setPadding(dp(SPACE),dp(6),dp(SPACE),dp(14));scroll.addView(body,new ScrollView.LayoutParams(-1,-2));root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
     }
-    private void footer(View v){LinearLayout f=paddedColumn();f.setBackgroundColor(BG);add(f,v);add(root,f);}
+    private void headerAction(String icon,String desc,Runnable action){if(headerRow!=null)headerRow.addView(square(icon,desc,action),new LinearLayout.LayoutParams(dp(38),dp(43)));}
+    private void floatingAdd(String label,Runnable action){LinearLayout f=row();f.setGravity(Gravity.END);pad(f,20,14);TextView plus=text("+",38,WHITE,false);plus.setGravity(Gravity.CENTER);ripple(plus,true,40);plus.setContentDescription(label);click(plus,action);f.addView(plus,new LinearLayout.LayoutParams(dp(58),dp(58)));add(root,f);}
+    private void footer(View v){LinearLayout f=column();f.setPadding(dp(SPACE),dp(8),dp(SPACE),dp(16));f.setBackgroundColor(BG);add(f,v);add(root,f);}
     private void section(String title){gap(body,8);add(body,text(title,18,TEXT,true));gap(body,10);}
     private View empty(String message,String action,Runnable run){LinearLayout b=column();card(b);b.setGravity(Gravity.CENTER);add(b,text(message,15,MUTED,false));if(run!=null){gap(b,14);add(b,button(action,"plus",true,run));}return b;}
     private void hideKeyboard(){View v=a.getCurrentFocus();if(v!=null){((InputMethodManager)a.getSystemService(Activity.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(v.getWindowToken(),0);v.clearFocus();}}
@@ -108,39 +135,54 @@ final class AnkaUi {
         EditText e=input(initial,label,type);add(target,e);gap(target,14);return e;
     }
     private EditText input(String initial,String hint,int type){
-        EditText e=new EditText(a);e.setText(initial);e.setHint(hint);e.setTextSize(15);e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTypeface(Typeface.create(FONT,Typeface.NORMAL));
-        e.setInputType(type);e.setSingleLine((type&InputType.TYPE_TEXT_FLAG_MULTI_LINE)==0);e.setBackground(shape(SURFACE_TOP,SURFACE,12,true));pad(e,14,13);e.setSelectAllOnFocus(false);return e;
+        EditText e=new EditText(a);e.setText(initial);e.setHint(hint);e.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,dp(16)*a.getResources().getConfiguration().fontScale);e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTypeface(Typeface.create(FONT,Typeface.NORMAL));
+        e.setInputType(type);e.setSingleLine((type&InputType.TYPE_TEXT_FLAG_MULTI_LINE)==0);e.setBackground(shape(SURFACE_TOP,SURFACE,12,true));pad(e,14,10);e.setMinHeight(dp(44));e.setSelectAllOnFocus(false);return e;
     }
     private String value(EditText e){return e.getText().toString().trim();}
     private static final int TXT=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, NUM=InputType.TYPE_CLASS_NUMBER, DEC=InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_FLAG_DECIMAL, PHONE=InputType.TYPE_CLASS_PHONE, MULTI=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE;
     private void pair(LinearLayout parent,String label,String val,int color,boolean bold){
         LinearLayout r=row();TextView l=text(label,14,TEXT,bold);weight(r,l);TextView t=text(val,14,color,bold);t.setGravity(Gravity.END);r.addView(t);add(parent,r);gap(parent,9);
     }
-    private View badge(String s,int color){TextView t=text(s,12,color,true);t.setBackground(shape(0xff12352c,0xff103128,20,false));pad(t,10,6);return t;}
+    private View badge(String s,int color){TextView t=text(s,12,color,true);t.setBackground(shape(color==GREEN?0xff00884c:color==GOLD?0xff5b4320:0xff602638,color==GREEN?0xff006c3e:color==GOLD?0xff493518:0xff48202b,20,false));t.setTextColor(color==GREEN?WHITE:color);pad(t,14,6);return t;}
     private void home(){
-        begin("home",null);
-        LinearLayout hero=column();hero.setBackground(shape(BG,0xff071b33,18,false));
-        LinearLayout h=row();h.addView(square("menu","Ayarlar",this::settings),new LinearLayout.LayoutParams(dp(42),dp(42)));View space=new View(a);weight(h,space);h.addView(square("bell","Bekleyen teklifler",()->{quoteFilter="Bekliyor";quotes();}),new LinearLayout.LayoutParams(dp(42),dp(42)));add(hero,h);
-        Brand brand=new Brand(false);add(hero,brand);hero.addView(new Waves(false),new LinearLayout.LayoutParams(-1,dp(38)));add(body,hero);gap(body,12);
+        screen="home";headerRow=null;root=column();root.setBackgroundColor(BG);a.setContentView(root);
+        ScrollView scroll=new ScrollView(a);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
+        ReferenceStage stage=new ReferenceStage();scroll.addView(stage,new ScrollView.LayoutParams(-1,-2));
+        ImageView hero=artwork("hero");hero.setScaleType(ImageView.ScaleType.FIT_XY);hero.setContentDescription("ANKA Güvenlik Sistemleri");hero.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);stage.place(hero,0,0,372,177);
+        View menu=new View(a);menu.setContentDescription("Ayarlar");click(menu,this::settings);stage.place(menu,8,6,48,52);
+        View bell=new View(a);bell.setContentDescription("Bekleyen teklifler");click(bell,()->{quoteFilter="Bekliyor";quotes();});stage.place(bell,317,6,48,52);
         int approved=0,pending=0;long revenue=0;
         for(Quote q:data.quotes){if("Onaylandı".equals(q.status)){approved++;revenue+=Money.net(q.subtotal(),q.discount);}else if("Bekliyor".equals(q.status))pending++;}
-        LinearLayout r=row();weight(r,stat("file","Toplam Teklif",String.valueOf(data.quotes.size()),BLUE));gap(r,12);weight(r,stat("check","Onaylanan",String.valueOf(approved),GREEN));add(body,r);gap(body,12);
-        r=row();weight(r,stat("clock","Bekleyen",String.valueOf(pending),PURPLE));gap(r,12);weight(r,stat("coins","Toplam Ciro",Money.format(revenue),GOLD));add(body,r);gap(body,18);
-        add(body,button("Yeni Teklif Oluştur","plus",true,()->newQuote(null)));gap(body,18);
-        r=row();weight(r,tile("box","Ürünler",this::products));gap(r,12);weight(r,tile("users","Müşteriler",this::customers));add(body,r);gap(body,12);
-        r=row();weight(r,tile("file","Teklifler",()->{quoteFilter="Tümü";quotes();}));gap(r,12);weight(r,tile("chart","Raporlar",this::reports));add(body,r);
+        stage.place(homeStat("stat_file","Toplam Teklif",String.valueOf(data.quotes.size()),false),14,184,166,73);
+        stage.place(homeStat("stat_check","Onaylanan",String.valueOf(approved),false),196,184,165,73);
+        stage.place(homeStat("stat_clock","Bekleyen",String.valueOf(pending),false),14,269,166,73);
+        stage.place(homeStat("stat_coins","Toplam Ciro",Money.format(revenue).replace(",00",""),true),196,269,165,73);
+        LinearLayout create=row();create.setGravity(Gravity.CENTER);ripple(create,true,19);create.addView(new Glyph("plus",WHITE),new LinearLayout.LayoutParams(dp(27),dp(27)));gap(create,9);TextView label=text("Yeni Teklif Oluştur",20,WHITE,true);create.addView(label);create.setContentDescription("Yeni Teklif Oluştur");click(create,()->newQuote(null));stage.place(create,15,363,345,55);
+        stage.place(homeTile("tile_box","Ürünler",this::products),15,437,166,78);
+        stage.place(homeTile("tile_users","Müşteriler",this::customers),194,437,167,78);
+        stage.place(homeTile("tile_file","Teklifler",()->{quoteFilter="Tümü";quotes();}),15,527,166,78);
+        stage.place(homeTile("tile_chart","Raporlar",this::reports),194,527,167,78);
+    }
+    private View homeStat(String asset,String caption,String value,boolean currency){
+        LinearLayout b=row();card(b);pad(b,12,8);
+        b.addView(artwork(asset),new LinearLayout.LayoutParams(dp(37),dp(39)));gap(b,10);
+        LinearLayout c=column();TextView title=text(caption,15,TEXT,false);title.setSingleLine(true);add(c,title);gap(c,4);TextView v=text(value,currency?21:23,TEXT,true);v.setSingleLine(true);v.setAutoSizeTextTypeUniformWithConfiguration(dp(13),dp(currency?21:23),1,android.util.TypedValue.COMPLEX_UNIT_PX);add(c,v);weight(b,c);return b;
+    }
+    private View homeTile(String asset,String label,Runnable action){
+        LinearLayout b=column();b.setGravity(Gravity.CENTER);ripple(b,false,16);pad(b,6,5);
+        b.addView(artwork(asset),new LinearLayout.LayoutParams(dp(36),dp(35)));gap(b,4);TextView t=text(label,16,TEXT,true);t.setGravity(Gravity.CENTER);add(b,t);b.setContentDescription(label);click(b,action);return b;
     }
     private View stat(String icon,String caption,String value,int color){
-        LinearLayout b=row();card(b);b.addView(new Glyph(icon,color),new LinearLayout.LayoutParams(dp(32),dp(32)));gap(b,10);
-        LinearLayout c=column();add(c,text(caption,12,MUTED,false));gap(c,5);TextView v=text(value,19,TEXT,true);v.setMaxLines(2);add(c,v);weight(b,c);return b;
+        LinearLayout b=column();b.setMinimumHeight(dp(82));b.setGravity(Gravity.CENTER_VERTICAL);b.setBackground(shape(color==GREEN?0xff073d2b:0xff302053,color==GREEN?0xff063123:0xff24173e,14,true));pad(b,13,10);
+        LinearLayout top=row();top.addView(artwork("coins".equals(icon)?"report_coins":"report_chart"),new LinearLayout.LayoutParams(dp(25),dp(25)));gap(top,9);top.addView(text(caption,15,color,true));add(b,top);gap(b,5);add(b,text(value,21,WHITE,true));return b;
     }
     private View tile(String icon,String label,Runnable action){
-        LinearLayout b=column();b.setGravity(Gravity.CENTER);ripple(b,false,RADIUS);pad(b,10,15);
-        b.addView(new Glyph(icon,BLUE),new LinearLayout.LayoutParams(dp(32),dp(32)));gap(b,8);TextView t=text(label,15,TEXT,true);t.setGravity(Gravity.CENTER);add(b,t);click(b,action);return b;
+        LinearLayout b=column();b.setGravity(Gravity.CENTER);ripple(b,false,RADIUS);pad(b,6,11);b.setMinimumHeight(dp(70));
+        b.addView(artwork("file".equals(icon)?"detail_pdf":"share".equals(icon)?"detail_share":"detail_edit"),new LinearLayout.LayoutParams(dp(29),dp(29)));gap(b,4);TextView t=text(label,15,TEXT,true);t.setGravity(Gravity.CENTER);add(b,t);b.setContentDescription(label);click(b,action);return b;
     }
     private void chips(LinearLayout target,String[] options,String active,java.util.function.Consumer<String> on){
         HorizontalScrollView s=new HorizontalScrollView(a);s.setHorizontalScrollBarEnabled(false);
-        LinearLayout r=row();for(String option:options){TextView t=text(option,13,TEXT,true);pad(t,15,11);ripple(t,option.equals(active),18);click(t,()->on.accept(option));r.addView(t);gap(r,7);}s.addView(r);add(target,s);gap(target,12);
+        LinearLayout r=row();for(String option:options){TextView t=text(option,14,TEXT,true);pad(t,16,9);t.setGravity(Gravity.CENTER);t.setMinHeight(dp(38));ripple(t,option.equals(active),16);click(t,()->on.accept(option));r.addView(t);gap(r,8);}s.addView(r);add(target,s);gap(target,12);
     }
     private String[] cats(){String[] all=new String[CATEGORIES.length+1];all[0]="Tümü";System.arraycopy(CATEGORIES,0,all,1,CATEGORIES.length);return all;}
     private void search(LinearLayout target,String hint,java.util.function.Consumer<String> change){
@@ -151,18 +193,27 @@ final class AnkaUi {
     private boolean matches(String text,String query){return text.toLowerCase(Money.TR).contains(query.trim().toLowerCase(Money.TR));}
     private void products(){
         begin("products","Ürünler");
+        headerAction("search","Ürün ara",()->{productSearchOpen=!productSearchOpen;products();});
         chips(body,cats(),productCategory,(c)->{productCategory=c;products();});
-        LinearLayout list=column();search(body,"Ürün ara...",q->renderProducts(list,q));add(body,list);renderProducts(list,"");
-        footer(button("Yeni Ürün","plus",true,()->productEdit(null)));
+        LinearLayout list=column();if(productSearchOpen)search(body,"Ürün ara...",q->renderProducts(list,q));add(body,list);renderProducts(list,"");
+        floatingAdd("Yeni Ürün",()->productEdit(null));
     }
     private void renderProducts(LinearLayout list,String q){
         list.removeAllViews();for(Product p:data.products){
             if(!("Tümü".equals(productCategory)||p.category.equals(productCategory))||!matches(p.name+" "+p.category,q))continue;
-            LinearLayout b=row();card(b);b.addView(new ProductArt(p.category),new LinearLayout.LayoutParams(dp(66),dp(62)));gap(b,12);
-            LinearLayout c=column();add(c,text(p.name,15,TEXT,true));gap(c,6);add(c,text("Alış: "+Money.format(p.cost)+"   Satış: "+Money.format(p.price),12,MUTED,false));add(c,text("Kâr: "+Money.markup(p.cost,p.price),13,GREEN,true));weight(b,c);
-            b.addView(square("more","Ürün işlemleri",()->productMenu(p)),new LinearLayout.LayoutParams(dp(38),dp(44)));click(b,()->productEdit(p));add(list,b);gap(list,10);
+            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(85));b.addView(productArtwork(p.category,false),new LinearLayout.LayoutParams(dp(69),dp(68)));gap(b,10);
+            LinearLayout c=column();add(c,text(p.name,16,TEXT,true));gap(c,5);TextView price=text("Alış: "+Money.format(p.cost)+"    Satış: "+Money.format(p.price),14,TEXT,false);add(c,price);gap(c,3);add(c,text("Kâr: "+Money.markup(p.cost,p.price),14,GREEN,true));weight(b,c);
+            b.addView(square("more","Ürün işlemleri",()->productMenu(p)),new LinearLayout.LayoutParams(dp(24),dp(42)));click(b,()->productEdit(p));add(list,b);gap(list,10);
         }
-        if(list.getChildCount()==0)add(list,empty(data.products.isEmpty()?"Henüz ürün eklenmedi.":"Bu filtrede ürün bulunamadı.",null,null));
+        if(list.getChildCount()==0){
+            add(list,empty(data.products.isEmpty()?"Henüz ürün eklenmedi.":"Bu filtrede ürün bulunamadı.",data.products.isEmpty()?"Örnek ürünleri yükle":null,data.products.isEmpty()?()->loadExampleCatalog(this::products):null));
+        }
+    }
+    private View productArtwork(String category,boolean wizard){
+        String key="Kamera".equals(category)?"camera":"Kayıt Cihazı".equals(category)?"xvr":"Disk".equals(category)?"disk":"Aksesuar".equals(category)?"cable":null;
+        if(key==null)return new Glyph("edit",BLUE);
+        String asset=(wizard&&!"cable".equals(key)?"wizard_":"product_")+key;
+        return artwork(asset);
     }
     private void productMenu(Product p){new AlertDialog.Builder(a).setTitle(p.name).setItems(new String[]{"Düzenle","Sil"},(d,i)->{if(i==0)productEdit(p);else confirm("Ürün silinsin mi?","Önceden kaydedilmiş teklifler değişmez.",()->{data.products.remove(p);if(saved())products();});}).show();}
     private void productEdit(Product p){
@@ -195,9 +246,12 @@ final class AnkaUi {
         switch(step){case 0:wizardCustomer();break;case 1:wizardProducts();break;case 2:wizardDetail();break;default:wizardSummary();}
     }
     private void steps(){
-        LinearLayout r=row();String[] labels={"Müşteri","Ürünler","Detay","Özet"};
-        for(int i=0;i<4;i++){LinearLayout v=column();v.setGravity(Gravity.CENTER);TextView n=text(String.valueOf(i+1),15,WHITE,true);n.setGravity(Gravity.CENTER);n.setBackground(shape(i==step?BLUE:i<step?0xff1c5c99:0xff25384b,i==step?BLUE_DARK:0xff24384b,25,false));v.addView(n,new LinearLayout.LayoutParams(dp(35),dp(35)));gap(v,7);TextView l=text(labels[i],12,i==step?TEXT:MUTED,i==step);l.setGravity(Gravity.CENTER);add(v,l);weight(r,v);if(i<3){View bar=new View(a);bar.setBackgroundColor(i<step?BLUE:BORDER);r.addView(bar,new LinearLayout.LayoutParams(dp(13),dp(2)));}}
-        add(body,r);
+        View v=new View(a){
+            @Override protected void onDraw(Canvas c){float w=getWidth(),unit=w/342f;float cy=17*unit;Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setStrokeWidth(2*unit);String[] names={"Müşteri","Ürünler","Detay","Özet"};
+                for(int i=0;i<3;i++){float x=w*(i+.5f)/4f;float next=w*(i+1.5f)/4f;p.setColor(i<step?0xff174f89:BORDER);c.drawLine(x+17*unit,cy,next-17*unit,cy,p);}
+                for(int i=0;i<4;i++){float x=w*(i+.5f)/4f,r=16.5f*unit;p.setShader(new LinearGradient(x,cy-r,x,cy+r,i==step?BLUE:0xff385068,i==step?BLUE_DARK:0xff203143,Shader.TileMode.CLAMP));c.drawCircle(x,cy,r,p);p.setShader(null);pdfText(c,String.valueOf(i+1),x,cy+5*unit,16*unit,WHITE,true,Paint.Align.CENTER);pdfText(c,names[i],x,cy+38*unit,15*unit,i==step?TEXT:MUTED,i==step,Paint.Align.CENTER);}
+            }
+        };v.setContentDescription("Adım "+(step+1)+"/4: "+new String[]{"Müşteri","Ürünler","Detay","Özet"}[step]);body.addView(v,new LinearLayout.LayoutParams(-1,dp(66)));line(body);
     }
     private void wizardCustomer(){
         if(!data.customers.isEmpty()){add(body,button("Kayıtlı Müşteri Seç","users",false,()->{String[] names=new String[data.customers.size()];for(int i=0;i<names.length;i++)names[i]=data.customers.get(i).name;new AlertDialog.Builder(a).setTitle("Müşteri seç").setItems(names,(d,i)->{Customer c=data.customers.get(i);wizardName.setText(c.name);wizardPhone.setText(c.phone);wizardAddress.setText(c.address);}).show();}));gap(body,14);}
@@ -206,7 +260,7 @@ final class AnkaUi {
     }
     private void wizardProducts(){
         LinearLayout list=column();search(body,"Ürün ara...",q->renderWizardProducts(list,q));chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizard();});add(body,list);renderWizardProducts(list,"");
-        LinearLayout foot=row();LinearLayout total=column();add(total,text("Ara Toplam:",13,MUTED,true));gap(total,4);TextView amount=text(Money.format(draft.subtotal()),19,TEXT,true);add(total,amount);weight(foot,total);gap(foot,10);foot.addView(button("Devam Et","next",true,this::advance));footer(foot);wizardAmount=amount;
+        LinearLayout foot=row();foot.setBackground(shape(0xff0c2135,0xff071827,15,true));pad(foot,14,9);LinearLayout total=column();add(total,text("Ara Toplam:",14,TEXT,true));gap(total,2);TextView amount=text(Money.format(draft.subtotal()),19,TEXT,true);add(total,amount);weight(foot,total);gap(foot,8);foot.addView(button("Devam Et","next",true,this::advance),new LinearLayout.LayoutParams(dp(143),dp(46)));footer(foot);wizardAmount=amount;
     }
     private TextView wizardAmount;
     private Line draftLine(String id){for(Line l:draft.lines)if(l.productId.equals(id))return l;return null;}
@@ -216,10 +270,10 @@ final class AnkaUi {
         List<Product> catalog=new ArrayList<>(data.products);
         for(Line snap:draft.lines){boolean found=false;for(Product p:catalog)if(p.id.equals(snap.productId)){found=true;break;}if(!found){Product p=new Product();p.id=snap.productId;p.name=snap.name;p.category=snap.category;p.price=snap.price;p.cost=snap.cost;catalog.add(p);}}
         for(Product p:catalog){if(!("Tümü".equals(wizardCategory)||p.category.equals(wizardCategory))||!matches(p.name,query))continue;
-            LinearLayout b=row();card(b);b.addView(new ProductArt(p.category),new LinearLayout.LayoutParams(dp(54),dp(54)));gap(b,10);
-            LinearLayout c=column();Line existing=draftLine(p.id);add(c,text(existing==null?p.name:existing.name,14,TEXT,true));gap(c,5);add(c,text(Money.format(existing==null?p.price:existing.price),15,TEXT,true));weight(b,c);gap(b,5);
+            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(78));b.addView(productArtwork(p.category,true),new LinearLayout.LayoutParams(dp(65),dp(62)));gap(b,8);
+            LinearLayout c=column();Line existing=draftLine(p.id);add(c,text(existing==null?p.name:existing.name,15,TEXT,true));gap(c,4);add(c,text(Money.format(existing==null?p.price:existing.price),16,TEXT,true));weight(b,c);gap(b,5);
             LinearLayout qty=row();TextView count=text(String.valueOf(existing==null?0:existing.qty),16,TEXT,true);count.setGravity(Gravity.CENTER);
-            View minus=quantityButton("−",false,()->changeQty(p,-1,count));View plus=quantityButton("+",true,()->changeQty(p,1,count));qty.addView(minus,new LinearLayout.LayoutParams(dp(38),dp(44)));qty.addView(count,new LinearLayout.LayoutParams(dp(31),-2));qty.addView(plus,new LinearLayout.LayoutParams(dp(38),dp(44)));b.addView(qty);add(list,b);gap(list,10);
+            View minus=quantityButton("−",false,()->changeQty(p,-1,count));View plus=quantityButton("+",true,()->changeQty(p,1,count));qty.addView(minus,new LinearLayout.LayoutParams(dp(30),dp(32)));qty.addView(count,new LinearLayout.LayoutParams(dp(30),-2));qty.addView(plus,new LinearLayout.LayoutParams(dp(30),dp(32)));b.addView(qty);add(list,b);gap(list,10);
         }
         if(list.getChildCount()==0)add(list,empty(data.products.isEmpty()?"Önce Ürünler bölümünden fiyat listenizi oluşturun.":"Ürün bulunamadı.",null,null));
         gap(list,4);add(list,button("Özel Ürün / Hizmet Ekle","plus",false,()->customLine(list)));
@@ -228,7 +282,7 @@ final class AnkaUi {
         LinearLayout form=paddedColumn();GradientDrawable bg=shape(BG,BG,0,false);form.setBackground(bg);EditText n=field("Ürün / Hizmet","",TXT,form),p=field("Birim fiyat (₺)","",DEC,form),c=field("Maliyet (₺)","0",DEC,form);
         AlertDialog d=new AlertDialog.Builder(a).setTitle("Özel Kalem").setView(form).setNegativeButton("Vazgeç",null).setPositiveButton("Ekle",null).create();d.setOnShowListener(x->d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{try{if(value(n).isEmpty())throw new IllegalArgumentException("Ad gerekli.");Product product=new Product();product.name=value(n);product.category="İşçilik";product.price=Money.parse(value(p));product.cost=Money.parse(value(c));draft.lines.add(Line.from(product));d.dismiss();renderWizardProducts(list,"");refreshWizardAmount();}catch(RuntimeException ex){toast("Ad ve fiyatları kontrol edin.");}}));d.show();
     }
-    private View quantityButton(String label,boolean primary,Runnable action){TextView b=text(label,21,WHITE,true);b.setGravity(Gravity.CENTER);ripple(b,primary,10);b.setContentDescription(primary?"Adedi artır":"Adedi azalt");click(b,action);return b;}
+    private View quantityButton(String label,boolean primary,Runnable action){TextView b=text(label,21,WHITE,true);b.setGravity(Gravity.CENTER);if(primary)ripple(b,true,8);else b.setBackground(shape(0xff2d4a67,0xff223b55,8,false));b.setContentDescription(primary?"Adedi artır":"Adedi azalt");click(b,action);return b;}
     private void changeQty(Product p,int delta,TextView count){
         Line l=draftLine(p.id);if(l==null&&delta>0){l=Line.from(p);draft.lines.add(l);}else if(l!=null){l.qty=Math.max(0,Math.min(Money.MAX_QTY,l.qty+delta));if(l.qty==0)draft.lines.remove(l);}
         l=draftLine(p.id);count.setText(String.valueOf(l==null?0:l.qty));refreshWizardAmount();
@@ -267,43 +321,56 @@ final class AnkaUi {
     private int statusColor(String state){return "Onaylandı".equals(state)?GREEN:"Reddedildi".equals(state)?0xffff8990:GOLD;}
     private String date(long time){return new SimpleDateFormat("dd.MM.yyyy",Money.TR).format(new Date(time));}
     private void detail(Quote q){
-        selected=q;begin("detail","Teklif Detayı");LinearLayout b=row();card(b);weight(b,text(q.number,23,TEXT,true));View status=badge(q.status,statusColor(q.status));click(status,()->new AlertDialog.Builder(a).setTitle("Teklif durumu").setItems(new String[]{"Bekliyor","Onaylandı","Reddedildi"},(d,i)->{q.status=new String[]{"Bekliyor","Onaylandı","Reddedildi"}[i];if(saved())detail(q);}).show());b.addView(status);add(body,b);gap(body,12);
-        quoteInfo(q,true);gap(body,12);LinearLayout r=row();weight(r,tile("file","PDF",()->pdf(q)));gap(r,10);weight(r,tile("share","Paylaş",()->share(q)));gap(r,10);weight(r,tile("edit","Düzenle",()->newQuote(q)));add(body,r);gap(body,10);add(body,button("Teklif Durumunu Değiştir",null,false,()->status.performClick()));
-        gap(body,10);add(body,button("Teklifi Sil",null,false,()->confirm("Teklif silinsin mi?","Bu işlem geri alınamaz.",()->{data.quotes.remove(q);if(saved())quotes();})));
+        selected=q;begin("detail","Teklif Detayı");
+        headerAction("more","Teklif işlemleri",()->new AlertDialog.Builder(a).setTitle(q.number).setItems(new String[]{"Teklif bilgileri","Tahmini kâr (özel)","Teklifi sil"},(d,i)->{if(i==0)new AlertDialog.Builder(a).setTitle("Teklif Bilgileri").setMessage("Geçerlilik: "+q.validity+" gün"+(q.address.isEmpty()?"":"\nAdres: "+q.address)+(q.notes.isEmpty()?"":"\nNot: "+q.notes)).setPositiveButton("Kapat",null).show();else if(i==1)new AlertDialog.Builder(a).setTitle("Tahmini Kâr").setMessage(Money.format(q.profit())).setPositiveButton("Kapat",null).show();else confirm("Teklif silinsin mi?","Bu işlem geri alınamaz.",()->{data.quotes.remove(q);if(saved())quotes();});}).show());
+        LinearLayout b=row();card(b);b.setMinimumHeight(dp(56));weight(b,text(q.number,25,TEXT,true));View status=badge(q.status,statusColor(q.status));click(status,()->new AlertDialog.Builder(a).setTitle("Teklif durumu").setItems(new String[]{"Bekliyor","Onaylandı","Reddedildi"},(d,i)->{q.status=new String[]{"Bekliyor","Onaylandı","Reddedildi"}[i];if(saved())detail(q);}).show());b.addView(status);add(body,b);gap(body,12);
+        quoteInfo(q,true);gap(body,17);LinearLayout r=row();weight(r,tile("file","PDF",()->pdf(q)));gap(r,12);weight(r,tile("share","Paylaş",()->share(q)));gap(r,12);weight(r,tile("edit","Düzenle",()->newQuote(q)));add(body,r);
     }
-    private void quoteInfo(Quote q,boolean showPrivate){
-        LinearLayout c=row();card(c);c.addView(new Glyph("user",BLUE),new LinearLayout.LayoutParams(dp(40),dp(40)));gap(c,10);LinearLayout info=column();add(info,text(q.customer,16,TEXT,true));if(!q.phone.isEmpty())add(info,text(q.phone,13,MUTED,false));if(!q.address.isEmpty())add(info,text(q.address,13,MUTED,false));weight(c,info);add(body,c);gap(body,12);
-        LinearLayout table=column();card(table);pair(table,"Ürün / Hizmet","Tutar",TEXT,true);line(table);gap(table,10);for(Line l:q.lines){pair(table,l.name+" ("+l.qty+" adet)",Money.format(l.amount()),TEXT,false);line(table);gap(table,7);}add(body,table);gap(body,12);
-        LinearLayout totals=column();card(totals);pair(totals,"Ara Toplam",Money.format(q.subtotal()),TEXT,true);pair(totals,"İndirim","−"+Money.format(q.discount),GREEN,false);pair(totals,"KDV (%"+q.vat+")",Money.format(q.tax()),TEXT,false);line(totals);gap(totals,12);LinearLayout r=row();r.setBackground(shape(0xff0b3764,0xff082847,10,false));pad(r,12,13);weight(r,text("Genel Toplam",16,TEXT,true));r.addView(text(Money.format(q.total()),19,0xff74bcff,true));add(totals,r);add(body,totals);
-        gap(body,12);add(body,text("Geçerlilik: "+q.validity+" gün",13,MUTED,false));if(!q.notes.isEmpty()){gap(body,6);add(body,text(q.notes,14,TEXT,false));}if(showPrivate){gap(body,12);LinearLayout p=column();card(p);pair(p,"Tahmini kâr (özel)",Money.format(q.profit()),GREEN,true);add(body,p);}
+    private void tablePair(LinearLayout target,String label,String value,boolean bold,int valueColor,int height){
+        LinearLayout r=row();pad(r,14,4);r.setMinimumHeight(dp(height));TextView l=text(label,14,TEXT,bold);weight(r,l);gap(r,7);TextView amount=text(value,14,valueColor,bold);amount.setGravity(Gravity.END);r.addView(amount);add(target,r);
+    }
+    private void quoteInfo(Quote q,boolean detailView){
+        LinearLayout customer=row();pad(customer,12,2);customer.setMinimumHeight(dp(49));LinearLayout avatar=row();avatar.setGravity(Gravity.CENTER);avatar.setBackground(shape(0xff0b263b,0xff081c2e,30,false));avatar.addView(artwork("detail_avatar"),new LinearLayout.LayoutParams(dp(42),dp(42)));customer.addView(avatar,new LinearLayout.LayoutParams(dp(42),dp(42)));gap(customer,12);
+        LinearLayout info=column();add(info,text(q.customer,17,TEXT,true));gap(info,4);if(!q.phone.isEmpty())add(info,text(q.phone,15,MUTED,false));if(!detailView&&!q.address.isEmpty())add(info,text(q.address,13,MUTED,false));weight(customer,info);add(body,customer);gap(body,10);
+        LinearLayout table=column();table.setBackground(shape(0xff0d1824,0xff070f19,13,true));table.setClipToOutline(true);
+        LinearLayout header=column();header.setBackgroundColor(0xff0f1c29);tablePair(header,"Ürün / Hizmet","Tutar",true,TEXT,35);add(table,header);
+        for(Line l:q.lines){tablePair(table,l.name+" ("+l.qty+" adet)",Money.format(l.amount()),false,TEXT,28);line(table);}add(body,table);gap(body,10);
+        LinearLayout totals=column();totals.setBackground(shape(0xff101d2a,0xff0a1521,13,true));totals.setClipToOutline(true);gap(totals,5);
+        tablePair(totals,"Ara Toplam",Money.format(q.subtotal()),true,TEXT,26);tablePair(totals,"İndirim","−"+Money.format(q.discount),true,GREEN,26);tablePair(totals,"KDV (%"+q.vat+")",Money.format(q.tax()),false,TEXT,26);gap(totals,6);line(totals);
+        LinearLayout r=row();r.setBackground(shape(0xff0b3057,0xff08223e,0,false));pad(r,14,12);r.setMinimumHeight(dp(50));weight(r,text("Genel Toplam",20,TEXT,true));r.addView(text(Money.format(q.total()),23,0xff70c0ff,true));add(totals,r);add(body,totals);
+        if(!detailView){gap(body,12);add(body,text("Geçerlilik: "+q.validity+" gün",13,MUTED,false));if(!q.notes.isEmpty()){gap(body,6);add(body,text(q.notes,14,TEXT,false));}}
     }
     private void reports(){
         begin("reports","Raporlar");
-        chips(body,new String[]{"Bu Ay","3 Ay","1 Yıl","Tümü"},reportRange,s->{reportRange=s;reports();});
+        chips(body,new String[]{"Bu Ay","3 Ay","1 Yıl","Özel"},reportRange,s->{if("Özel".equals(s))selectReportPeriod();else{reportRange=s;reports();}});
         Calendar start=Calendar.getInstance();start.set(Calendar.DAY_OF_MONTH,1);start.set(Calendar.HOUR_OF_DAY,0);start.set(Calendar.MINUTE,0);start.set(Calendar.SECOND,0);start.set(Calendar.MILLISECOND,0);
         int months="3 Ay".equals(reportRange)?3:"1 Yıl".equals(reportRange)?12:1;
-        if("Tümü".equals(reportRange))months=12;
-        start.add(Calendar.MONTH,-(months-1));long after="Tümü".equals(reportRange)?0:start.getTimeInMillis();
+        
+        start.add(Calendar.MONTH,-(months-1));long after="Özel".equals(reportRange)?reportFrom:start.getTimeInMillis();long before="Özel".equals(reportRange)?reportUntil:Long.MAX_VALUE;
         long revenue=0,profit=0;Map<String,Integer> sold=new HashMap<>();int approved=0;
-        for(Quote q:data.quotes)if("Onaylandı".equals(q.status)&&q.created>=after){approved++;revenue+=Money.net(q.subtotal(),q.discount);profit+=q.profit();for(Line l:q.lines)sold.put(l.name,sold.getOrDefault(l.name,0)+l.qty);}
-        LinearLayout r=row();weight(r,stat("coins","Ciro (KDV hariç)",Money.format(revenue),GREEN));gap(r,10);weight(r,stat("chart","Kâr",Money.format(profit),PURPLE));add(body,r);gap(body,12);
+        for(Quote q:data.quotes)if("Onaylandı".equals(q.status)&&q.created>=after&&q.created<before){approved++;revenue+=Money.net(q.subtotal(),q.discount);profit+=q.profit();for(Line l:q.lines)sold.put(l.name,sold.getOrDefault(l.name,0)+l.qty);}
+        LinearLayout r=row();weight(r,stat("coins","Ciro",Money.format(revenue),GREEN));gap(r,10);weight(r,stat("chart","Kâr",Money.format(profit),PURPLE));add(body,r);gap(body,12);
         LinearLayout chart=column();card(chart);add(chart,text("Aylık Ciro",17,TEXT,true));gap(chart,10);
         long[] trend=new long[6];String[] labels=new String[6];Calendar cal=Calendar.getInstance();cal.set(Calendar.DAY_OF_MONTH,1);cal.set(Calendar.HOUR_OF_DAY,0);cal.set(Calendar.MINUTE,0);cal.set(Calendar.SECOND,0);cal.set(Calendar.MILLISECOND,0);cal.add(Calendar.MONTH,-5);
         for(int i=0;i<6;i++){long first=cal.getTimeInMillis();labels[i]=new SimpleDateFormat("MMM",Money.TR).format(cal.getTime());cal.add(Calendar.MONTH,1);long last=cal.getTimeInMillis();for(Quote q:data.quotes)if("Onaylandı".equals(q.status)&&q.created>=first&&q.created<last)trend[i]+=Money.net(q.subtotal(),q.discount);}
-        chart.addView(new Trend(trend,labels),new LinearLayout.LayoutParams(-1,dp(190)));add(body,chart);gap(body,12);
-        LinearLayout top=column();card(top);add(top,text("En Çok Satılan Ürünler",17,TEXT,true));gap(top,12);
+        chart.addView(new Trend(trend,labels),new LinearLayout.LayoutParams(-1,dp(170)));add(body,chart);gap(body,12);
+        LinearLayout top=column();card(top);LinearLayout best=row();best.addView(artwork("report_trophy"),new LinearLayout.LayoutParams(dp(24),dp(24)));gap(best,9);best.addView(text("En Çok Satılan Ürünler",17,TEXT,true));add(top,best);gap(top,12);
         List<Map.Entry<String,Integer>> ranking=new ArrayList<>(sold.entrySet());ranking.sort((x,y)->Integer.compare(y.getValue(),x.getValue()));if(ranking.isEmpty())add(top,text("Seçilen dönemde onaylanan teklif yok.",13,MUTED,false));
         for(int i=0;i<Math.min(8,ranking.size());i++){Map.Entry<String,Integer> item=ranking.get(i);pair(top,item.getKey(),item.getValue()+" adet",TEXT,false);if(i<ranking.size()-1){line(top);gap(top,8);}}
-        add(body,top);gap(body,12);add(body,text("Onaylanan teklif: "+approved+" • Ciro ve kâr, KDV hariçtir.",12,MUTED,false));
+        add(body,top);
+    }
+    private void selectReportPeriod(){
+        new AlertDialog.Builder(a).setTitle("Rapor dönemi").setItems(new String[]{"Tüm zamanlar","Tarih aralığı seç"},(d,i)->{if(i==0){reportRange="Özel";reportFrom=0;reportUntil=Long.MAX_VALUE;reports();return;}Calendar now=Calendar.getInstance();new android.app.DatePickerDialog(a,(p,y,m,day)->{Calendar from=Calendar.getInstance();from.clear();from.set(y,m,day);new android.app.DatePickerDialog(a,(p2,y2,m2,d2)->{Calendar until=Calendar.getInstance();until.clear();until.set(y2,m2,d2);until.add(Calendar.DATE,1);if(until.getTimeInMillis()<=from.getTimeInMillis()){toast("Bitiş tarihi başlangıçtan önce olamaz.");return;}reportFrom=from.getTimeInMillis();reportUntil=until.getTimeInMillis();reportRange="Özel";reports();},now.get(Calendar.YEAR),now.get(Calendar.MONTH),now.get(Calendar.DAY_OF_MONTH)).show();},now.get(Calendar.YEAR),now.get(Calendar.MONTH),now.get(Calendar.DAY_OF_MONTH)).show();}).show();
     }
     private void settings(){
         begin("settings","Ayarlar");section("Firma Bilgileri");
         EditText phone=field("Telefon",data.phone,PHONE,body),email=field("E-posta",data.email,InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,body),address=field("Adres",data.address,MULTI,body);
         add(body,button("Firma Bilgilerini Kaydet","check",true,()->{data.phone=value(phone);data.email=value(email);data.address=value(address);hideKeyboard();if(saved())toast("Firma bilgileri kaydedildi.");}));gap(body,20);section("Ürün Kataloğu");
         add(body,text("Tasarımı denemek için düzenlenebilir örnek ürünler ekleyebilirsin. Fiyatlar piyasa verisi değildir.",13,MUTED,false));gap(body,10);
-        add(body,button("Örnek Ürünleri Ekle","box",false,()->confirm("Örnek ürünler eklensin mi?","Örnek fiyatlar gerçek piyasa fiyatı değildir.",()->{
-            example("Dahua 5 MP Bullet Kamera","Kamera",110000,150000);example("Dahua 8 Kanal XVR","Kayıt Cihazı",240000,320000);example("1 TB Güvenlik Diski","Disk",130000,180000);example("Cat6 UTP Kablo (305 m)","Aksesuar",220000,280000);example("Montaj ve İşçilik","İşçilik",0,200000);if(saved())toast("Örnek katalog hazır.");
-        })));
+        add(body,button("Örnek Ürünleri Ekle","box",false,()->loadExampleCatalog(()->toast("Örnek katalog hazır."))));
+    }
+    private void loadExampleCatalog(Runnable after){
+        confirm("Örnek ürünler eklensin mi?","Örnek fiyatlar gerçek piyasa fiyatı değildir.",()->{example("Dahua 5 MP Bullet Kamera","Kamera",110000,150000);example("Dahua 8 Kanal XVR","Kayıt Cihazı",240000,320000);example("1 TB Güvenlik Diski","Disk",130000,180000);example("Cat6 UTP Kablo (305 m)","Aksesuar",220000,280000);example("Montaj ve İşçilik","İşçilik",0,200000);if(saved())after.run();});
     }
     private void example(String n,String c,long cost,long price){for(Product p:data.products)if(p.name.equals(n))return;Product p=new Product();p.name=n;p.category=c;p.cost=cost;p.price=price;data.products.add(p);}
     private File makePdf(Quote q) throws IOException {
@@ -315,36 +382,37 @@ final class AnkaUi {
             while(true){
                 PdfDocument.Page p=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,page).create());Canvas c=p.getCanvas();
                 Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);c.drawColor(PAPER);
-                pdfWaves(c,0,595,32,false);pdfBrand(c,32,45,172,88);
-                pdfText(c,"Teklif No: "+q.number,563,55,12,NAVY,true,Paint.Align.RIGHT);
-                pdfText(c,"Tarih: "+date(q.created),563,73,11,NAVY,false,Paint.Align.RIGHT);
-                pdfText(c,"Geçerlilik: "+q.validity+" Gün",563,91,11,NAVY,false,Paint.Align.RIGHT);
-                int y=153;
-                if(first){y=pdfWrap(c,"Sayın "+q.customer+",",32,y,531,13,0xff142031,true,3);if(!q.phone.isEmpty())y=pdfWrap(c,q.phone,32,y,531,10,0xff334155,false,2);if(!q.address.isEmpty())y=pdfWrap(c,q.address,32,y,531,10,0xff334155,false,3);y=pdfWrap(c,"Kamera güvenlik sistemi kurulum teklifimiz aşağıda sunulmuştur.",32,y+6,531,11,0xff142031,false,2)+10;}
+                pdfWaves(c,0,595,41,false);pdfBrand(c,22,15,265,137);
+                pdfText(c,"Teklif No: "+q.number,568,92,15,0xff121923,true,Paint.Align.RIGHT);
+                pdfText(c,"Tarih: "+date(q.created),568,115,13,0xff121923,true,Paint.Align.RIGHT);
+                pdfText(c,"Geçerlilik: "+q.validity+" Gün",568,136,13,0xff121923,true,Paint.Align.RIGHT);
+                int y=199;
+                if(first){y=pdfWrap(c,"Sayın "+q.customer+",",28,y,539,15,0xff142031,true,3);y=pdfWrap(c,"Kamera güvenlik sistemi kurulum teklifimiz aşağıda sunulmuştur.",28,y+9,480,14,0xff142031,false,2)+12;}
                 else y=pdfWrap(c,"Fiyat teklifi • Devam",32,y,531,12,NAVY,true,1)+8;
-                paint.setColor(NAVY);c.drawRoundRect(32,y,563,y+28,5,5,paint);
-                pdfText(c,"Ürün / Hizmet",42,y+18,10,WHITE,true,Paint.Align.LEFT);pdfText(c,"Adet",352,y+18,10,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Birim Fiyat",445,y+18,10,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Tutar",553,y+18,10,WHITE,true,Paint.Align.RIGHT);y+=28;
-                while(index<q.lines.size()&&y+42<=600){Line l=q.lines.get(index++);paint.setColor(index%2==0?0xffedf3fa:WHITE);c.drawRect(32,y,563,y+42,paint);pdfWrap(c,l.name,42,y+15,250,10,0xff111827,false,2);pdfText(c,String.valueOf(l.qty),352,y+22,10,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.price),445,y+22,10,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.amount()),553,y+22,10,0xff111827,true,Paint.Align.RIGHT);paint.setColor(0xffd5e0eb);c.drawLine(32,y+42,563,y+42,paint);y+=42;}
+                paint.setColor(NAVY);c.drawRoundRect(26,y,570,y+34,4,4,paint);
+                pdfText(c,"Ürün / Hizmet",37,y+22,13,WHITE,true,Paint.Align.LEFT);pdfText(c,"Adet",337,y+22,13,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Birim Fiyat",443,y+22,13,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Tutar",557,y+22,13,WHITE,true,Paint.Align.RIGHT);y+=34;
+                while(index<q.lines.size()&&y+32<=520){Line l=q.lines.get(index++);paint.setColor(index%2==0?0xffedf3fa:WHITE);c.drawRect(26,y,570,y+32,paint);pdfWrap(c,l.name,37,y+12,260,11,0xff111827,false,2);pdfText(c,String.valueOf(l.qty),337,y+21,12,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.price),443,y+21,12,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.amount()),557,y+21,12,0xff111827,true,Paint.Align.RIGHT);paint.setColor(0xffd5e0eb);c.drawLine(26,y+32,570,y+32,paint);y+=32;}
                 boolean last=index==q.lines.size();
-                if(last){y+=22;pdfText(c,"Ara Toplam",340,y,11,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.subtotal()),553,y,11,0xff111827,true,Paint.Align.RIGHT);y+=18;pdfText(c,"İndirim",340,y,11,0xff111827,true,Paint.Align.LEFT);pdfText(c,"−"+Money.format(q.discount),553,y,11,0xff08733e,true,Paint.Align.RIGHT);y+=18;pdfText(c,"KDV (%"+q.vat+")",340,y,11,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.tax()),553,y,11,0xff111827,true,Paint.Align.RIGHT);y+=9;paint.setColor(BLUE_DARK);c.drawRoundRect(313,y,563,y+30,6,6,paint);pdfText(c,"Genel Toplam",324,y+20,12,WHITE,true,Paint.Align.LEFT);pdfText(c,Money.format(q.total()),553,y+20,12,WHITE,true,Paint.Align.RIGHT);y+=43;}
+                if(last){y+=22;pdfText(c,"Ara Toplam",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.subtotal()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=22;pdfText(c,"İndirim",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,"−"+Money.format(q.discount),557,y,14,0xff08733e,true,Paint.Align.RIGHT);y+=22;pdfText(c,"KDV (%"+q.vat+")",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.tax()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=9;paint.setColor(BLUE_DARK);c.drawRoundRect(245,y,570,y+43,9,9,paint);pdfText(c,"Genel Toplam",263,y+28,17,WHITE,true,Paint.Align.LEFT);pdfText(c,Money.format(q.total()),557,y+28,17,WHITE,true,Paint.Align.RIGHT);y+=50;}
                 // Notes use additional pages if the text needs more space.
-                if(last){pdfFooter(c,q,page);doc.finishPage(p);page++;if(!q.notes.trim().isEmpty()){List<String> noteLines=pdfLines(q.notes,531,11,false);int ni=0;while(ni<noteLines.size()){PdfDocument.Page np=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,page).create());Canvas nc=np.getCanvas();nc.drawColor(PAPER);pdfWaves(nc,0,595,32,false);pdfBrand(nc,32,45,172,88);pdfText(nc,q.number+" • Notlar",563,61,12,NAVY,true,Paint.Align.RIGHT);int ny=160;while(ni<noteLines.size()&&ny<755){pdfText(nc,noteLines.get(ni++),32,ny,11,0xff142031,false,Paint.Align.LEFT);ny+=17;}pdfFooter(nc,q,page);doc.finishPage(np);page++;}}break;}
+                if(last){pdfFooter(c,q,page);doc.finishPage(p);page++;if(!q.notes.trim().isEmpty()){List<String> noteLines=pdfLines(q.notes,531,11,false);int ni=0;while(ni<noteLines.size()){PdfDocument.Page np=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,page).create());Canvas nc=np.getCanvas();nc.drawColor(PAPER);pdfWaves(nc,0,595,32,false);pdfBrand(nc,32,45,172,88);pdfText(nc,q.number+" • Notlar",563,61,12,NAVY,true,Paint.Align.RIGHT);int ny=160;while(ni<noteLines.size()&&ny<667){pdfText(nc,noteLines.get(ni++),32,ny,11,0xff142031,false,Paint.Align.LEFT);ny+=17;}pdfFooter(nc,q,page);doc.finishPage(np);page++;}}break;}
                 pdfFooter(c,q,page);doc.finishPage(p);first=false;page++;
             }
             try(FileOutputStream out=new FileOutputStream(file)){doc.writeTo(out);}return file;
         }finally{doc.close();}
     }
     private void pdfFooter(Canvas c,Quote q,int page){
-        pdfText(c,"Teklif geçerlilik süresi "+q.validity+" gündür.",32,779,10,0xff142031,false,Paint.Align.LEFT);
-        pdfText(c,"Bizi tercih ettiğiniz için teşekkür ederiz.",32,793,10,0xff142031,false,Paint.Align.LEFT);
-        pdfWaves(c,797,595,45,true);
+        pdfText(c,"Teklif geçerlilik süresi "+q.validity+" gündür.",28,690,13,0xff142031,false,Paint.Align.LEFT);
+        pdfText(c,"Bizi tercih ettiğiniz için teşekkür ederiz.",28,712,13,0xff142031,false,Paint.Align.LEFT);
+        pdfWaves(c,723,595,52,true);
+        Paint blue=new Paint();blue.setColor(0xff07346c);c.drawRect(0,775,595,842,blue);
         String contact=String.join("  •  ",nonempty(data.phone,data.email,data.address));
-        if(!contact.isEmpty())pdfWrap(c,contact,22,824,551,8,WHITE,false,1);
-        pdfText(c,String.valueOf(page),573,839,8,WHITE,false,Paint.Align.RIGHT);
+        if(!contact.isEmpty())pdfWrap(c,contact,25,806,545,11,WHITE,true,2);
+        pdfText(c,String.valueOf(page),573,833,9,WHITE,false,Paint.Align.RIGHT);
     }
     private List<String> nonempty(String... s){List<String> r=new ArrayList<>();for(String x:s)if(!x.trim().isEmpty())r.add(x.trim());return r;}
     private void pdf(Quote q){
-        begin("pdf","Teklif PDF Önizleme");try{File f=makePdf(q);try(PdfRenderer renderer=new PdfRenderer(ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY))){for(int i=0;i<renderer.getPageCount();i++){try(PdfRenderer.Page page=renderer.openPage(i)){int width=Math.min(850,Math.max(400,a.getResources().getDisplayMetrics().widthPixels-dp(28)));int height=width*page.getHeight()/page.getWidth();Bitmap bitmap=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);bitmap.eraseColor(WHITE);page.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);ImageView image=new ImageView(a);image.setAdjustViewBounds(true);image.setImageBitmap(bitmap);add(body,image);gap(body,12);}}}footer(button("PDF Paylaş","share",true,()->shareFile(f)));}catch(Exception ex){add(body,empty("PDF oluşturulamadı: "+ex.getMessage(),null,null));}
+        begin("pdf","Teklif PDF Önizleme");body.setPadding(dp(10),0,dp(10),dp(10));try{File f=makePdf(q);headerAction("share","PDF Paylaş",()->shareFile(f));try(PdfRenderer renderer=new PdfRenderer(ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY))){for(int i=0;i<renderer.getPageCount();i++){try(PdfRenderer.Page page=renderer.openPage(i)){int width=Math.min(1200,Math.max(400,a.getResources().getDisplayMetrics().widthPixels-dp(28)));int height=width*page.getHeight()/page.getWidth();Bitmap bitmap=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);bitmap.eraseColor(WHITE);page.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);ImageView image=new ImageView(a);image.setAdjustViewBounds(true);image.setImageBitmap(bitmap);add(body,image);gap(body,12);}}} }catch(Exception ex){add(body,empty("PDF oluşturulamadı: "+ex.getMessage(),null,null));}
     }
     private void share(Quote q){try{shareFile(makePdf(q));}catch(Exception ex){toast("PDF oluşturulamadı.");}}
     private void shareFile(File file){
@@ -359,34 +427,12 @@ final class AnkaUi {
     private int pdfWrap(Canvas c,String t,int x,int y,float width,float size,int color,boolean bold,int max){
         List<String> lines=pdfLines(t,width,size,bold);Paint p=pdfPaint(size,color,bold,Paint.Align.LEFT);int limit=Math.min(max,lines.size());for(int i=0;i<limit;i++){String s=lines.get(i);if(i==limit-1&&lines.size()>limit){while(!s.isEmpty()&&p.measureText(s+"…")>width)s=s.substring(0,s.length()-1);s+="…";}c.drawText(s,x,y,p);y+=Math.round(size+4);}return y;
     }
-    private void pdfBrand(Canvas c,float x,float y,float w,float h){drawBird(c,x+w*.19f,y,w*.62f,h*.60f,NAVY);pdfText(c,"A N K A",x+w/2,y+h*.79f,25,NAVY,true,Paint.Align.CENTER);pdfText(c,"GÜVENLİK SİSTEMLERİ",x+w/2,y+h,12,NAVY,true,Paint.Align.CENTER);}
-    private void pdfWaves(Canvas c,float top,float width,float height,boolean bottom){c.save();c.translate(0,top);drawWaves(c,width,height,bottom);c.restore();}
-    private class Brand extends View{
-        final boolean paper;Brand(boolean paper){super(a);this.paper=paper;setContentDescription("ANKA Güvenlik Sistemleri");}
-        @Override protected void onMeasure(int w,int h){setMeasuredDimension(MeasureSpec.getSize(w),dp(142));}
-        @Override protected void onDraw(Canvas c){int w=getWidth(),h=getHeight();int color=paper?NAVY:WHITE;drawBird(c,w*.32f,dp(3),w*.36f,dp(63),color);pdfText(c,"A N K A",w/2f,dp(102),dp(34),color,true,Paint.Align.CENTER);pdfText(c,"GÜVENLİK SİSTEMLERİ",w/2f,dp(126),dp(13),color,true,Paint.Align.CENTER);}
-    }
-    // Brand geometry is shared by dashboard and PDF, not separately generated artwork.
-    private void drawBird(Canvas c,float x,float y,float w,float h,int color){
-        android.graphics.drawable.Drawable mark=a.getDrawable(R.drawable.anka_mark).mutate();
-        mark.setTint(color);mark.setBounds(Math.round(x),Math.round(y),Math.round(x+w),Math.round(y+h));mark.draw(c);
-    }
-    private class Waves extends View{final boolean bottom;Waves(boolean bottom){super(a);this.bottom=bottom;}@Override protected void onDraw(Canvas c){drawWaves(c,getWidth(),getHeight(),bottom);}}
-    private void drawWaves(Canvas c,float w,float h,boolean bottom){Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);if(bottom){p.setColor(NAVY);c.drawRect(0,h*.55f,w,h,p);}Path q=new Path();q.moveTo(0,h*.10f);q.cubicTo(w*.40f,h*.85f,w*.56f,h*1.00f,w,h*.07f);q.lineTo(w,h*.68f);q.cubicTo(w*.68f,h*.95f,w*.32f,h*.15f,0,h*.72f);q.close();p.setColor(0xff073776);c.drawPath(q,p);q=new Path();q.moveTo(0,h*.65f);q.cubicTo(w*.34f,h*.39f,w*.51f,h*1.15f,w,h*.28f);q.lineTo(w,h*.49f);q.cubicTo(w*.53f,h*1.32f,w*.34f,h*.55f,0,h*.83f);q.close();p.setColor(BLUE_DARK);c.drawPath(q,p);}
+    private void pdfBrand(Canvas c,float x,float y,float w,float h){if(!drawArtwork(c,"pdf_brand",x,y,w,h))throw new IllegalStateException("PDF marka görseli eksik.");}
+    private void pdfWaves(Canvas c,float top,float width,float height,boolean bottom){if(bottom)drawArtwork(c,"pdf_wave_bottom",0,top,width,height);else drawArtwork(c,"pdf_wave_top",width*.38f,top,width*.62f,height);}
     private class Trend extends View {
         final long[] values;final String[] labels;Trend(long[] v,String[] l){super(a);values=v;labels=l;setContentDescription("Son altı ayın onaylanan teklif cirosu");}
-        @Override protected void onDraw(Canvas c){float w=getWidth(),h=getHeight(),left=dp(35),top=dp(12),right=w-dp(7),base=h-dp(25);long max=1;for(long v:values)max=Math.max(max,v);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setStrokeWidth(dp(1));for(int i=0;i<=4;i++){float y=base-(base-top)*i/4;p.setColor(BORDER);c.drawLine(left,y,right,y,p);pdfText(c,i==0?"0":String.format(Money.TR,"%.0f",(max/100.0)*i/4),left-dp(4),y+dp(3),dp(9),MUTED,false,Paint.Align.RIGHT);}
+        @Override protected void onDraw(Canvas c){float w=getWidth(),h=getHeight(),left=dp(35),top=dp(12),right=w-dp(7),base=h-dp(25);long max=10000;for(long v:values)max=Math.max(max,v);long tickUnit=100;while(tickUnit<max/4&&tickUnit<Long.MAX_VALUE/10)tickUnit*=10;max=Math.max(tickUnit*4,((max+tickUnit*4-1)/(tickUnit*4))*tickUnit*4);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setStrokeWidth(dp(1));for(int i=0;i<=4;i++){float y=base-(base-top)*i/4;p.setColor(BORDER);c.drawLine(left,y,right,y,p);pdfText(c,i==0?"0":(max/100.0*i/4>=1000?String.format(Money.TR,"%.0fK",(max/100000.0)*i/4):String.format(Money.TR,"%.0f",(max/100.0)*i/4)),left-dp(4),y+dp(3),dp(9),MUTED,false,Paint.Align.RIGHT);}
             Path area=new Path(),line=new Path();for(int i=0;i<values.length;i++){float x=left+(right-left)*i/(values.length-1);float y=base-(base-top)*values[i]/max;if(i==0){line.moveTo(x,y);area.moveTo(x,base);area.lineTo(x,y);}else{line.lineTo(x,y);area.lineTo(x,y);}pdfText(c,labels[i],x,base+dp(17),dp(10),MUTED,false,Paint.Align.CENTER);}area.lineTo(right,base);area.close();p.setShader(new LinearGradient(0,top,0,base,0x772b87ff,0x08087cff,Shader.TileMode.CLAMP));p.setStyle(Paint.Style.FILL);c.drawPath(area,p);p.setShader(null);p.setColor(BLUE);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(3));c.drawPath(line,p);p.setStyle(Paint.Style.FILL);for(int i=0;i<values.length;i++)c.drawCircle(left+(right-left)*i/(values.length-1),base-(base-top)*values[i]/max,dp(3),p);
-        }
-    }
-    private class ProductArt extends View{
-        final String category;ProductArt(String c){super(a);category=c;}
-        @Override protected void onDraw(Canvas c){c.save();c.scale(getWidth()/64f,getHeight()/64f);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setColor(0xffc7d4df);
-            if("Kamera".equals(category)){p.setShader(new LinearGradient(12,15,54,44,WHITE,0xff8296a8,Shader.TileMode.CLAMP));c.drawRoundRect(8,15,59,44,13,13,p);p.setShader(null);p.setColor(0xff74899d);c.drawOval(4,20,31,49,p);p.setColor(0xff162635);c.drawOval(7,22,28,47,p);p.setColor(0xff087cff);c.drawCircle(17,34,6,p);p.setColor(0xff07111f);c.drawCircle(17,34,4,p);p.setColor(0xff95b0c3);c.drawRoundRect(39,43,53,49,3,3,p);}
-            else if("Kayıt Cihazı".equals(category)){p.setColor(0xff647483);Path v=new Path();v.moveTo(4,23);v.lineTo(54,16);v.lineTo(61,30);v.lineTo(12,38);v.close();c.drawPath(v,p);p.setColor(0xff28343f);c.drawRoundRect(12,30,61,43,3,3,p);p.setColor(GREEN);c.drawCircle(19,36,2,p);}
-            else if("Disk".equals(category)){c.save();c.rotate(12,32,32);p.setColor(0xffcad4de);c.drawRoundRect(13,4,51,59,4,4,p);p.setColor(0xff8c9baa);c.drawCircle(32,26,15,p);p.setColor(0xffe2eaf1);c.drawCircle(32,26,12,p);p.setColor(0xff67788a);c.drawCircle(32,26,4,p);p.setStrokeWidth(3);c.drawLine(43,41,32,28,p);c.restore();}
-            else if("Aksesuar".equals(category)){p.setColor(0xff0679e5);c.drawOval(5,15,59,54,p);p.setColor(0xff75bdff);for(int i=0;i<4;i++){p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2);c.drawOval(7+i*4,17+i*3,57-i*4,45-i*3,p);}p.setStyle(Paint.Style.FILL);}
-            else{drawGlyph(c,11,11,42,"edit",BLUE);}c.restore();
         }
     }
     private class Glyph extends View{final String type;final int color;Glyph(String type,int color){super(a);this.type=type;this.color=color;setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);}@Override protected void onDraw(Canvas c){float d=Math.min(getWidth(),getHeight());drawGlyph(c,(getWidth()-d)/2,(getHeight()-d)/2,d,type,color);}}
