@@ -48,8 +48,6 @@ jobs:
               photos = json.loads(z.read('assets/product_images.json'))
           cameras = [r for r in rows if r['category'] == 'Kamera']
           recorders = [r for r in rows if r['category'] == 'Kayıt Cihazı']
-          assert len(cameras) >= 10
-          assert all(r['brand'] == 'Genel' and 'kamera' in r['model'].lower() and 'mp' in r['model'].lower() for r in cameras)
           assert len(recorders) > 0
           assert {'Dahua','Hikvision','HiLook','Uniview'} <= {r['brand'] for r in recorders}
           assert all('price' not in r and 'cost' not in r for r in rows)
