@@ -19,7 +19,7 @@ final class Catalog {
     private final Context context;
     Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v2.json"));}
     static final class Item {
-        String brand="",model="",category="",spec="",source="",type="",subCategory="";
+        String brand="",model="",category="",spec="",source="",type="",subCategory="",imageAsset="";
         boolean turkey;
         String key(){return category+"|"+brand.toUpperCase(Locale.ROOT)+"|"+model.toUpperCase(Locale.ROOT);}
         String name(){return brand+" "+model;}
@@ -42,7 +42,15 @@ final class Catalog {
         JSONArray array=o.getJSONArray("items"); ArrayList<Item> items=new ArrayList<>();
         for(int n=0;n<array.length();n++)items.add(Item.read(array.getJSONObject(n)));
         if(items.isEmpty())throw new IOException("Boş katalog.");
-        return new Snapshot(withAccessories(items),o.getLong("updated"));
+        List<Item> merged=withAccessories(items);attachImages(merged);return new Snapshot(merged,o.getLong("updated"));
+    }
+    private void attachImages(List<Item> items) {
+        try(InputStream in=context.getAssets().open("product_images.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            byte[] buffer=new byte[4096];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);
+            JSONObject root=new JSONObject(new String(out.toByteArray(),StandardCharsets.UTF_8));
+            JSONObject images=root.optJSONObject("images");if(images==null)return;
+            for(Item item:items){String path=images.optString(item.key(),"");if(path.startsWith("product_images/"))item.imageAsset=path;}
+        }catch(Exception ignored){/* A missing photo manifest means an intentionally blank photo slot. */}
     }
     private List<Item> withAccessories(List<Item> main) throws Exception {
         // Always merge bundled accessory facts, including with previously cached camera catalogs.
@@ -76,7 +84,7 @@ final class Catalog {
         byte[] bytes=new JSONObject().put("updated",now).put("items",array).toString().getBytes(StandardCharsets.UTF_8);
         FileOutputStream out=cache.startWrite();
         try{out.write(bytes);cache.finishWrite(out);}catch(Exception e){cache.failWrite(out);throw e;}
-        return new Snapshot(withAccessories(sorted),now);
+        List<Item> merged=withAccessories(sorted);attachImages(merged);return new Snapshot(merged,now);
     }
     private static void downloadType(String file,boolean recorder,Map<String,Item> out) throws Exception {
         Map<String,Item> stage=new LinkedHashMap<>();
