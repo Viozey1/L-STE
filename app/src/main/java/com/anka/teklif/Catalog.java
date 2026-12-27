@@ -105,12 +105,12 @@ final class Catalog {
             String model=kind+" • "+mp+" MP";
             Item item=new Item();item.brand="Genel";item.model=model;item.category="Kamera";item.type=kind;
             item.megapixels=mp;item.subCategory=original.subCategory;item.source=original.source;
-            item.photoModel=original.model;item.photoBrand=original.brand;item.turkey=original.turkey;
+            item.photoModel="";item.photoBrand="";item.turkey=original.turkey;
             item.spec=mp.isEmpty()?"Megapiksel bilgisi belirtilmemiş":mp+" MP";
             Item previous=grouped.get(item.key());
             if(previous==null)grouped.put(item.key(),item);
             else{
-                if(previous.source.isEmpty()&&!item.source.isEmpty()){previous.source=item.source;previous.photoModel=item.photoModel;previous.photoBrand=item.photoBrand;}
+                if(previous.source.isEmpty()&&!item.source.isEmpty())previous.source=item.source;
                 if(item.turkey)previous.turkey=true;
             }
         }
