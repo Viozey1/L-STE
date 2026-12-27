@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Fetch exact-model product photos from each catalog record's own HTTPS source.
-Only model-verified, unique images are accepted. Missing/ambiguous images stay blank.
+"""Fetch one verified representative photo for each generic camera type/MP group.
+Camera images are checked against the representative source model; recorder and accessory
+photos retain exact-model verification. Missing/ambiguous images stay blank.
 """
 import hashlib, html, json, pathlib, re, urllib.parse, urllib.request, time
 from html.parser import HTMLParser
@@ -65,8 +66,10 @@ def main():
     manifest={}; used=set(); source_cache={}
     ok=0; missing=0
     for n,item in enumerate(rows,1):
-        brand=item.get("brand",""); model=item.get("model",""); category=item.get("category","")
-        key=f"{category}|{brand.upper()}|{model.upper()}"
+        brand=item.get("photoBrand") or item.get("brand","")
+        model=item.get("photoModel") or item.get("model","")
+        category=item.get("category","")
+        key=f"{category}|{str(item.get('brand','')).upper()}|{str(item.get('model','')).upper()}"
         source=item.get("source","")
         if not source.startswith("https://") or not model:
             missing+=1; continue
