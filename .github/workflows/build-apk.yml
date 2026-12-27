@@ -31,7 +31,7 @@ jobs:
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
       - name: Prepare actual offline CC0 catalog
         run: python3 scripts/build_catalog.py
-      - name: Fetch exact-model product photos for offline use
+      - name: Fetch verified photos for grouped products
         run: |
           python3 -m pip install --disable-pip-version-check --quiet Pillow PyMuPDF
           python3 scripts/build_product_images.py
@@ -47,8 +47,12 @@ jobs:
               rows = json.loads(z.read('assets/catalog_seed.json'))['items']
               accessories = json.loads(z.read('assets/catalog_accessories.json'))
               photos = json.loads(z.read('assets/product_images.json'))
-          assert len(rows) >= 5000
-          assert {r['brand'] for r in rows} == {'Dahua','Hikvision','HiLook','Uniview'}
+          cameras = [r for r in rows if r['category'] == 'Kamera']
+          recorders = [r for r in rows if r['category'] == 'Kayıt Cihazı']
+          assert len(cameras) >= 10
+          assert all(r['brand'] == 'Genel' and 'kamera' in r['model'].lower() and 'mp' in r['model'].lower() for r in cameras)
+          assert len(recorders) > 0
+          assert {'Dahua','Hikvision','HiLook','Uniview'} <= {r['brand'] for r in recorders}
           assert all('price' not in r and 'cost' not in r for r in rows)
           assert len(accessories) >= 130
           assert {r['category'] for r in accessories} >= {'Disk','Kablo','BNC / Konnektör','Power Jak','PoE Switch','Adaptör','Aksesuar'}
@@ -56,7 +60,7 @@ jobs:
           assert all(r['category'] != 'Montaj' for r in accessories)
           assert all(r['source'].startswith('https://') and 'price' not in r and 'cost' not in r for r in accessories)
           assert isinstance(photos.get('images'), dict)
-          print('APK includes ' + str(len(rows)) + ' camera/recorder records + ' + str(len(accessories)) + ' accessory records + ' + str(len(photos['images'])) + ' verified unique product photos')
+          print('APK includes ' + str(len(cameras)) + ' generic camera type/MP groups + ' + str(len(recorders)) + ' recorder models + ' + str(len(accessories)) + ' accessories + ' + str(len(photos['images'])) + ' verified unique photos')
           PY
       - name: Sign and verify permanent release certificate
         env:
