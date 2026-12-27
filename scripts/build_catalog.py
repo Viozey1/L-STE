@@ -63,7 +63,54 @@ def normalize(row, recorder):
         details.append("Koruma: " + scalar(row["ip_rating"]))
     source = next((s[:512] for s in row.get("sources", []) or [] if isinstance(s, str) and s.startswith("https://")), "")
     turkey = any(scalar(s).casefold() in {"tr", "turkey", "türkiye"} for s in row.get("markets", []) or [])
-    return dict(brand=brand, model=model, category=category, spec=" • ".join(details), source=source, turkey=turkey, subCategory=sub_category)
+    resolution = row.get("resolution") if isinstance(row.get("resolution"), dict) else {}
+    megapixels = scalar(resolution.get("megapixels"))
+    if not megapixels:
+        label = scalar(resolution.get("label"))
+        match = re.search(r"(\d+(?:[.,]\d+)?)\s*MP", label, re.I)
+        megapixels = match.group(1).replace(",", ".") if match else ""
+    return dict(brand=brand, model=model, category=category, spec=" • ".join(details), source=source,
+                turkey=turkey, subCategory=sub_category, megapixels=megapixels,
+                photoModel=model if not recorder else "", photoBrand=brand if not recorder else "")
+
+
+def camera_group_name(item):
+    kind = item.get("type", "")
+    prefix = item.get("subCategory", "|IP kamera|").strip("|").split("|")
+    connection = " / ".join(x.replace(" kamera", "") for x in prefix if x)
+    model_type = kind or "Genel kamera"
+    mp = item.get("megapixels") or "MP bilgisi belirtilmemiş"
+    if str(mp).lower().endswith("mp"):
+        mp = str(mp)[:-2].strip()
+    return f"{connection} {model_type} • {mp} MP".strip()
+
+
+def group_cameras(products):
+    grouped = {}
+    result = {}
+    for item in products.values():
+        if item["category"] != "Kamera":
+            result[(item["category"], item["brand"].upper(), item["model"].upper())] = item
+            continue
+        name = camera_group_name(item)
+        key = ("Kamera", "GENEL", name.upper())
+        if key not in grouped:
+            grouped[key] = dict(brand="Genel", model=name, category="Kamera",
+                                spec=(f"{item['megapixels']} MP" if item.get("megapixels") else "Megapiksel bilgisi belirtilmemiş"),
+                                source=item.get("source", ""), turkey=item.get("turkey", False),
+                                subCategory=item.get("subCategory", "|IP kamera|"),
+                                megapixels=item.get("megapixels", ""),
+                                photoModel=item.get("photoModel", item.get("model", "")),
+                                photoBrand=item.get("photoBrand", item.get("brand", "")),
+                                type=item.get("type", ""))
+        elif not grouped[key].get("source") and item.get("source"):
+            grouped[key]["source"] = item["source"]
+            grouped[key]["photoModel"] = item.get("photoModel", item.get("model", ""))
+            grouped[key]["photoBrand"] = item.get("photoBrand", item.get("brand", ""))
+        if item.get("turkey"):
+            grouped[key]["turkey"] = True
+    result.update(grouped)
+    return result
 
 
 def fetch(file):
@@ -99,13 +146,16 @@ def build():
                 products.setdefault((item["category"], item["brand"].upper(), item["model"].upper()), item)
     counts = Counter((i["brand"], i["category"]) for i in products.values())
     for brand in BRANDS.values():
-        for cat in ("Kamera", "Kayıt Cihazı"):
-            assert counts[brand, cat] > 0, (brand, cat)
-    assert len(products) >= 5000, "Incomplete dataset"
-    items = sorted(products.values(), key=lambda i: (not i["turkey"], i["brand"], i["model"]))
+        assert counts[brand, "Kamera"] > 0 and counts[brand, "Kayıt Cihazı"] > 0, brand
+    assert len(products) >= 5000, "Incomplete raw dataset"
+    raw_count = len(products)
+    products = group_cameras(products)
+    items = sorted(products.values(), key=lambda i: (i["category"] != "Kamera", not i["turkey"], i["brand"], i["model"]))
+    camera_count = sum(i["category"] == "Kamera" for i in items)
+    assert camera_count >= 10, "Camera type/megapixel groups missing"
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(json.dumps({"updated": int(time.time() * 1000), "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"CC0 offline catalog: {len(items)} records; {dict(counts)}", flush=True)
+    print(f"CC0 offline catalog: {len(items)} records ({camera_count} generic camera type/MP groups; {raw_count-camera_count} recorder/model records)", flush=True)
 
 
 if __name__ == "__main__":
