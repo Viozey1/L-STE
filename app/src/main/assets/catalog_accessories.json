@@ -45,7 +45,8 @@
     "category": "PoE Switch",
     "spec": "5 port • 4 PoE",
     "source": "https://www.tp-link.com/tr/business-networking/soho-switch-poe/tl-sg1005p/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "TP-Link",
@@ -53,7 +54,8 @@
     "category": "PoE Switch",
     "spec": "9 port • 8 PoE",
     "source": "https://www.tp-link.com/tr/business-networking/poe-switch/tl-sf1009p/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "TP-Link",
@@ -61,7 +63,8 @@
     "category": "PoE Switch",
     "spec": "5 port • 4 PoE",
     "source": "https://www.tp-link.com/tr/business-networking/soho-switch-unmanaged/tl-sf1005p/v5/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "TP-Link",
@@ -69,7 +72,8 @@
     "category": "PoE Switch",
     "spec": "8 port • 4 PoE",
     "source": "https://www.tp-link.com/tr/business-networking/soho-switch-unmanaged/tl-sg1008p/v7/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Dahua",
@@ -77,7 +81,8 @@
     "category": "PoE Switch",
     "spec": "5 port • 4 PoE",
     "source": "https://www.dahuasecurity.com/uk/products/transmission/poe-switches/desktop-poe-switch/pfs3005-4et-60",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Dahua",
@@ -85,7 +90,8 @@
     "category": "PoE Switch",
     "spec": "8 PoE port",
     "source": "https://www.dahuasecurity.com/in/products/Transmission/PoE-Switches/Desktop-PoE-Switch/PFS3010-8ET-96",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Hikvision",
@@ -93,7 +99,8 @@
     "category": "PoE Switch",
     "spec": "5 port • 4 PoE",
     "source": "https://www.hikvision.com/tr/products/transmission/Network-Switches/Pro-Series/ds-3e0105p-e/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Hikvision",
@@ -101,7 +108,8 @@
     "category": "PoE Switch",
     "spec": "10 port PoE ağ anahtarı",
     "source": "https://www.hikvision.com/content/dam/hikvision/fr/brochures/Quick-guide-for-electricians_FR_Oct21-LR.pdf",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Dahua",
@@ -157,7 +165,8 @@
     "category": "PoE Switch",
     "spec": "5 port • 4 PoE",
     "source": "https://www.hikvision.com/tr/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0105p-35-b-/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "HiLook",
@@ -165,7 +174,8 @@
     "category": "PoE Switch",
     "spec": "6 port • 4 PoE",
     "source": "https://www.hikvision.com/en/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0106p-45-b-/",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "HiLook",
@@ -173,7 +183,8 @@
     "category": "PoE Switch",
     "spec": "5 gigabit port • 4 PoE",
     "source": "https://assets.hikvision.com/prd/public/all/doc/m000114360/NS-0505P-35_Datasheet_20250611.pdf",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Uniview",
@@ -181,7 +192,8 @@
     "category": "PoE Switch",
     "spec": "6 port • 4 PoE",
     "source": "https://global.uniview.com/Products/Transmission/Switches/Access_Switches/NSW2010-6T-PoE-IN/",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Uniview",
@@ -189,7 +201,8 @@
     "category": "PoE Switch",
     "spec": "10 port • 8 PoE",
     "source": "https://global.uniview.com/Products/Transmission/Switches/Access_Switches/NSW2010-10T-PoE-IN/",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Hikvision",
@@ -221,7 +234,8 @@
     "category": "PoE Switch",
     "spec": "16 × Gigabit PoE • 2 × SFP • yönetilemez",
     "source": "https://www.hikvision.com/tr/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0518p-125/",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Hikvision",
@@ -229,7 +243,8 @@
     "category": "PoE Switch",
     "spec": "24 × Gigabit PoE • 2 × SFP • web yönetimli",
     "source": "https://www.hikvision.com/tr/products/transmission/Network-Switches/Pro-Series/ds-3e1526p-e/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "HiLook",
@@ -237,7 +252,8 @@
     "category": "PoE Switch",
     "spec": "24 × Gigabit PoE • 2 × SFP • yönetilemez",
     "source": "https://www.hikvision.com/tr/products/HiLook-Transmission-Products/Network-Switches/Value-Series/ns-0526p-225/",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Dahua",
@@ -245,7 +261,8 @@
     "category": "PoE Switch",
     "spec": "18 port • 16 × Gigabit PoE • yönetilebilir",
     "source": "https://transmission.dahuasecurity.com/en/product-list/Business/Switches/PoESwitchForSecurity/PFS4218-16GT-230",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "TP-Link",
@@ -253,7 +270,8 @@
     "category": "PoE Switch",
     "spec": "28 port • 24 × Gigabit PoE+ • 4 × SFP • yönetilebilir",
     "source": "https://www.tp-link.com/tr/business-networking/omada-switch-l3-l2-managed/tl-sg3428mp/v1/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "TP-Link",
@@ -261,7 +279,8 @@
     "category": "PoE Switch",
     "spec": "16 × Gigabit • 8 PoE+ • akıllı yönetilebilir",
     "source": "https://www.tp-link.com/tr/business-networking/omada-switch-poe/s4500-16gp/",
-    "turkey": true
+    "turkey": true,
+    "imageAsset": "product_images/poe-switch.webp"
   },
   {
     "brand": "Genel",
@@ -477,7 +496,8 @@
     "spec": "500 GB",
     "source": "https://www.seagate.com/products/video-3-5/surveillance-drives/skyhawk/",
     "turkey": false,
-    "photoModel": "ST500VX000"
+    "photoModel": "ST500VX000",
+    "imageAsset": "product_images/hdd.webp"
   },
   {
     "brand": "Genel",
@@ -486,7 +506,8 @@
     "spec": "1 TB",
     "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
     "turkey": true,
-    "photoModel": "WD11PURZ"
+    "photoModel": "WD11PURZ",
+    "imageAsset": "product_images/hdd.webp"
   },
   {
     "brand": "Genel",
@@ -495,7 +516,8 @@
     "spec": "2 TB",
     "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
     "turkey": true,
-    "photoModel": "WD23PURZ"
+    "photoModel": "WD23PURZ",
+    "imageAsset": "product_images/hdd.webp"
   },
   {
     "brand": "Genel",
@@ -504,7 +526,8 @@
     "spec": "3 TB",
     "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
     "turkey": true,
-    "photoModel": "WD34PURZ"
+    "photoModel": "WD34PURZ",
+    "imageAsset": "product_images/hdd.webp"
   },
   {
     "brand": "Genel",
@@ -513,7 +536,8 @@
     "spec": "4 TB",
     "source": "https://documents.westerndigital.com/content/dam/doc-library/tr_tr/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
     "turkey": true,
-    "photoModel": "WD44PURZ"
+    "photoModel": "WD44PURZ",
+    "imageAsset": "product_images/hdd.webp"
   },
   {
     "brand": "Genel",
@@ -521,7 +545,8 @@
     "category": "Disk",
     "spec": "5 TB",
     "source": "https://www.seagate.com/products/video-3-5/surveillance-drives/skyhawk/",
-    "turkey": false
+    "turkey": false,
+    "imageAsset": "product_images/hdd.webp"
   },
   {
     "brand": "Genel",
@@ -530,7 +555,8 @@
     "spec": "16 GB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUNC-016G-AN6IN"
+    "photoModel": "SDSDUNC-016G-AN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   },
   {
     "brand": "Genel",
@@ -539,7 +565,8 @@
     "spec": "32 GB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUN4-032G-GN6IN"
+    "photoModel": "SDSDUN4-032G-GN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   },
   {
     "brand": "Genel",
@@ -548,7 +575,8 @@
     "spec": "64 GB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUNB-064G-GN6IN"
+    "photoModel": "SDSDUNB-064G-GN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   },
   {
     "brand": "Genel",
@@ -557,7 +585,8 @@
     "spec": "128 GB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUNB-128G-GN6IN"
+    "photoModel": "SDSDUNB-128G-GN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   },
   {
     "brand": "Genel",
@@ -566,7 +595,8 @@
     "spec": "256 GB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUNC-256G-GN6IN"
+    "photoModel": "SDSDUNC-256G-GN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   },
   {
     "brand": "Genel",
@@ -575,7 +605,8 @@
     "spec": "512 GB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUNC-512G-GN6IN"
+    "photoModel": "SDSDUNC-512G-GN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   },
   {
     "brand": "Genel",
@@ -584,6 +615,7 @@
     "spec": "1 TB",
     "source": "https://www.sandisk.com/tr-tr/products/memory-cards/sd-cards/sandisk-ultra-sd-uhs-i",
     "turkey": false,
-    "photoModel": "SDSDUNC-512G-GN6IN"
+    "photoModel": "SDSDUNC-512G-GN6IN",
+    "imageAsset": "product_images/sd-card.webp"
   }
 ]
