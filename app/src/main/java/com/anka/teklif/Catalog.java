@@ -1,0 +1,159 @@
+package com.anka.teklif;
+
+import android.content.Context;
+import android.util.AtomicFile;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import org.json.*;
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+/** Public CC0 technical catalog. Kept separately from user prices and quote snapshots. */
+final class Catalog {
+    static final String BASE="https://www.cctv-database.com";
+    static final String[] BRANDS={"Dahua","Hikvision","HiLook","Uniview"};
+    static final int MAX_RECORDS=120000;
+    private final AtomicFile cache;
+    private final Context context;
+    Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v1.json"));}
+    static final class Item {
+        String brand="",model="",category="",spec="",source="",type="";
+        boolean turkey;
+        String key(){return category+"|"+brand.toUpperCase(Locale.ROOT)+"|"+model.toUpperCase(Locale.ROOT);}
+        String name(){return brand+" "+model;}
+        String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
+        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey);}
+        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");return i;}
+    }
+    static final class Snapshot {
+        final List<Item> items; final long updated;
+        Snapshot(List<Item> items,long updated){this.items=Collections.unmodifiableList(items);this.updated=updated;}
+    }
+    Snapshot load() throws Exception {
+        byte[] bytes;
+        try{bytes=cache.readFully();}catch(IOException e){
+            try(InputStream in=context.getAssets().open("catalog_seed.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                byte[] buffer=new byte[8192];int n;while((n=in.read(buffer))!=-1){out.write(buffer,0,n);if(out.size()>32*1024*1024)throw new IOException("Katalog sınırı aşıldı.");}bytes=out.toByteArray();
+            }
+        }
+        JSONObject o=new JSONObject(new String(bytes,StandardCharsets.UTF_8));
+        JSONArray array=o.getJSONArray("items"); ArrayList<Item> items=new ArrayList<>();
+        for(int n=0;n<array.length();n++)items.add(Item.read(array.getJSONObject(n)));
+        if(items.isEmpty())throw new IOException("Boş katalog.");
+        return new Snapshot(items,o.getLong("updated"));
+    }
+    Snapshot refresh() throws Exception {
+        LinkedHashMap<String,Item> items=new LinkedHashMap<>();
+        downloadType("cameras.json",false,items);
+        downloadType("nvrs.json",true,items);
+        // Never overwrite working cache with an empty, incomplete or changed response.
+        for(String brand:BRANDS)for(String cat:new String[]{"Kamera","Kayıt Cihazı"}){
+            boolean found=false;for(Item i:items.values())if(i.brand.equals(brand)&&i.category.equals(cat)){found=true;break;}
+            if(!found)throw new IOException("Katalog kaynağı eksik yanıt verdi.");
+        }
+        ArrayList<Item> sorted=new ArrayList<>(items.values());
+        sorted.sort(Comparator.comparing((Item i)->!i.turkey).thenComparing(i->i.brand).thenComparing(i->i.model));
+        if(sorted.size()<5000)throw new IOException("Katalog eksik.");
+        long now=System.currentTimeMillis();
+        JSONArray array=new JSONArray();for(Item i:sorted)array.put(i.json());
+        byte[] bytes=new JSONObject().put("updated",now).put("items",array).toString().getBytes(StandardCharsets.UTF_8);
+        FileOutputStream out=cache.startWrite();
+        try{out.write(bytes);cache.finishWrite(out);}catch(Exception e){cache.failWrite(out);throw e;}
+        return new Snapshot(sorted,now);
+    }
+    private static void downloadType(String file,boolean recorder,Map<String,Item> out) throws Exception {
+        Map<String,Item> stage=new LinkedHashMap<>();
+        try{fetch(BASE+"/"+file,recorder,stage);checkBrandCoverage(stage);}
+        catch(Exception e){stage.clear();fetch("https://raw.githubusercontent.com/ch-bas/cctv-camera-database/main/data/"+file,recorder,stage);checkBrandCoverage(stage);}
+        out.putAll(stage);
+    }
+    private static void checkBrandCoverage(Map<String,Item> stage) throws IOException {
+        for(String brand:BRANDS){boolean found=false;for(Item i:stage.values())if(i.brand.equals(brand)){found=true;break;}if(!found)throw new IOException("Eksik marka: "+brand);}
+    }
+    private static void fetch(String url,boolean recorder,Map<String,Item> out) throws Exception {
+        HttpURLConnection conn=(HttpURLConnection)new URL(url).openConnection();
+        conn.setConnectTimeout(15000);conn.setReadTimeout(45000);conn.setInstanceFollowRedirects(false);
+        conn.setRequestProperty("Accept","application/json");
+        try{
+            if(conn.getResponseCode()!=200)throw new IOException("Katalog sunucusu: HTTP "+conn.getResponseCode());
+            try(JsonReader r=new JsonReader(new InputStreamReader(conn.getInputStream(),StandardCharsets.UTF_8))){
+                parse(r,recorder,out);
+                if(r.peek()!=JsonToken.END_DOCUMENT)throw new IOException("Geçersiz katalog sonu.");
+            }
+        }finally{conn.disconnect();}
+    }
+    static void parse(JsonReader r,boolean recorder,Map<String,Item> out) throws IOException {
+        int count=0;r.beginArray();
+        while(r.hasNext()){
+            if(++count>MAX_RECORDS)throw new IOException("Katalog sınırı aşıldı.");
+            Item i=new Item();i.category=recorder?"Kayıt Cihazı":"Kamera";
+            LinkedHashMap<String,String> specs=new LinkedHashMap<>();
+            r.beginObject();
+            while(r.hasNext()){
+                String field=r.nextName();
+                switch(field){
+                    case "brand":i.brand=value(r);break;
+                    case "model":i.model=value(r);break;
+                    case "type":case "kind":i.type=value(r);break;
+                    case "ip_rating":specs.put("Koruma",value(r));break;
+                    case "resolution":nested(r,specs,"label","Çözünürlük","megapixels","MP");break;
+                    case "lens":nested(r,specs,"focal_length_mm","Lens (mm)");break;
+                    case "night_vision":nested(r,specs,"range_m","Gece görüşü (m)");break;
+                    case "channels":nested(r,specs,"ip","IP kanal","analog","Analog kanal");break;
+                    case "storage":if(recorder)nested(r,specs,"bays","Disk yuvası","max_capacity_per_bay_tb","Disk başına TB");else r.skipValue();break;
+                    case "poe":nested(r,specs,"ports","PoE port");break;
+                    case "audio":nested(r,specs,"microphone","Mikrofon","two_way","Çift yönlü ses");break;
+                    case "markets":i.turkey=containsTurkey(r);break;
+                    case "sources":i.source=firstSource(r);break;
+                    default:r.skipValue();
+                }
+            }
+            r.endObject();
+            String brand=canonical(i.brand);if(brand==null||i.model.isEmpty())continue;i.brand=brand;
+            String type=translatedType(i.type);
+            StringJoiner description=new StringJoiner(" • ");if(!type.isEmpty())description.add(type);
+            for(Map.Entry<String,String> s:specs.entrySet())if(!s.getValue().isEmpty())description.add(s.getKey()+": "+s.getValue());
+            i.spec=description.toString();out.putIfAbsent(i.key(),i);
+        }
+        r.endArray();
+    }
+    private static String canonical(String s){for(String b:BRANDS)if(b.equalsIgnoreCase(s))return b;return null;}
+    private static String value(JsonReader r) throws IOException {
+        JsonToken t=r.peek();String s;
+        if(t==JsonToken.STRING||t==JsonToken.NUMBER)s=r.nextString();
+        else if(t==JsonToken.BOOLEAN)s=r.nextBoolean()?"Var":"Yok";
+        else{r.skipValue();return "";}
+        s=s.trim();return s.length()>512?s.substring(0,512):s;
+    }
+    private static void nested(JsonReader r,Map<String,String> out,String... fields) throws IOException{
+        if(r.peek()!=JsonToken.BEGIN_OBJECT){r.skipValue();return;}
+        r.beginObject();while(r.hasNext()){
+            String n=r.nextName(),label=null;
+            for(int j=0;j<fields.length;j+=2)if(fields[j].equals(n)){label=fields[j+1];break;}
+            if(label==null)r.skipValue();else out.put(label,value(r));
+        }r.endObject();
+    }
+    private static boolean containsTurkey(JsonReader r) throws IOException{
+        if(r.peek()!=JsonToken.BEGIN_ARRAY){r.skipValue();return false;}
+        boolean found=false;r.beginArray();while(r.hasNext()){
+            String s=value(r);if(s.equalsIgnoreCase("TR")||s.equalsIgnoreCase("Turkey")||s.equalsIgnoreCase("Türkiye"))found=true;
+        }r.endArray();return found;
+    }
+    private static String firstSource(JsonReader r) throws IOException{
+        if(r.peek()!=JsonToken.BEGIN_ARRAY){r.skipValue();return "";}
+        String source="";r.beginArray();while(r.hasNext()){
+            String s=value(r);if(source.isEmpty()&&s.startsWith("https://"))source=s;
+        }r.endArray();return source;
+    }
+    private static String translatedType(String s){
+        switch(s.toLowerCase(Locale.ROOT)){
+            case "bullet":return "Bullet kamera";case "dome":return "Dome kamera";case "turret":return "Turret kamera";
+            case "ptz":return "PTZ kamera";case "box":return "Box kamera";case "fisheye":return "Balıkgözü kamera";
+            case "panoramic":return "Panoramik kamera";case "dual-lens":return "Çift lensli kamera";
+            case "nvr":return "NVR";case "dvr":return "DVR";case "xvr":return "XVR";case "hybrid":return "Hibrit kayıt cihazı";
+            default:return s;
+        }
+    }
+}

@@ -36,9 +36,9 @@ final class Store {
     }
     static String id() { return UUID.randomUUID().toString(); }
     static final class Product {
-        String id=Store.id(), name="", category="Kamera"; long cost,price;
-        JSONObject json() throws JSONException { return new JSONObject().put("id",id).put("name",name).put("category",category).put("cost",cost).put("price",price); }
-        static Product read(JSONObject j) { Product p=new Product(); p.id=j.optString("id",p.id); p.name=j.optString("name"); p.category=j.optString("category","Kamera"); p.cost=j.optLong("cost"); p.price=j.optLong("price"); return p; }
+        String id=Store.id(), name="", category="Kamera", catalogKey="", catalogSpec="", catalogSource=""; long cost,price;
+        JSONObject json() throws JSONException { return new JSONObject().put("id",id).put("name",name).put("category",category).put("cost",cost).put("price",price).put("catalogKey",catalogKey).put("catalogSpec",catalogSpec).put("catalogSource",catalogSource); }
+        static Product read(JSONObject j) { Product p=new Product(); p.id=j.optString("id",p.id); p.name=j.optString("name"); p.category=j.optString("category","Kamera"); p.cost=j.optLong("cost"); p.price=j.optLong("price"); p.catalogKey=j.optString("catalogKey"); p.catalogSpec=j.optString("catalogSpec"); p.catalogSource=j.optString("catalogSource"); return p; }
     }
     static final class Customer {
         String id=Store.id(),name="",phone="",address="";
@@ -66,3 +66,4 @@ final class Store {
         Quote copy(){try{return read(json());}catch(JSONException ex){throw new IllegalStateException(ex);}}
     }
 }
+

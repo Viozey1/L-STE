@@ -29,8 +29,23 @@ jobs:
           mkdir -p /tmp/anka-tests
           javac -encoding UTF-8 -d /tmp/anka-tests app/src/main/java/com/anka/teklif/Money.java tests/MoneyTest.java
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
+      - name: Prepare actual offline CC0 catalog
+        run: python3 scripts/build_catalog.py
       - name: Build release and lint
         run: gradle --no-daemon --no-build-cache :app:assembleRelease :app:lintRelease
+      - name: Verify offline catalog is inside APK
+        run: |
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          apk = next(Path('app/build/outputs/apk/release').glob('*.apk'))
+          with zipfile.ZipFile(apk) as z:
+              rows = json.loads(z.read('assets/catalog_seed.json'))['items']
+          assert len(rows) >= 5000
+          assert {r['brand'] for r in rows} == {'Dahua','Hikvision','HiLook','Uniview'}
+          assert all('price' not in r and 'cost' not in r for r in rows)
+          print(f'APK includes {len(rows)} actual catalog records')
+          PY
       - name: Sign and verify permanent release certificate
         env:
           ANKA_KEYSTORE_BASE64: ${{ secrets.ANKA_KEYSTORE_BASE64 }}
@@ -78,3 +93,4 @@ jobs:
           name: ANKA-UI-screens
           path: ui-screens/
           if-no-files-found: warn
+

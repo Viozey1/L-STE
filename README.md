@@ -19,8 +19,14 @@ veya XML kullanamaz. `styles.xml` yalnızca Android açılış/sistem çubuğu t
 Fiyatlar tam sayı kuruş olarak tutulur. Teklifler ürün ve müşteri anlık
 görüntülerini saklar. Maliyet ve kâr PDF'ye yazılmaz; PDF önizlemesi doğrudan
 paylaşılacak PDF'nin render'ıdır. Tüm veri yerelde saklanır, sunucu yoktur.
-İlk açılış boş katalogla başlar. Ayarlar'daki örnek ürünler gerçek piyasa
-verisi değildir; kullanıcı düzenleyebilir.
+Dahua, Hikvision, HiLook ve Uniview kamera ve kayıt cihazları APK derlemesinde
+[CCTV Camera Database](https://www.cctv-database.com/api/) (CC0 1.0) kaynağından
+hazırlanır. İlk ürün ekranında hazır katalog çevrimdışı açılır; Ayarlar'dan
+güncellenebilir. Katalog ve kişisel fiyatlar ayrı tutulur; katalog güncellemesi
+eski teklifleri veya kişisel fiyatları değiştirmez. Model ürünleri fiyatı
+belirlenmeden teklife eklenmez. Kaynak fiyat, stok ve fotoğraf sağlamaz.
+Disk, kablo ve diğer aksesuarlar özel ürün olarak eklenebilir.
+Türkiye fiyat listeleri Ayarlar'da referans bağlantısı olarak sunulur.
 
 ## Derleme ve kalıcı APK imzası
 
@@ -40,3 +46,4 @@ Eski debug sürümleri farklı imzalıdır; ilk release'e geçişte Android
 mevcut kurulumun üzerine yüklemeye izin vermez. Önemli verileri korumadan
 eski uygulamayı kaldırmayın. Release'ten sonraki güncellemeler aynı anahtarla
 ve artan sürüm koduyla yapılır.
+
