@@ -9,7 +9,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -31,6 +31,10 @@ jobs:
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
       - name: Prepare actual offline CC0 catalog
         run: python3 scripts/build_catalog.py
+      - name: Fetch exact-model product photos for offline use
+        run: |
+          python3 -m pip install --disable-pip-version-check --quiet Pillow PyMuPDF
+          python3 scripts/build_product_images.py
       - name: Build release and lint
         run: gradle --no-daemon --no-build-cache :app:assembleRelease :app:lintRelease
       - name: Verify offline catalog is inside APK
@@ -42,6 +46,7 @@ jobs:
           with zipfile.ZipFile(apk) as z:
               rows = json.loads(z.read('assets/catalog_seed.json'))['items']
               accessories = json.loads(z.read('assets/catalog_accessories.json'))
+              photos = json.loads(z.read('assets/product_images.json'))
           assert len(rows) >= 5000
           assert {r['brand'] for r in rows} == {'Dahua','Hikvision','HiLook','Uniview'}
           assert all('price' not in r and 'cost' not in r for r in rows)
@@ -50,7 +55,8 @@ jobs:
           assert len({(r['brand'],r['model'],r['category']) for r in accessories}) == len(accessories)
           assert all(r['category'] != 'Montaj' for r in accessories)
           assert all(r['source'].startswith('https://') and 'price' not in r and 'cost' not in r for r in accessories)
-          print(f'APK includes {len(rows)} camera/recorder records + {len(accessories)} accessory records')
+          assert isinstance(photos.get('images'), dict)
+          print('APK includes ' + str(len(rows)) + ' camera/recorder records + ' + str(len(accessories)) + ' accessory records + ' + str(len(photos['images'])) + ' verified unique product photos')
           PY
       - name: Sign and verify permanent release certificate
         env:
