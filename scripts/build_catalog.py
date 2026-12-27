@@ -135,7 +135,10 @@ def group_cameras(products):
                                 megapixels=item.get("megapixels", ""),
                                 photoModel="",
                                 photoBrand="",
-                                type=item.get("type", ""))
+                                type=item.get("type", ""),
+                                imageAsset=("product_images/dome-camera.webp"
+                                            if "dome" in str(item.get("type", "")).casefold()
+                                            else "product_images/camera.webp"))
         elif not grouped[key].get("source") and item.get("source"):
             grouped[key]["source"] = item["source"]
             grouped[key]["photoModel"] = ""

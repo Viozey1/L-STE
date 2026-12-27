@@ -31,10 +31,6 @@ jobs:
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
       - name: Prepare actual offline CC0 catalog
         run: python3 scripts/build_catalog.py
-      - name: Install offline product photo tools
-        run: python3 -m pip install --disable-pip-version-check Pillow PyMuPDF
-      - name: Download and bundle product photos
-        run: python3 scripts/build_product_images.py
       - name: Build release and lint
         run: gradle --no-daemon --no-build-cache :app:assembleRelease :app:lintRelease
       - name: Verify offline catalog is inside APK
@@ -48,8 +44,18 @@ jobs:
               accessories = json.loads(z.read('assets/catalog_accessories.json'))
           cameras = [r for r in rows if r['category'] == 'Kamera']
           recorders = [r for r in rows if r['category'] == 'Kayıt Cihazı']
-          print('Offline catalog assets loaded: ' + str(len(cameras)) + ' camera groups, ' + str(len(recorders)) + ' recorders, ' + str(len(accessories)) + ' accessories')
-          print('APK includes ' + str(len(cameras)) + ' generic camera type/MP groups + ' + str(len(recorders)) + ' recorder models + ' + str(len(accessories)) + ' accessories')
+          referenced = {r.get('imageAsset') for r in rows + accessories if r.get('imageAsset')}
+          missing = sorted(p for p in referenced if 'assets/' + p not in z.namelist())
+          if missing:
+              raise SystemExit('Missing bundled catalog photos: ' + ', '.join(missing))
+          dome = [r for r in cameras if 'dome' in str(r.get('type', '')).casefold()]
+          other = [r for r in cameras if r not in dome]
+          if any(r.get('imageAsset') != 'product_images/dome-camera.webp' for r in dome):
+              raise SystemExit('Dome cameras must share the dome photo.')
+          if any(r.get('imageAsset') != 'product_images/camera.webp' for r in other):
+              raise SystemExit('All other cameras must share the generic camera photo.')
+          print('Offline catalog assets loaded: ' + str(len(cameras)) + ' camera groups (' + str(len(dome)) + ' dome), ' + str(len(recorders)) + ' recorders, ' + str(len(accessories)) + ' accessories')
+          print('Verified all ' + str(len(referenced)) + ' referenced photos are bundled in the APK.')
           PY
       - name: Sign and verify permanent release certificate
         env:
