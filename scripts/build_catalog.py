@@ -71,8 +71,8 @@ def normalize(row, recorder):
         megapixels = match.group(1).replace(",", ".") if match else ""
     return dict(brand=brand, model=model, category=category, spec=" • ".join(details), source=source,
                 turkey=turkey, subCategory=sub_category, megapixels=megapixels,
-                type=TYPES.get(kind.lower(), kind), photoModel=model if not recorder else "",
-                photoBrand=brand if not recorder else "")
+                type=TYPES.get(kind.lower(), kind), photoModel="",
+                photoBrand="")
 
 
 def camera_group_name(item):
@@ -101,13 +101,13 @@ def group_cameras(products):
                                 source=item.get("source", ""), turkey=item.get("turkey", False),
                                 subCategory=item.get("subCategory", "|IP kamera|"),
                                 megapixels=item.get("megapixels", ""),
-                                photoModel=item.get("photoModel", item.get("model", "")),
-                                photoBrand=item.get("photoBrand", item.get("brand", "")),
+                                photoModel="",
+                                photoBrand="",
                                 type=item.get("type", ""))
         elif not grouped[key].get("source") and item.get("source"):
             grouped[key]["source"] = item["source"]
-            grouped[key]["photoModel"] = item.get("photoModel", item.get("model", ""))
-            grouped[key]["photoBrand"] = item.get("photoBrand", item.get("brand", ""))
+            grouped[key]["photoModel"] = ""
+            grouped[key]["photoBrand"] = ""
         if item.get("turkey"):
             grouped[key]["turkey"] = True
     result.update(grouped)
