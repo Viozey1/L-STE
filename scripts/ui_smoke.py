@@ -81,15 +81,29 @@ def fixture():
     root=ET.Element("map");ET.SubElement(root,"string",name="data").text=json.dumps(data,ensure_ascii=False)
     payload=ET.tostring(root,encoding="utf-8",xml_declaration=True)
     shell(f"am force-stop {PKG}")
-    shell(f"run-as {PKG} mkdir -p shared_prefs")
-    shell(f"run-as {PKG} sh -c 'cat > shared_prefs/anka_data_v1.xml'",input=payload)
+    # Release APK is deliberately not debuggable. Use the disposable AOSP CI
+    # emulator's root adb only, and restore ownership and SELinux labels.
+    assert shell("id -u").strip() == b"0", "Fixture needs a root-enabled CI emulator"
+    appdir=f"/data/user/0/{PKG}"
+    owner=shell(f"stat -c '%u:%g' {appdir}").decode().strip()
+    assert re.fullmatch(r"\d+:\d+",owner), "Unexpected app data ownership"
+    prefs=f"{appdir}/shared_prefs"
+    target=f"{prefs}/anka_data_v1.xml"
+    shell(f"mkdir -p {prefs}")
+    shell(f"cat > {target}",input=payload)
+    shell(f"chown {owner} {prefs} {target} && chmod 770 {prefs} && chmod 660 {target} && restorecon -RF {prefs}")
 
 def main():
     apk=sys.argv[1]
+    adb("root");adb("wait-for-device")
     shell("wm size 720x1280");shell("wm density 320")
     adb("install","-r",apk)
     fixture()
     launch();find("Yeni Teklif Oluştur");shot("01-home.png")
+    # Reinstall the published APK over a populated install, then verify data.
+    adb("install","-r",apk)
+    launch();tap("Ürünler");find("Dahua 5 MP Bullet Kamera")
+    launch()
     tap("Ürünler");find("Dahua 5 MP Bullet Kamera");shot("02-products.png")
     tap("Ürün işlemleri",0);find("Düzenle");shot("08-product-menu.png");tap("Düzenle");tap("Kategori seç");find("Kategori");shot("09-category-picker.png");tap("Vazgeç")
     launch();tap("Yeni Teklif Oluştur");tap("Kayıtlı Müşteri Seç");find("Müşteri Seç");shot("10-customer-picker.png");tap("Örnek Müşteri");tap("Devam Et");find("Adedi artır")

@@ -4,12 +4,13 @@ plugins {
 android {
     namespace 'com.anka.teklif'
     compileSdk 35
+    def buildNumber = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
     defaultConfig {
         applicationId 'com.anka.teklif'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0.0'
+        versionCode buildNumber.toInteger()
+        versionName "1.0.${buildNumber}"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

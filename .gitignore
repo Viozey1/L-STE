@@ -4,3 +4,14 @@ build/
 local.properties
 *.iml
 .idea/
+
+# Private signing material must never be tracked.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+dist/

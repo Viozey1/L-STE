@@ -22,8 +22,21 @@ paylaşılacak PDF'nin render'ıdır. Tüm veri yerelde saklanır, sunucu yoktur
 İlk açılış boş katalogla başlar. Ayarlar'daki örnek ürünler gerçek piyasa
 verisi değildir; kullanıcı düzenleyebilir.
 
-## Derleme
+## Derleme ve kalıcı APK imzası
 
-JDK 17, Android SDK 35, Gradle 8.10.2 kullanılır.
-`gradle :app:assembleDebug :app:lintDebug`
-Main'e push, GitHub Actions ANKA APK derlemesini otomatik başlatır.
+JDK 17, Android SDK 35, Gradle 8.10.2 kullanılır. Yerel geliştirmede
+`gradle :app:assembleDebug :app:lintDebug` kullanılabilir; debug APK dağıtılmaz.
+Main'e push, GitHub Actions ANKA APK iş akışında imzasız release APK oluşturur
+ve ayrı bir adımda sabit ANKA anahtarı ile imzalar. Dağıtım dosyası yalnızca
+`ANKA-release.apk` olur; sürüm kodu GitHub Actions run number ile artar.
+
+GitHub Actions Secrets: `ANKA_KEYSTORE_BASE64` (PKCS12 dosyasının base64 hali)
+ve `ANKA_KEYSTORE_PASSWORD`. Anahtar takma adı `anka-release`.
+Bu sırları değiştirmeyin veya silmeyin; özel anahtar ya da parola repoya
+konulmaz. Bağımsız, güvenli anahtar yedeği saklanması önerilir.
+`scripts/release-cert.sha256` sabit, herkese açık sertifika parmak izidir;
+her release öncesi APK imza doğrulaması ve sertifika eşleşmesi zorunludur.
+Eski debug sürümleri farklı imzalıdır; ilk release'e geçişte Android
+mevcut kurulumun üzerine yüklemeye izin vermez. Önemli verileri korumadan
+eski uygulamayı kaldırmayın. Release'ten sonraki güncellemeler aynı anahtarla
+ve artan sürüm koduyla yapılır.

@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -28,13 +29,18 @@ jobs:
           mkdir -p /tmp/anka-tests
           javac -encoding UTF-8 -d /tmp/anka-tests app/src/main/java/com/anka/teklif/Money.java tests/MoneyTest.java
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
-      - name: Build and lint
-        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
-      - name: Upload debug APK
+      - name: Build release and lint
+        run: gradle --no-daemon --no-build-cache :app:assembleRelease :app:lintRelease
+      - name: Sign and verify permanent release certificate
+        env:
+          ANKA_KEYSTORE_BASE64: ${{ secrets.ANKA_KEYSTORE_BASE64 }}
+          ANKA_KEYSTORE_PASSWORD: ${{ secrets.ANKA_KEYSTORE_PASSWORD }}
+        run: bash scripts/sign-release.sh
+      - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: ANKA-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ANKA-release
+          path: dist/ANKA-release.apk
           if-no-files-found: error
   visual:
     name: Android UI smoke & screenshots
@@ -49,7 +55,7 @@ jobs:
           java-version: '17'
       - uses: actions/download-artifact@v4
         with:
-          name: ANKA-debug
+          name: ANKA-release
           path: apk
       - name: Enable KVM
         run: |
@@ -64,7 +70,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 scripts/ui_smoke.py apk/app-debug.apk
+          script: python3 scripts/ui_smoke.py apk/ANKA-release.apk
       - name: Upload actual app screenshots
         if: always()
         uses: actions/upload-artifact@v4
