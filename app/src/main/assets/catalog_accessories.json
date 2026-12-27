@@ -192,78 +192,6 @@
     "turkey": false
   },
   {
-    "brand": "Reçber",
-    "model": "CCTV RG 59 MiniCoax",
-    "category": "Kablo",
-    "spec": "75 Ω CCTV koaksiyel kablo",
-    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-minicoax/",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "CCTV PE RG 59 MiniCoax",
-    "category": "Kablo",
-    "spec": "75 Ω dış ortam CCTV kablo",
-    "source": "https://www.recber.com.tr/product-detail/cctv-pe-rg-59-minicoax/",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "CCTV RG 59 U/6",
-    "category": "Kablo",
-    "spec": "75 Ω CCTV koaksiyel kablo",
-    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-u-6-2/",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "CCTV HF RG 59 U/6",
-    "category": "Kablo",
-    "spec": "Halojensiz CCTV kablo",
-    "source": "https://www.recber.com.tr/product-detail/cctv-hf-rg-59-u-6/",
-    "turkey": true
-  },
-  {
-    "brand": "Hikvision",
-    "model": "DS-1LN5E-S",
-    "category": "Kablo",
-    "spec": "CAT5e UTP • 305 m",
-    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Hikvision",
-    "model": "DS-1LN6-UU",
-    "category": "Kablo",
-    "spec": "CAT6 UTP • 305 m",
-    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Hikvision",
-    "model": "DS-1LN5E-E/E",
-    "category": "Kablo",
-    "spec": "CAT5e UTP • 305 m",
-    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Hikvision",
-    "model": "DS-1LN6-UE-W",
-    "category": "Kablo",
-    "spec": "CAT6 UTP • 305 m",
-    "source": "https://www.hikvision.com/content/dam/hikvision/en/brochures-download/product-brochures/Transmission%20Products%20Flyer.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Dahua",
-    "model": "PFM920I-6UN-C",
-    "category": "Kablo",
-    "spec": "CAT6 UTP • 305 m",
-    "source": "https://www.dahuasecurity.com/tr/products/Accessories/Cabling/Cables/Network-Cable/PFM920I-6UN-C",
-    "turkey": true
-  },
-  {
     "brand": "Dahua",
     "model": "PFM800B-4K",
     "category": "Aksesuar",
@@ -470,150 +398,6 @@
     "spec": "12 V DC • 1 A",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20220117/PFM321D-EN_datasheet_20220117.pdf",
     "turkey": false
-  },
-  {
-    "brand": "Reçber",
-    "model": "CCTV RG 59 U/4",
-    "category": "Kablo",
-    "spec": "75 Ω CCTV koaksiyel kablo",
-    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-u-4/",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306080",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG59 Mini 1+2 • 2×0,50 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306081",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG59 Mini 1+4 • 2×0,50 + 2×0,22 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306082",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG59 Mini 1+12 • 12×0,22 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306083",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG59 U/4 1+4 • 2×0,75 + 2×0,22 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306084",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/4 1+2 • 2×0,75 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306085",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/4 1+2 • 2×1,5 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306085E",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/4 1+2 • 2×1,5 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306086",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/4 1+4 • 2×0,75 + 2×0,50 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306086E",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/4 1+4 • 2×0,75 + 2×0,50 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306087",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/6 1+2 • 2×0,75 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306087E",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/6 1+2 • 2×0,75 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306088",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/6 1+2 • 2×1,5 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306088E",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/6 1+2 • 2×1,5 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306089",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG6 U/6 1+4 • 2×0,75 + 2×0,50 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306121",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG59 U/4 1+4 • 2×0,75 + 2×0,50 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306136",
-    "category": "Kablo",
-    "spec": "CCTV HF • RG59 Mini 1+4 • 4×0,50 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
-  },
-  {
-    "brand": "Reçber",
-    "model": "306146",
-    "category": "Kablo",
-    "spec": "CCTV HF • Mini U/4 1+4 • 4×0,22 mm²",
-    "source": "https://www.recber.com.tr/arge/pdf/1703-1182%20Rev.%2001.pdf",
-    "turkey": true
   },
   {
     "brand": "Digicam",
@@ -991,5 +775,14 @@
     "source": "",
     "imageAsset": "product_images/power-jack-cable.webp",
     "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "Kamera kablosu",
+    "category": "Kablo",
+    "spec": "Güvenlik kamera bağlantı kablosu",
+    "source": "https://www.recber.com.tr/product-detail/cctv-rg-59-minicoax/",
+    "photoModel": "CCTV RG 59 MiniCoax",
+    "photoBrand": ""
   }
 ]
