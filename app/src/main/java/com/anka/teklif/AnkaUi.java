@@ -276,7 +276,7 @@ final class AnkaUi {
         String selectedCategory=inWizard?wizardCategory:productCategory;
         if("İşçilik".equals(selectedCategory)){add(body,list);showLaborPrice(list,inWizard);return;}
         final String[] query={""};
-        if((!inWizard&&productSearchOpen)||inWizard)search(body,"Marka, model veya ürün ara...",q->{query[0]=q;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
+        if((!inWizard&&productSearchOpen)||inWizard)search(body,"Ürün çeşidi, megapiksel veya marka ara...",q->{query[0]=q;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizardCameraSubcategory="Tümü";wizard();});
         if((inWizard?wizardCategory:productCategory).equals("Kamera"))chips(body,new String[]{"Tümü","IP kamera","AHD kamera","HD-TVI kamera","HD-CVI kamera","Analog kamera","Wi-Fi kamera"},inWizard?wizardCameraSubcategory:cameraSubcategory,c->{if(inWizard)wizardCameraSubcategory=c;else cameraSubcategory=c;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         add(body,list);
@@ -326,7 +326,7 @@ final class AnkaUi {
         }
         if(matching>shown){add(list,button("Daha Fazla ("+shown+"/"+matching+")","next",false,()->{catalogLimit+=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();}));gap(list,10);}
         if(list.getChildCount()==0)add(list,empty("Bu filtrede ürün bulunamadı.",null,null));
-        add(list,text(String.valueOf(catalogSnapshot.items.size())+" model • Kamera kataloğu: CCTV Camera Database (CC0). Aksesuarlar: ürün kaynakları. Yalnızca modeli doğrulanmış ürün fotoğrafları gösterilir; fotoğrafı bulunmayan ürünün alanı boş kalır. Fiyat ve stok bilgisi yok.",11,MUTED,false));gap(list,10);
+        add(list,text(String.valueOf(catalogSnapshot.items.size())+" ürün • Kameralar çeşit ve megapiksele göre gruplanır. Kayıt cihazları ve aksesuarlar model bazında listelenir. Yalnızca doğrulanmış ürün fotoğrafları gösterilir; fotoğraf bulunamazsa alan boş kalır. Fiyat ve stok bilgisi yok.",11,MUTED,false));gap(list,10);
     }
     private void openCatalogSource(String url){
         try{if(!url.startsWith("https://"))return;a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(RuntimeException ex){toast("Bağlantı açılamadı.");}
@@ -431,7 +431,7 @@ final class AnkaUi {
         List<Product> catalog=new ArrayList<>(data.products);
         for(Line snap:draft.lines){boolean found=false;for(Product p:catalog)if(p.id.equals(snap.productId)){found=true;break;}if(!found){Product p=new Product();p.id=snap.productId;p.name=snap.name;p.category=snap.category;p.price=snap.price;p.cost=snap.cost;catalog.add(p);}}
         for(Product p:catalog){if(!categoryMatches(p.category,wizardCategory)||("Kamera".equals(wizardCategory)&&!"Tümü".equals(wizardCameraSubcategory))||!matches(p.name+" "+p.catalogSpec,query))continue;
-            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(70));b.addView(productArtwork(p.category,true),new LinearLayout.LayoutParams(dp(56),dp(54)));gap(b,8);
+            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(70));b.addView(productPhoto(productImageAsset(p)),new LinearLayout.LayoutParams(dp(56),dp(54)));gap(b,8);
             LinearLayout c=column();Line existing=draftLine(p.id);add(c,text(existing==null?p.name:existing.name,13,TEXT,true));gap(c,4);add(c,text(Money.format(existing==null?p.price:existing.price),14,TEXT,true));weight(b,c);gap(b,5);
             LinearLayout qty=row();TextView count=text(String.valueOf(existing==null?0:existing.qty),16,TEXT,true);count.setGravity(Gravity.CENTER);
             View minus=quantityButton("−",false,()->changeQty(p,-1,count));View plus=quantityButton("+",true,()->changeQty(p,1,count));qty.addView(minus,new LinearLayout.LayoutParams(dp(32),dp(36)));qty.addView(count,new LinearLayout.LayoutParams(dp(30),-2));qty.addView(plus,new LinearLayout.LayoutParams(dp(32),dp(36)));b.addView(qty);add(list,b);gap(list,10);
