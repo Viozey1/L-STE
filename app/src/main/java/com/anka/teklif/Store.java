@@ -25,7 +25,11 @@ final class Store {
             nextNumber=Math.max(1,data.optInt("nextNumber",1));
             phone=data.optString("phone"); email=data.optString("email"); address=data.optString("address");
         } catch(JSONException ex) { throw new IllegalStateException("Kayıt verileri okunamadı.",ex); }
-        if(!products.isEmpty()){products.clear();save();}
+        if(!prefs.getBoolean("category_only_catalog_v1",false)){
+            products.clear();
+            save();
+            prefs.edit().putBoolean("category_only_catalog_v1",true).commit();
+        }
     }
     boolean save() {
         try {
