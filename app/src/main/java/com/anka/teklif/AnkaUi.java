@@ -326,7 +326,7 @@ final class AnkaUi {
         }
         if(matching>shown){add(list,button("Daha Fazla ("+shown+"/"+matching+")","next",false,()->{catalogLimit+=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();}));gap(list,10);}
         if(list.getChildCount()==0)add(list,empty("Bu filtrede ürün bulunamadı.",null,null));
-        add(list,text(String.valueOf(catalogSnapshot.items.size())+" model • Kamera kataloğu: CCTV Camera Database (CC0). Aksesuarlar: ürün kaynakları. Görseller temsili; fiyat ve stok bilgisi yok.",11,MUTED,false));gap(list,10);
+        add(list,text(String.valueOf(catalogSnapshot.items.size())+" model • Kamera kataloğu: CCTV Camera Database (CC0). Aksesuarlar: ürün kaynakları. Yalnızca modeli doğrulanmış ürün fotoğrafları gösterilir; fotoğrafı bulunmayan ürünün alanı boş kalır. Fiyat ve stok bilgisi yok.",11,MUTED,false));gap(list,10);
     }
     private void openCatalogSource(String url){
         try{if(!url.startsWith("https://"))return;a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(RuntimeException ex){toast("Bağlantı açılamadı.");}
