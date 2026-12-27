@@ -264,46 +264,6 @@
     "turkey": true
   },
   {
-    "brand": "Neutrik",
-    "model": "NBNC75BLP7",
-    "category": "Aksesuar",
-    "spec": "75 Ω BNC • RG59B/U",
-    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
-    "turkey": false
-  },
-  {
-    "brand": "Neutrik",
-    "model": "NBNC75BLP7X",
-    "category": "Aksesuar",
-    "spec": "75 Ω BNC • RG59B/U",
-    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
-    "turkey": false
-  },
-  {
-    "brand": "Neutrik",
-    "model": "NBNC75BFG7",
-    "category": "Aksesuar",
-    "spec": "75 Ω BNC konnektör",
-    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
-    "turkey": false
-  },
-  {
-    "brand": "Neutrik",
-    "model": "NBNC75BJJ9",
-    "category": "Aksesuar",
-    "spec": "75 Ω BNC konnektör",
-    "source": "https://www.neutrik.com/media/15476/download/05%20Section%20BNC%20Connectors%20PG%20202311%20EN%20-V25.pdf?v=5",
-    "turkey": false
-  },
-  {
-    "brand": "Digicam",
-    "model": "BNC",
-    "category": "Aksesuar",
-    "spec": "CCTV BNC koaksiyel bağlantı konnektörü",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlar/bnc",
-    "turkey": true
-  },
-  {
     "brand": "Dahua",
     "model": "PFM800B-4K",
     "category": "Aksesuar",
@@ -333,14 +293,6 @@
     "category": "Aksesuar",
     "spec": "Video balun • koaksiyel/UTP bağlantı",
     "source": "https://www.dahuasecurity.com/products/accessories/camera-accessories/hdcvi-accessories/pfm800b-2ch",
-    "turkey": false
-  },
-  {
-    "brand": "Hikvision",
-    "model": "DS-1H18",
-    "category": "Aksesuar",
-    "spec": "Pasif video balun • BNC/UTP",
-    "source": "https://us-legacy.hikvision.com/sites/default/files/data_sheet/510816_ninformationproductinformation05dsdatasheetssourcefiles8currentdatasheetsaccaccessoriesaccds1h18accds1h18102715us.pdf",
     "turkey": false
   },
   {
@@ -665,57 +617,9 @@
   },
   {
     "brand": "Digicam",
-    "model": "BNC-RCA",
-    "category": "Aksesuar",
-    "spec": "BNC/RCA dönüştürücü",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": true
-  },
-  {
-    "brand": "Digicam",
-    "model": "BNC-TOS",
-    "category": "Aksesuar",
-    "spec": "BNC dönüştürücü",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": true
-  },
-  {
-    "brand": "Digicam",
-    "model": "BNC-I",
-    "category": "Aksesuar",
-    "spec": "BNC birleştirici",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": true
-  },
-  {
-    "brand": "Digicam",
-    "model": "BNC-T",
-    "category": "Aksesuar",
-    "spec": "T tipi BNC",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": true
-  },
-  {
-    "brand": "Digicam",
     "model": "ADJ",
     "category": "Aksesuar",
     "spec": "DC güç jakı",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": true
-  },
-  {
-    "brand": "Digicam",
-    "model": "BNC-50",
-    "category": "Kablo",
-    "spec": "Hazır BNC kablo",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": true
-  },
-  {
-    "brand": "Digicam",
-    "model": "BNC-ADJ",
-    "category": "Kablo",
-    "spec": "BNC ve DC güç bağlantılı hazır kablo",
     "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
     "turkey": true
   },
@@ -913,86 +817,6 @@
   },
   {
     "brand": "Genel",
-    "model": "BNC-VIDALI-ERKEK",
-    "category": "Aksesuar",
-    "spec": "Erkek BNC • vidalı • RG59/RG6 koaksiyel",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-YAYLI-ERKEK",
-    "category": "Aksesuar",
-    "spec": "Erkek BNC • yaylı geçmeli bağlantı",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-SIKMALI-ERKEK",
-    "category": "Aksesuar",
-    "spec": "Erkek BNC • sıkmalı/crimp • RG59",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-LEHIMLI-ERKEK",
-    "category": "Aksesuar",
-    "spec": "Erkek BNC • lehimli kablo bağlantısı",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-DIS-VIDALI",
-    "category": "Aksesuar",
-    "spec": "Dişi BNC • vidalı bağlantı",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-DIS-PANEL",
-    "category": "Aksesuar",
-    "spec": "Dişi BNC • panel montaj",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-ERKEK-ERKEK",
-    "category": "Aksesuar",
-    "spec": "BNC erkek-erkek birleştirici",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-DIS-DIS",
-    "category": "Aksesuar",
-    "spec": "BNC dişi-dişi barrel birleştirici",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-T-ADAPTOR",
-    "category": "Aksesuar",
-    "spec": "BNC T tipi üçlü adaptör",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "BNC-RCA-ADAPTOR",
-    "category": "Aksesuar",
-    "spec": "BNC-RCA dönüştürücü",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
     "model": "RJ45-CAT5E",
     "category": "Aksesuar",
     "spec": "RJ45 8P8C • CAT5e konnektör",
@@ -1013,86 +837,6 @@
     "category": "Aksesuar",
     "spec": "RJ45 8P8C • CAT6 ekranlı konnektör",
     "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-ERKEK-KABLOLU",
-    "category": "Aksesuar",
-    "spec": "DC 5.5 × 2.1 mm • kablolu erkek power jak",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-DISI-KABLOLU",
-    "category": "Aksesuar",
-    "spec": "DC 5.5 × 2.1 mm • kablolu dişi power jak",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-ERKEK-VIDALI",
-    "category": "Aksesuar",
-    "spec": "DC 5.5 × 2.1 mm • vidalı erkek power jak",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-DISI-VIDALI",
-    "category": "Aksesuar",
-    "spec": "DC 5.5 × 2.1 mm • vidalı dişi power jak",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-1-2-GUC-COKL",
-    "category": "Aksesuar",
-    "spec": "DC güç çoğaltıcı • 1 erkek giriş / 2 dişi çıkış",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-1-4-GUC-COKL",
-    "category": "Aksesuar",
-    "spec": "DC güç çoğaltıcı • 1 erkek giriş / 4 dişi çıkış",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "DC-5.5-2.1-PANEL",
-    "category": "Aksesuar",
-    "spec": "DC 5.5 × 2.1 mm • panel tipi dişi jak",
-    "source": "https://www.digicam.com.tr/cctv-aksesuarlari",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "KARE-BUAT-100",
-    "category": "Aksesuar",
-    "spec": "Kare kamera buatı • kablo ve bağlantı muhafazası",
-    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "YUVARLAK-BUAT-100",
-    "category": "Aksesuar",
-    "spec": "Yuvarlak kamera buatı • kablo ve bağlantı muhafazası",
-    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
-    "turkey": false
-  },
-  {
-    "brand": "Genel",
-    "model": "SU-GECIRMEZ-BUAT-IP66",
-    "category": "Aksesuar",
-    "spec": "Su geçirmez kamera buatı • dış ortam",
-    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
     "turkey": false
   },
   {
@@ -1173,6 +917,79 @@
     "category": "Aksesuar",
     "spec": "Duvar tipi kamera braketi",
     "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "IC-BUAT-100100",
+    "category": "Aksesuar",
+    "spec": "İç ortam buat • 100 × 100 mm",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "IC-BUAT-120120",
+    "category": "Aksesuar",
+    "spec": "İç ortam buat • 120 × 120 mm",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "IC-BUAT-150150",
+    "category": "Aksesuar",
+    "spec": "İç ortam buat • 150 × 150 mm",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DIS-BUAT-100100",
+    "category": "Aksesuar",
+    "spec": "Dış ortam buat • 100 × 100 mm",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DIS-BUAT-120120",
+    "category": "Aksesuar",
+    "spec": "Dış ortam buat • 120 × 120 mm",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "DIS-BUAT-150150",
+    "category": "Aksesuar",
+    "spec": "Dış ortam buat • 150 × 150 mm",
+    "source": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20210205/Camera-Accessories-Selection_20210201.pdf",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "Kablolu BNC",
+    "category": "Aksesuar",
+    "spec": "Kablolu BNC bağlantı",
+    "source": "",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "Kablosuz BNC",
+    "category": "Aksesuar",
+    "spec": "Kablosuz BNC bağlantı",
+    "source": "",
+    "turkey": false
+  },
+  {
+    "brand": "Genel",
+    "model": "Power jakı",
+    "category": "Aksesuar",
+    "spec": "Kablolu DC power jak • 5,5 × 2,1 mm",
+    "source": "",
+    "imageAsset": "product_images/power-jack-cable.webp",
     "turkey": false
   }
 ]

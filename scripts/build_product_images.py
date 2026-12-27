@@ -72,6 +72,9 @@ def main():
         model = item.get("model","") if camera else (item.get("photoModel") or item.get("model",""))
         key=f"{category}|{str(item.get('brand','')).upper()}|{str(item.get('model','')).upper()}"
         source=item.get("source","")
+        local_image=item.get("imageAsset","")
+        if local_image and (ASSETS/local_image).is_file():
+            manifest[key]=local_image; ok+=1; continue
         if not source.startswith("https://") or (not model and not camera):
             missing+=1; continue
         try:
