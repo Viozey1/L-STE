@@ -91,7 +91,7 @@ final class AnkaUi {
         return image;
     }
     private android.graphics.drawable.Drawable mark(int tint){android.graphics.drawable.Drawable v=a.getDrawable(R.drawable.anka_mark).mutate();v.setTint(tint);return v;}
-    private void paintMark(Canvas canvas,float x,float y,float w,float h,int color){android.graphics.drawable.Drawable v=mark(color);v.setBounds(Math.round(x),Math.round(y),Math.round(x+w),Math.round(y+h));v.draw(canvas);}
+    private void paintMark(Canvas canvas,float x,float y,float w,float h,int color){android.graphics.drawable.Drawable v=mark(color);float size=Math.min(w,h);float left=x+(w-size)/2f,top=y+(h-size)/2f;v.setBounds(Math.round(left),Math.round(top),Math.round(left+size),Math.round(top+size));v.draw(canvas);}
     private class HeroWaves extends View {
         HeroWaves(){super(a);setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);}
         @Override protected void onDraw(Canvas canvas){float w=getWidth(),h=getHeight();Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
