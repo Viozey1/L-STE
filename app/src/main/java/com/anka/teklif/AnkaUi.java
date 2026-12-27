@@ -210,15 +210,12 @@ final class AnkaUi {
         TextView subtitle=text("GÜVENLİK SİSTEMLERİ",12,WHITE,true);subtitle.setLetterSpacing(.025f);subtitle.setGravity(Gravity.CENTER);add(logo,subtitle);logo.setContentDescription("ANKA Güvenlik Sistemleri");
         FrameLayout.LayoutParams logoParams=new FrameLayout.LayoutParams(-1,-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL);logoParams.topMargin=dp(10);hero.addView(logo,logoParams);
         FrameLayout.LayoutParams menu=new FrameLayout.LayoutParams(dp(46),dp(46),Gravity.START|Gravity.TOP);menu.leftMargin=dp(10);menu.topMargin=dp(6);hero.addView(square("menu","Ayarlar",this::settings),menu);
-        FrameLayout.LayoutParams bell=new FrameLayout.LayoutParams(dp(46),dp(46),Gravity.END|Gravity.TOP);bell.rightMargin=dp(10);bell.topMargin=dp(6);hero.addView(square("bell","Bekleyen teklifler",()->{quoteFilter="Bekliyor";quotes();}),bell);
         LinearLayout content=column();pad(content,14,9);add(body,content);
-        int approved=0,pending=0;long revenue=0;
-        for(Quote q:data.quotes){if("Onaylandı".equals(q.status)){approved++;revenue+=Money.net(q.subtotal(),q.discount);}else if("Bekliyor".equals(q.status))pending++;}
+        int approved=0;
+        for(Quote q:data.quotes)if("Onaylandı".equals(q.status))approved++;
         LinearLayout r=row();homeCell(r,homeStat("file","Toplam Teklif",String.valueOf(data.quotes.size()),BLUE),62);gap(r,10);homeCell(r,homeStat("check","Onaylanan",String.valueOf(approved),GREEN),62);add(content,r);gap(content,10);
-        r=row();homeCell(r,homeStat("clock","Bekleyen",String.valueOf(pending),PURPLE),62);gap(r,10);homeCell(r,homeStat("coins","Toplam Ciro",Money.format(revenue).replace(",00",""),GOLD),62);add(content,r);gap(content,12);
         View create=button("Yeni Teklif Oluştur","plus",true,()->newQuote(null));content.addView(create,new LinearLayout.LayoutParams(-1,dp(46)));gap(content,12);
-        r=row();homeCell(r,homeTile("box","Ürünler",this::products),64);gap(r,10);homeCell(r,homeTile("users","Müşteriler",this::customers),64);add(content,r);gap(content,10);
-        r=row();homeCell(r,homeTile("file","Teklifler",()->{quoteFilter="Tümü";quotes();}),64);gap(r,10);homeCell(r,homeTile("chart","Raporlar",this::reports),64);add(content,r);
+        r=row();homeCell(r,homeTile("users","Müşteriler",this::customers),64);gap(r,10);homeCell(r,homeTile("file","Teklifler",()->{quoteFilter="Tümü";quotes();}),64);gap(r,10);homeCell(r,homeTile("chart","Raporlar",this::reports),64);add(content,r);
     }
     private void homeCell(LinearLayout r,View child,int height){r.addView(child,new LinearLayout.LayoutParams(0,dp(height),1));}
     private View homeStat(String icon,String caption,String value,int color){
