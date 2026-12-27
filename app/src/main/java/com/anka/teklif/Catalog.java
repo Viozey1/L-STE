@@ -1,7 +1,6 @@
 package com.anka.teklif;
 
 import android.content.Context;
-import android.util.AtomicFile;
 import android.util.JsonReader;
 import android.util.JsonToken;
 import org.json.*;
@@ -16,9 +15,8 @@ final class Catalog {
     static final String BASE="https://www.cctv-database.com";
     static final String[] BRANDS={"Dahua","Hikvision","HiLook","Uniview"};
     static final int MAX_RECORDS=120000;
-    private final AtomicFile cache;
     private final Context context;
-    Catalog(Context context){this.context=context.getApplicationContext();cache=new AtomicFile(new File(context.getFilesDir(),"cctv-catalog-v2.json"));}
+    Catalog(Context context){this.context=context.getApplicationContext();}
     static final class Item {
         String brand="",model="",category="",spec="",source="",type="",subCategory="",imageAsset="",megapixels="",photoModel="",photoBrand="";
         boolean turkey;
@@ -41,18 +39,21 @@ final class Catalog {
         final List<Item> items; final long updated;
         Snapshot(List<Item> items,long updated){this.items=Collections.unmodifiableList(items);this.updated=updated;}
     }
+    // The catalog is bundled in the APK. No local cache is created or read;
+    // the first launch and all later launches work without an internet connection.
     Snapshot load() throws Exception {
         byte[] bytes;
-        try{bytes=cache.readFully();}catch(IOException e){
-            try(InputStream in=context.getAssets().open("catalog_seed.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
-                byte[] buffer=new byte[8192];int n;while((n=in.read(buffer))!=-1){out.write(buffer,0,n);if(out.size()>32*1024*1024)throw new IOException("Katalog sınırı aşıldı.");}bytes=out.toByteArray();
-            }
+        try(InputStream in=context.getAssets().open("catalog_seed.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            byte[] buffer=new byte[8192];int n;
+            while((n=in.read(buffer))!=-1){out.write(buffer,0,n);if(out.size()>32*1024*1024)throw new IOException("Katalog sınırı aşıldı.");}
+            bytes=out.toByteArray();
         }
         JSONObject o=new JSONObject(new String(bytes,StandardCharsets.UTF_8));
-        JSONArray array=o.getJSONArray("items"); ArrayList<Item> items=new ArrayList<>();
+        JSONArray array=o.getJSONArray("items");ArrayList<Item> items=new ArrayList<>();
         for(int n=0;n<array.length();n++)items.add(Item.read(array.getJSONObject(n)));
-        if(items.isEmpty())throw new IOException("Boş katalog.");
-        List<Item> merged=withAccessories(groupCameras(items));attachImages(merged);return new Snapshot(merged,o.getLong("updated"));
+        if(items.isEmpty())throw new IOException("Uygulamaya gömülü katalog boş.");
+        List<Item> merged=withAccessories(groupCameras(items));attachImages(merged);
+        return new Snapshot(merged,o.getLong("updated"));
     }
     private void attachImages(List<Item> items) {
         try(InputStream in=context.getAssets().open("product_images.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
@@ -90,10 +91,6 @@ final class Catalog {
         sorted.sort(Comparator.comparing((Item i)->!i.turkey).thenComparing(i->i.brand).thenComparing(i->i.model));
         if(sorted.size()<5000)throw new IOException("Katalog eksik.");
         long now=System.currentTimeMillis();
-        JSONArray array=new JSONArray();for(Item i:sorted)array.put(i.json());
-        byte[] bytes=new JSONObject().put("updated",now).put("items",array).toString().getBytes(StandardCharsets.UTF_8);
-        FileOutputStream out=cache.startWrite();
-        try{out.write(bytes);cache.finishWrite(out);}catch(Exception e){cache.failWrite(out);throw e;}
         List<Item> merged=withAccessories(groupCameras(sorted));attachImages(merged);return new Snapshot(merged,now);
     }
     private static List<Item> groupCameras(List<Item> source){
