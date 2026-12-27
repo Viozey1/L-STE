@@ -314,18 +314,17 @@ final class AnkaUi {
         Product existing=catalogProduct(item);
         LinearLayout form=column();if(!item.spec.isEmpty()){add(form,text(item.spec,13,MUTED,false));gap(form,10);}
         if(!item.source.isEmpty()){add(form,button("Ürün kaynağı","file",false,()->openCatalogSource(item.source)));gap(form,10);}
-        add(form,text("Fiyatlar TL cinsinden sizin tarafınızdan belirlenir.",12,MUTED,false));gap(form,8);
-        EditText cost=field("Alış fiyatı (₺)",existing==null?"":Money.input(existing.cost),DEC,form);
+        add(form,text("Satış fiyatı TL cinsinden belirlenir.",12,MUTED,false));gap(form,8);
         EditText price=field("Satış fiyatı (₺)",existing==null?"":Money.input(existing.price),DEC,form);
         formDialog(item.name(),form,inWizard?"Teklife Ekle":"Kaydet",()->{
             try{
-                long c=Money.parse(value(cost)),p=Money.parse(value(price));
+                long p=Money.parse(value(price));
                 if(p<=0)throw new IllegalArgumentException("Satış fiyatı sıfırdan büyük olmalı.");
                 Product product=existing==null?new Product():existing;
-                long oldCost=product.cost,oldPrice=product.price;
+                long oldPrice=product.price;
                 if(existing==null){product.id="catalog:"+item.key();product.catalogKey=item.key();product.name=item.name();product.category=item.category;product.catalogSpec=item.spec;product.catalogSource=item.source;data.products.add(product);}
-                product.cost=c;product.price=p;
-                if(!saved()){if(existing==null)data.products.remove(product);else{product.cost=oldCost;product.price=oldPrice;}return false;}
+                product.price=p;
+                if(!saved()){if(existing==null)data.products.remove(product);else{product.price=oldPrice;}return false;}
                 if(inWizard){Line l=draftLine(product.id);if(l==null)draft.lines.add(Line.from(product));else l.qty=Math.min(Money.MAX_QTY,l.qty+1);refreshWizardAmount();}
                 if(catalogRedraw!=null)catalogRedraw.run();return true;
             }catch(RuntimeException ex){toast(ex.getMessage()==null?"Fiyatları kontrol edin.":ex.getMessage());return false;}
@@ -340,7 +339,7 @@ final class AnkaUi {
         list.removeAllViews();for(Product p:data.products){
             if(!categoryMatches(p.category,productCategory)||("Kamera".equals(productCategory)&&!"Tümü".equals(cameraSubcategory))||!matches(p.name+" "+p.category+" "+p.catalogSpec,q))continue;
             LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(76));b.addView(productPhoto(productImageAsset(p)),new LinearLayout.LayoutParams(dp(60),dp(60)));gap(b,10);
-            LinearLayout c=column();add(c,text(p.name,14,TEXT,true));gap(c,4);TextView price=text("Alış: "+Money.format(p.cost)+"    Satış: "+Money.format(p.price),12,TEXT,false);add(c,price);gap(c,3);add(c,text("Kâr: "+Money.markup(p.cost,p.price),12,GREEN,true));if(!p.catalogSpec.isEmpty())add(c,text(p.catalogSpec,11,MUTED,false));weight(b,c);
+            LinearLayout c=column();add(c,text(p.name,14,TEXT,true));gap(c,4);TextView price=text("Satış: "+Money.format(p.price),12,TEXT,false);add(c,price);if(!p.catalogSpec.isEmpty())add(c,text(p.catalogSpec,11,MUTED,false));weight(b,c);
             b.addView(square("more","Ürün işlemleri",()->productMenu(p)),new LinearLayout.LayoutParams(dp(24),dp(42)));click(b,()->productEdit(p));add(list,b);gap(list,10);
         }
         appendCatalog(list,q,productCategory,false);
@@ -357,10 +356,9 @@ final class AnkaUi {
         if(p!=null&&!p.catalogSource.isEmpty()){add(body,button("Ürün kaynağı","file",false,()->openCatalogSource(p.catalogSource)));gap(body,10);}
         EditText name=field("Ürün adı",p==null?"":p.name,TXT,body);
         add(body,text("Kategori",13,MUTED,true));gap(body,7);String[] category={p==null?CATEGORIES[0]:p.category};LinearLayout selection=row();selection.setBackground(shape(SURFACE_TOP,SURFACE,10,true));pad(selection,12,9);selection.setMinimumHeight(dp(44));TextView categoryLabel=text(category[0],14,TEXT,false);weight(selection,categoryLabel);selection.addView(new Glyph("chevron",MUTED),new LinearLayout.LayoutParams(dp(20),dp(20)));selection.setContentDescription("Kategori seç");click(selection,()->choose("Kategori",CATEGORIES,i->{category[0]=CATEGORIES[i];categoryLabel.setText(category[0]);}));add(body,selection);gap(body,12);
-        EditText cost=field("Alış fiyatı (₺)",p==null?"0":Money.input(p.cost),DEC,body);
         EditText price=field("Satış fiyatı (₺)",p==null?"":Money.input(p.price),DEC,body);
         footer(button("Kaydet","check",true,()->{
-            try{String n=value(name);if(n.isEmpty())throw new IllegalArgumentException("Ürün adı gerekli.");long c=Money.parse(value(cost)),s=Money.parse(value(price));Product x=p==null?new Product():p;x.name=n;x.category=category[0];x.cost=c;x.price=s;if(p==null)data.products.add(x);hideKeyboard();if(saved())products();}catch(RuntimeException ex){toast(ex.getMessage()==null?"Fiyatları kontrol edin.":ex.getMessage());}
+            try{String n=value(name);if(n.isEmpty())throw new IllegalArgumentException("Ürün adı gerekli.");long s=Money.parse(value(price));Product x=p==null?new Product():p;x.name=n;x.category=category[0];x.price=s;if(p==null)data.products.add(x);hideKeyboard();if(saved())products();}catch(RuntimeException ex){toast(ex.getMessage()==null?"Fiyatları kontrol edin.":ex.getMessage());}
         }));
     }
     private void customers(){
@@ -416,8 +414,8 @@ final class AnkaUi {
         gap(list,4);add(list,button("Özel Ürün / Hizmet Ekle","plus",false,()->customLine(list)));
     }
     private void customLine(LinearLayout list){
-        LinearLayout form=column();EditText n=field("Ürün / Hizmet","",TXT,form),p=field("Birim fiyat (₺)","",DEC,form),c=field("Maliyet (₺)","0",DEC,form);
-        formDialog("Özel Kalem",form,"Ekle",()->{try{if(value(n).isEmpty())throw new IllegalArgumentException("Ad gerekli.");Product product=new Product();product.name=value(n);product.category="İşçilik";product.price=Money.parse(value(p));product.cost=Money.parse(value(c));draft.lines.add(Line.from(product));if(catalogRedraw!=null)catalogRedraw.run();refreshWizardAmount();return true;}catch(RuntimeException ex){toast("Ad ve fiyatları kontrol edin.");return false;}});
+        LinearLayout form=column();EditText n=field("Ürün / Hizmet","",TXT,form),p=field("Birim satış fiyatı (₺)","",DEC,form);
+        formDialog("Özel Kalem",form,"Ekle",()->{try{if(value(n).isEmpty())throw new IllegalArgumentException("Ad gerekli.");Product product=new Product();product.name=value(n);product.category="İşçilik";product.price=Money.parse(value(p));draft.lines.add(Line.from(product));if(catalogRedraw!=null)catalogRedraw.run();refreshWizardAmount();return true;}catch(RuntimeException ex){toast("Ad ve satış fiyatını kontrol edin.");return false;}});
     }
     private View quantityButton(String label,boolean primary,Runnable action){TextView b=text(label,21,WHITE,true);b.setGravity(Gravity.CENTER);if(primary)ripple(b,true,8);else b.setBackground(shape(0xff2d4a67,0xff223b55,8,false));b.setContentDescription(primary?"Adedi artır":"Adedi azalt");click(b,action);return b;}
     private void changeQty(Product p,int delta,TextView count){
