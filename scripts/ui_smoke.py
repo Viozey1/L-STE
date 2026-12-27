@@ -87,6 +87,7 @@ def fixture():
         quotes.append(other)
     data=dict(products=products,customers=[dict(id="c1",name="Örnek Müşteri",phone="+90 500 000 00 00",address="")],quotes=quotes,nextNumber=25,phone="+90 500 000 00 00",email="ornek@example.com",address="Türkiye")
     root=ET.Element("map");ET.SubElement(root,"string",name="data").text=json.dumps(data,ensure_ascii=False)
+    ET.SubElement(root,"boolean",name="category_only_catalog_v1",value="true")
     payload=ET.tostring(root,encoding="utf-8",xml_declaration=True)
     shell(f"am force-stop {PKG}")
     # Release APK is deliberately not debuggable. Use the disposable AOSP CI
