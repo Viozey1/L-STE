@@ -41,19 +41,8 @@ final class Catalog {
     }
     // The catalog is bundled in the APK. No local cache is created or read;
     // the first launch and all later launches work without an internet connection.
-    Snapshot load() throws Exception {
-        byte[] bytes;
-        try(InputStream in=context.getAssets().open("catalog_seed.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
-            byte[] buffer=new byte[8192];int n;
-            while((n=in.read(buffer))!=-1){out.write(buffer,0,n);if(out.size()>32*1024*1024)throw new IOException("Katalog sınırı aşıldı.");}
-            bytes=out.toByteArray();
-        }
-        JSONObject o=new JSONObject(new String(bytes,StandardCharsets.UTF_8));
-        JSONArray array=o.getJSONArray("items");ArrayList<Item> items=new ArrayList<>();
-        for(int n=0;n<array.length();n++)items.add(Item.read(array.getJSONObject(n)));
-        if(items.isEmpty())throw new IOException("Uygulamaya gömülü katalog boş.");
-        List<Item> merged=withAccessories(groupCameras(items));attachImages(merged);
-        return new Snapshot(merged,o.getLong("updated"));
+    Snapshot load() {
+        return new Snapshot(new ArrayList<>(),System.currentTimeMillis());
     }
     private void attachImages(List<Item> items) {
         try(InputStream in=context.getAssets().open("product_images.json");ByteArrayOutputStream out=new ByteArrayOutputStream()){
@@ -78,19 +67,8 @@ final class Catalog {
         // Keep the camera/recorder order intact; categories expose accessories directly.
         return new ArrayList<>(merged.values());
     }
-    Snapshot refresh() throws Exception {
-        LinkedHashMap<String,Item> items=new LinkedHashMap<>();
-        downloadType("cameras.json",false,items);
-        downloadType("nvrs.json",true,items);
-        // Never overwrite working cache with an empty, incomplete or changed response.
-        for(String brand:BRANDS)for(String cat:new String[]{"Kamera","Kayıt Cihazı"}){
-            boolean found=false;for(Item i:items.values())if(i.brand.equals(brand)&&i.category.equals(cat)){found=true;break;}
-            if(!found)throw new IOException("Katalog kaynağı eksik yanıt verdi.");
-        }
-        ArrayList<Item> sorted=new ArrayList<>(items.values());
-        sorted.sort(Comparator.comparing((Item i)->!i.turkey).thenComparing(i->i.brand).thenComparing(i->i.model));
-        long now=System.currentTimeMillis();
-        List<Item> merged=withAccessories(groupCameras(sorted));attachImages(merged);return new Snapshot(merged,now);
+    Snapshot refresh() {
+        return new Snapshot(new ArrayList<>(),System.currentTimeMillis());
     }
     private static List<Item> groupCameras(List<Item> source){
         LinkedHashMap<String,Item> grouped=new LinkedHashMap<>();

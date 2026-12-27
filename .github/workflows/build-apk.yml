@@ -42,6 +42,8 @@ jobs:
           with zipfile.ZipFile(apk) as z:
               rows = json.loads(z.read('assets/catalog_seed.json'))['items']
               accessories = json.loads(z.read('assets/catalog_accessories.json'))
+          if rows or accessories:
+              raise SystemExit('Category-only build must not contain product records.')
           cameras = [r for r in rows if r['category'] == 'Kamera']
           recorders = [r for r in rows if r['category'] == 'Kayıt Cihazı']
           referenced = {r.get('imageAsset') for r in rows + accessories if r.get('imageAsset')}

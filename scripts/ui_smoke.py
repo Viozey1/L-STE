@@ -106,8 +106,12 @@ def main():
     adb("root");adb("wait-for-device")
     shell("wm size 720x1280");shell("wm density 320")
     adb("install","-r",apk)
-    # Confirm a real, unpriced HDD is visible on a fresh offline catalog.
-    launch();tap("Ürünler");tap("Disk / HDD");find_contains("TB");find("Fiyat belirle");shot("13-offline-hdd.png")
+    # Confirm the app starts with category tabs only and no preloaded products.
+    launch();tap("Ürünler")
+    for category in ["Kamera","Kayıt Cihazı","Disk / HDD","Aksesuar","Kablo","PoE Switch","Adaptör","İşçilik"]:
+        find(category)
+    find_contains("Bu kategoride henüz ürün yok")
+    shot("13-category-only.png")
     fixture()
     launch();find("Yeni Teklif Oluştur");shot("01-home.png")
     # Reinstall the published APK over a populated install, then verify data.

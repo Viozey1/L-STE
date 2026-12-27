@@ -62,7 +62,7 @@ final class AnkaUi {
     private Quote draft,selected;
     private EditText wizardName,wizardPhone,wizardAddress,wizardDiscount,wizardVat,wizardValidity,wizardNotes;
     private boolean editing=false;
-    AnkaUi(Activity a, Store data){this.a=a;this.data=data;this.remoteCatalog=new Catalog(a);this.BG=a.getColor(R.color.anka_background);this.BLUE=a.getColor(R.color.anka_accent);}
+    AnkaUi(Activity a, Store data){this.a=a;this.data=data;this.remoteCatalog=new Catalog(a);this.catalogSnapshot=new Catalog.Snapshot(new ArrayList<>(),System.currentTimeMillis());this.BG=a.getColor(R.color.anka_background);this.BLUE=a.getColor(R.color.anka_accent);}
     void start(){a.getWindow().setStatusBarColor(BG);a.getWindow().setNavigationBarColor(BG);home();}
     boolean back(){
         hideKeyboard();
@@ -254,34 +254,18 @@ final class AnkaUi {
     }
     private boolean cameraSubcategoryMatches(Catalog.Item item,boolean inWizard){String filter=inWizard?wizardCameraSubcategory:cameraSubcategory;return "Tümü".equals(filter)||item.subCategory.contains("|"+filter+"|")||filter.equals(item.subCategory);}
     private boolean matches(String text,String query){return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));}
-    // No sample product creation. Catalog is downloaded only on first use or explicit refresh.
+    // Product imports are paused until the user supplies the new catalog.
     private void requestCatalog(boolean force){
-        if(catalogBusy||(!force&&catalogAttempted))return;
-        catalogAttempted=true;catalogBusy=true;catalogError="";
+        catalogAttempted=true;catalogBusy=false;catalogError="";
+        catalogSnapshot=new Catalog.Snapshot(new ArrayList<>(),System.currentTimeMillis());
         if(catalogRedraw!=null)catalogRedraw.run();
-        new Thread(()->{
-            Catalog.Snapshot result=null;String error="";
-            if(!force)try{result=remoteCatalog.load();}catch(Exception ignored){}
-            if(result==null)try{result=remoteCatalog.refresh();}catch(Exception ex){error="Katalog indirilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.";}
-            final Catalog.Snapshot completed=result;final String failure=error;
-            a.runOnUiThread(()->{
-                if(a.isDestroyed()||a.isFinishing())return;
-                catalogBusy=false;catalogError=failure;if(completed!=null)catalogSnapshot=completed;
-                if(catalogRedraw!=null)catalogRedraw.run();
-                else if("settings".equals(screen))toast(completed!=null?"Katalog güncellendi. "+completed.items.size()+" ürün.":failure);
-            });
-        },"anka-catalog-download").start();
     }
     private void connectCatalogList(LinearLayout list,boolean inWizard){
-        String selectedCategory=inWizard?wizardCategory:productCategory;
-        if("İşçilik".equals(selectedCategory)){add(body,list);showLaborPrice(list,inWizard);return;}
-        final String[] query={""};
-        if((!inWizard&&productSearchOpen)||inWizard)search(body,"Ürün çeşidi, megapiksel veya marka ara...",q->{query[0]=q;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizardCameraSubcategory="Tümü";wizard();});
         if((inWizard?wizardCategory:productCategory).equals("Kamera"))chips(body,new String[]{"Tümü","IP kamera","AHD kamera","HD-TVI kamera","HD-CVI kamera","Analog kamera","Wi-Fi kamera"},inWizard?wizardCameraSubcategory:cameraSubcategory,c->{if(inWizard)wizardCameraSubcategory=c;else cameraSubcategory=c;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         add(body,list);
-        catalogRedraw=()->{if(inWizard)renderWizardProducts(list,query[0]);else renderProducts(list,query[0]);};
-        catalogRedraw.run();requestCatalog(false);
+        catalogRedraw=()->{if(inWizard)renderWizardProducts(list,"");else renderProducts(list,"");};
+        catalogRedraw.run();
     }
     private void showLaborPrice(LinearLayout list,boolean inWizard){
         list.removeAllViews();
@@ -307,26 +291,9 @@ final class AnkaUi {
         for(Product p:data.products)if(item.key().equals(p.catalogKey))return p;return null;
     }
     private void appendCatalog(LinearLayout list,String query,String category,boolean inWizard){
-        if(catalogSnapshot==null){
-            add(list,empty(catalogBusy?"Gerçek ürün kataloğu yükleniyor…":catalogError.isEmpty()?"Hazır katalog yükleniyor.":catalogError,catalogBusy?null:"Kataloğu indir",catalogBusy?null:()->requestCatalog(true)));return;
+        if(catalogSnapshot==null||catalogSnapshot.items.isEmpty()){
+            add(list,empty("Bu kategoride henüz ürün yok. Ürünleri sen gönderdikçe buraya eklenecek.",null,null));
         }
-        if(catalogBusy||!catalogError.isEmpty())add(list,text(catalogBusy?"Katalog güncelleniyor…":catalogError+" Eski katalog korunuyor.",12,MUTED,false));
-        HashSet<String> owned=new HashSet<>();for(Product p:data.products)if(!p.catalogKey.isEmpty())owned.add(p.catalogKey);
-        if(inWizard)for(Line line:draft.lines)if(line.productId.startsWith("catalog:"))owned.add(line.productId.substring(8));
-        String q=query.trim().toLowerCase(Locale.ROOT);int matching=0,shown=0;
-        for(Catalog.Item item:catalogSnapshot.items){
-            if(owned.contains(item.key())||!categoryMatches(item.category,category)||("Kamera".equals(category)&&!cameraSubcategoryMatches(item,inWizard))||!item.search().contains(q))continue;
-            matching++;if(shown>=catalogLimit)continue;shown++;
-            LinearLayout b=row();card(b);pad(b,8,8);
-            b.setMinimumHeight(dp(inWizard?70:76));b.addView(productPhoto(item.imageAsset),new LinearLayout.LayoutParams(dp(inWizard?56:60),dp(inWizard?54:60)));gap(b,8);
-            LinearLayout c=column();add(c,text(item.name(),14,TEXT,true));if(!item.spec.isEmpty()){gap(c,4);add(c,text(item.spec,12,MUTED,false));}
-            gap(c,4);add(c,text("Fiyat belirle",12,BLUE,true));weight(b,c);
-            b.addView(square("next","Fiyat belirle: "+item.name(),()->catalogPrice(item,inWizard)),new LinearLayout.LayoutParams(dp(40),dp(42)));
-            click(b,()->catalogPrice(item,inWizard));add(list,b);gap(list,10);
-        }
-        if(matching>shown){add(list,button("Daha Fazla ("+shown+"/"+matching+")","next",false,()->{catalogLimit+=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();}));gap(list,10);}
-        if(list.getChildCount()==0)add(list,empty("Bu filtrede ürün bulunamadı.",null,null));
-        add(list,text(String.valueOf(catalogSnapshot.items.size())+" ürün • Kameralar çeşit ve megapiksele göre gruplanır. Kayıt cihazları ve aksesuarlar model bazında listelenir. Yalnızca doğrulanmış ürün fotoğrafları gösterilir; fotoğraf bulunamazsa alan boş kalır. Fiyat ve stok bilgisi yok.",11,MUTED,false));gap(list,10);
     }
     private void openCatalogSource(String url){
         try{if(!url.startsWith("https://"))return;a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(RuntimeException ex){toast("Bağlantı açılamadı.");}
@@ -354,11 +321,8 @@ final class AnkaUi {
     }
     private void products(){
         begin("products","Ürünler");
-        headerAction("search","Ürün ara",()->{productSearchOpen=!productSearchOpen;products();});
-        headerAction("box","Kataloğu güncelle",()->requestCatalog(true));
         chips(body,cats(),productCategory,(c)->{productCategory=c;products();});
         LinearLayout list=column();connectCatalogList(list,false);
-        floatingAdd("Yeni Ürün",()->productEdit(null));
     }
     private void renderProducts(LinearLayout list,String q){
         list.removeAllViews();for(Product p:data.products){
@@ -539,12 +503,8 @@ final class AnkaUi {
     private void settings(){
         begin("settings","Ayarlar");section("Firma Bilgileri");
         EditText phone=field("Telefon",data.phone,PHONE,body),email=field("E-posta",data.email,InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,body),address=field("Adres",data.address,MULTI,body);
-        add(body,button("Firma Bilgilerini Kaydet","check",true,()->{data.phone=value(phone);data.email=value(email);data.address=value(address);hideKeyboard();if(saved())toast("Firma bilgileri kaydedildi.");}));gap(body,20);section("Ürün Kataloğu");
-        add(body,text("Hazır katalog: Dahua, Hikvision, HiLook ve Uniview. Ürün verileri CC0; kişisel fiyatların ve tekliflerin korunur.",13,MUTED,false));gap(body,10);
-        if(catalogSnapshot!=null)add(body,text(catalogSnapshot.items.size()+" ürün • "+new SimpleDateFormat("dd.MM.yyyy",Money.TR).format(new Date(catalogSnapshot.updated)),12,MUTED,false));
-        add(body,button("Kataloğu Güncelle","box",true,()->{requestCatalog(true);toast(catalogBusy?"Katalog güncelleniyor…":"Katalog güncelleme başlatılamadı.");}));gap(body,10);
-        add(body,button("Türkiye fiyat listeleri","file",false,()->choose("Fiyat listeleri",new String[]{"Dahua — PDS","Uniview — PDS","Hikvision / HiLook — Simcom (eski fiyatlar)"},i->openCatalogSource(new String[]{"https://www.pdselektronik.com.tr/fiyat-listeleri/","https://www.pdselektronik.com.tr/fiyat-listeleri/","https://www.simcom.com.tr/fiyat-listeleri.html"}[i]))));gap(body,10);
-        add(body,button("Katalog veri kaynağı","file",false,()->openCatalogSource(Catalog.BASE+"/api/")));
+        add(body,button("Firma Bilgilerini Kaydet","check",true,()->{data.phone=value(phone);data.email=value(email);data.address=value(address);hideKeyboard();if(saved())toast("Firma bilgileri kaydedildi.");}));gap(body,20);section("Ürün Kategorileri");
+        add(body,text("Şimdilik yalnızca kategoriler hazır. Ürünleri gönderdiğinde kataloğa eklenecek.",13,MUTED,false));
     }
     private File makePdf(Quote q) throws IOException {
         File folder=new File(a.getCacheDir(),"quotes");if(!folder.isDirectory()&&!folder.mkdirs())throw new IOException("PDF klasörü açılamadı.");
