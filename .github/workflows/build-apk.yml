@@ -1,4 +1,5 @@
 name: ANKA APK
+# Rebuild requested after catalog and photo-step cleanup.
 on:
   push:
     branches: [main]
