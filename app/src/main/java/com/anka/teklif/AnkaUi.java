@@ -535,7 +535,27 @@ final class AnkaUi {
                 else y=pdfWrap(c,"Fiyat teklifi • Devam",32,y,531,12,NAVY,true,1)+8;
                 paint.setColor(NAVY);c.drawRoundRect(26,y,570,y+34,4,4,paint);
                 pdfText(c,"Ürün / Hizmet",37,y+22,13,WHITE,true,Paint.Align.LEFT);pdfText(c,"Adet",337,y+22,13,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Birim Fiyat",443,y+22,13,WHITE,true,Paint.Align.RIGHT);pdfText(c,"Tutar",557,y+22,13,WHITE,true,Paint.Align.RIGHT);y+=34;
-                while(index<q.lines.size()&&y+32<=520){Line l=q.lines.get(index++);paint.setColor(index%2==0?0xffedf3fa:WHITE);c.drawRect(26,y,570,y+32,paint);pdfWrap(c,l.name,37,y+12,260,11,0xff111827,false,2);pdfText(c,String.valueOf(l.qty),337,y+21,12,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.price),443,y+21,12,0xff111827,false,Paint.Align.RIGHT);pdfText(c,Money.format(l.amount()),557,y+21,12,0xff111827,true,Paint.Align.RIGHT);paint.setColor(0xffd5e0eb);c.drawLine(26,y+32,570,y+32,paint);y+=32;}
+                // Keep normal rows compact, but allow wrapped product names two readable lines.
+                // Intermediate pages can use the space above the thank-you footer;
+                // the final row reserves room for the subtotal, discount, VAT and grand total.
+                final int rowBottom=718, totalsSpace=112;
+                while(index<q.lines.size()){
+                    Line l=q.lines.get(index);
+                    boolean wrapped=pdfLines(l.name,260,11,false).size()>1;
+                    int rowHeight=wrapped?32:24;
+                    int reserve=index==q.lines.size()-1?totalsSpace:0;
+                    if(y+rowHeight+reserve>rowBottom)break;
+                    index++;
+                    paint.setColor(index%2==0?0xffedf3fa:WHITE);
+                    c.drawRect(26,y,570,y+rowHeight,paint);
+                    pdfWrap(c,l.name,37,y+(wrapped?12:16),260,11,0xff111827,false,2);
+                    int baseline=y+(wrapped?21:16);
+                    pdfText(c,String.valueOf(l.qty),337,baseline,12,0xff111827,false,Paint.Align.RIGHT);
+                    pdfText(c,Money.format(l.price),443,baseline,12,0xff111827,false,Paint.Align.RIGHT);
+                    pdfText(c,Money.format(l.amount()),557,baseline,12,0xff111827,true,Paint.Align.RIGHT);
+                    paint.setColor(0xffd5e0eb);c.drawLine(26,y+rowHeight,570,y+rowHeight,paint);
+                    y+=rowHeight;
+                }
                 boolean last=index==q.lines.size();
                 if(last){y+=22;pdfText(c,"Ara Toplam",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.subtotal()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=22;pdfText(c,"İndirim",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,"−"+Money.format(q.discount),557,y,14,0xff08733e,true,Paint.Align.RIGHT);y+=22;pdfText(c,"KDV (%"+q.vat+")",335,y,14,0xff111827,true,Paint.Align.LEFT);pdfText(c,Money.format(q.tax()),557,y,14,0xff111827,true,Paint.Align.RIGHT);y+=9;paint.setColor(BLUE_DARK);c.drawRoundRect(320,y,570,y+30,6,6,paint);pdfText(c,"Genel Toplam",335,y+20,14,WHITE,true,Paint.Align.LEFT);String total=Money.format(q.total());float amountSize=14f;float labelEnd=335+pdfPaint(14,WHITE,true,Paint.Align.LEFT).measureText("Genel Toplam");float available=557-labelEnd-10;while(amountSize>8f&&pdfPaint(amountSize,WHITE,true,Paint.Align.RIGHT).measureText(total)>available)amountSize-=.5f;pdfText(c,total,557,y+20,amountSize,WHITE,true,Paint.Align.RIGHT);y+=37;}
                 // Notes use additional pages if the text needs more space.
