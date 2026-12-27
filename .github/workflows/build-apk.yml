@@ -31,6 +31,23 @@ jobs:
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
       - name: Prepare actual offline CC0 catalog
         run: python3 scripts/build_catalog.py
+      - name: Install offline product photo tools
+        run: python3 -m pip install --disable-pip-version-check Pillow PyMuPDF
+      - name: Download and bundle product photos
+        run: python3 scripts/build_product_images.py
+      - name: Verify bundled product photos
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assets = Path('app/src/main/assets')
+          manifest = json.loads((assets / 'product_images.json').read_text(encoding='utf-8'))
+          images = manifest.get('images', {})
+          files = list((assets / 'product_images').glob('*.webp')) if (assets / 'product_images').exists() else []
+          print(f'Bundled product photos: {len(images)} manifest entries / {len(files)} image files')
+          if not images or not files:
+              raise SystemExit('No product photos were bundled; refusing to build an icon-only catalog.')
+          PY
       - name: Build release and lint
         run: gradle --no-daemon --no-build-cache :app:assembleRelease :app:lintRelease
       - name: Verify offline catalog is inside APK
