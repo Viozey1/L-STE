@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANKA · Ürün Görsel Prototipi</title>
+<style>
+:root{color-scheme:dark;--bg:#081426;--panel:#10233d;--line:#294461;--text:#eef6ff;--muted:#a9bfd7;--blue:#287bc5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071326,#102b49);color:var(--text);font:15px/1.45 system-ui, sans-serif}
+header{padding:24px 18px 16px;max-width:1100px;margin:auto}h1{font-size:24px;margin:0 0 6px}p{margin:0;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:0 18px 40px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+input,select{background:#0b1b30;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+input{flex:1;min-width:190px}.count{color:var(--muted);align-self:center}
+section{margin:18px 0 24px}h2{font-size:17px;margin:0 0 9px;color:#b9dcff}
+table{width:100%;border-collapse:collapse;background:#0c1c31;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #203954}th{font-size:12px;color:#a9bfd7;background:#102640}
+tr:last-child td{border-bottom:0}.product{display:flex;align-items:center;gap:12px}.visual{width:74px;height:58px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#1b3d60,#0a1b30);border:1px solid #315579;border-radius:10px}
+svg{width:65px;height:48px}.name{font-weight:650}.spec{color:#b9cde0}.tag{font-size:11px;color:#9fcfff;white-space:nowrap}
+@media(max-width:600px){header{padding-top:18px}h1{font-size:21px}th:nth-child(3),td:nth-child(3){display:none}.visual{width:60px;height:50px}svg{width:54px;height:42px}td,th{padding:8px}}
+</style></head><body>
+<header><h1>ANKA · Ürün görsel prototipi</h1><p>80 ürün kalemi · markasız · her ürün türüne tek ortak görsel · logo alanına dokunulmadı.</p></header>
+<main><div class="toolbar"><input id="q" placeholder="Ürün ara…"><select id="cat"><option value="">Tüm kategoriler</option></select><span class="count" id="count">80 kalem</span></div>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="cam" viewBox="0 0 120 80"><path d="M18 28h56l15 10v28H18z" fill="#dce9f5" stroke="#5f7892" stroke-width="3"/><path d="M74 31l27 8v25L74 67z" fill="#8fa9c2"/><circle cx="49" cy="48" r="17" fill="#263e58" stroke="#a9c5dc" stroke-width="4"/><circle cx="49" cy="48" r="9" fill="#4c9bd4"/><path d="M28 25l10-9h22l8 9" fill="#b9cad9"/></symbol>
+<symbol id="dome" viewBox="0 0 120 80"><path d="M22 31h76v10H22z" fill="#c8d8e6"/><path d="M28 41h64c0 24-13 31-32 31S28 65 28 41" fill="#e7f0f7" stroke="#718ba5" stroke-width="3"/><path d="M39 43c4 13 15 20 21 20s17-7 21-20" fill="#243e59"/><circle cx="60" cy="52" r="7" fill="#52a3dc"/></symbol>
+<symbol id="ipcam" viewBox="0 0 120 80"><path d="M23 29h59l17 9v27H23z" fill="#d8e5ef" stroke="#6c849c" stroke-width="3"/><path d="M82 32l21 8v22l-21 4z" fill="#8ba4bc"/><circle cx="51" cy="49" r="16" fill="#253d57" stroke="#a9c4d9" stroke-width="4"/><circle cx="51" cy="49" r="8" fill="#4da2df"/><path d="M36 25l9-9h20l8 9" fill="#bdcfdd"/></symbol>
+<symbol id="wifi" viewBox="0 0 120 80"><path d="M23 30h58l17 9v25H23z" fill="#dce9f5" stroke="#7189a1" stroke-width="3"/><circle cx="52" cy="49" r="15" fill="#243d57" stroke="#abc5d9" stroke-width="4"/><circle cx="52" cy="49" r="7" fill="#4ea5e3"/><path d="M83 18q15-12 30 0M88 25q10-8 20 0" fill="none" stroke="#71c4ff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="dvr" viewBox="0 0 120 80"><rect x="12" y="20" width="96" height="43" rx="7" fill="#c7d6e4" stroke="#7189a1" stroke-width="3"/><rect x="21" y="28" width="48" height="25" rx="3" fill="#263d55"/><circle cx="91" cy="41" r="5" fill="#4da5e4"/><path d="M27 34h35M27 41h25" stroke="#83b8e1" stroke-width="3"/></symbol>
+<symbol id="hdd" viewBox="0 0 120 80"><rect x="24" y="10" width="72" height="60" rx="7" fill="#cbd9e5" stroke="#738ba3" stroke-width="3"/><circle cx="60" cy="40" r="21" fill="#eef4f8" stroke="#8299ad" stroke-width="3"/><circle cx="60" cy="40" r="6" fill="#536b82"/><path d="M60 40l17-14" stroke="#536b82" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="sd" viewBox="0 0 120 80"><path d="M36 9h38l15 15v47H36z" fill="#273e56" stroke="#b5c9da" stroke-width="3"/><path d="M74 10v17h15" fill="#48637d"/><path d="M45 14v15m10-15v15m10-15v15" stroke="#e0eaf2" stroke-width="3"/><text x="60" y="53" text-anchor="middle" fill="#fff" font-size="12">SD</text></symbol>
+<symbol id="square" viewBox="0 0 120 80"><rect x="27" y="8" width="66" height="64" rx="5" fill="#d7e3ec" stroke="#7891a8" stroke-width="3"/><rect x="35" y="16" width="50" height="48" rx="3" fill="#b6c9d9"/><path d="M43 23h34v34H43z" fill="none" stroke="#829bb0" stroke-width="3"/></symbol>
+<symbol id="round" viewBox="0 0 120 80"><ellipse cx="60" cy="40" rx="37" ry="30" fill="#d8e4ed" stroke="#7891a8" stroke-width="3"/><ellipse cx="60" cy="40" rx="26" ry="20" fill="#b4c8d9" stroke="#91a8bc" stroke-width="2"/><circle cx="60" cy="40" r="5" fill="#8199ad"/></symbol>
+<symbol id="bnc" viewBox="0 0 120 80"><path d="M20 31h52v18H20z" fill="#d5e1eb" stroke="#7f97ac" stroke-width="3"/><path d="M72 27h23v26H72z" fill="#a9bdce" stroke="#71899f" stroke-width="3"/><path d="M95 32h12v16H95z" fill="#d9e4ed"/><path d="M28 36h37m-37 8h37" stroke="#829bb0" stroke-width="3"/></symbol>
+<symbol id="jack" viewBox="0 0 120 80"><path d="M17 31h50v18H17z" fill="#202f40"/><path d="M67 27h28v26H67z" fill="#b9cbd9" stroke="#748da4" stroke-width="3"/><path d="M95 34h12v12H95z" fill="#e0e9f0"/><path d="M24 40h37" stroke="#dce8f1" stroke-width="3"/></symbol>
+<symbol id="combo" viewBox="0 0 120 80"><use href="#bnc" x="-8" y="0" width="70" height="70"/><use href="#jack" x="49" y="7" width="70" height="62"/></symbol>
+<symbol id="switch" viewBox="0 0 120 80"><rect x="8" y="22" width="104" height="40" rx="5" fill="#b9cad9" stroke="#718ba3" stroke-width="3"/><g fill="#243c55"><rect x="18" y="33" width="11" height="14" rx="2"/><rect x="34" y="33" width="11" height="14" rx="2"/><rect x="50" y="33" width="11" height="14" rx="2"/><rect x="66" y="33" width="11" height="14" rx="2"/><rect x="82" y="33" width="11" height="14" rx="2"/></g><circle cx="101" cy="53" r="3" fill="#50a6e5"/></symbol>
+<symbol id="adapter" viewBox="0 0 120 80"><rect x="24" y="17" width="57" height="46" rx="7" fill="#e0e9f0" stroke="#8299ad" stroke-width="3"/><path d="M81 30h22v20H81" fill="#b8cad9" stroke="#8299ad" stroke-width="3"/><path d="M39 17V7m18 10V7" stroke="#dbe7ef" stroke-width="5"/><path d="M38 40h29" stroke="#849db3" stroke-width="3"/></symbol>
+<symbol id="cable" viewBox="0 0 120 80"><path d="M16 47c0-31 86-31 86 0s-86 31-86 0" fill="none" stroke="#d7e3ed" stroke-width="9"/><path d="M16 47c0-31 86-31 86 0s-86 31-86 0" fill="none" stroke="#607b95" stroke-width="2"/><path d="M12 42h13v10H12m80-10h13v10H92" stroke="#c5d7e5" stroke-width="5"/></symbol>
+<symbol id="cat6" viewBox="0 0 120 80"><path d="M18 44c0-28 80-28 80 0s-80 28-80 0" fill="none" stroke="#e2eaf1" stroke-width="10"/><path d="M18 44c0-28 80-28 80 0s-80 28-80 0" fill="none" stroke="#7b94aa" stroke-width="2"/><rect x="8" y="37" width="18" height="14" rx="2" fill="#dce7ef" stroke="#8299ad" stroke-width="2"/><rect x="91" y="37" width="20" height="14" rx="2" fill="#dce7ef" stroke="#8299ad" stroke-width="2"/></symbol>
+</svg>
+<div id="catalog"></div></main>
+<script>
+const products=[];
+for(const [type,icon] of [['Kamera','cam'],['Dome kamera','dome'],['IP kamera','ipcam'],['Wi-Fi kamera','wifi']])for(let mp=1;mp<=10;mp++)products.push({cat:'Kamera',name:type+' '+mp+' MP',spec:mp+' MP',icon});
+for(const n of [4,8,16,32])products.push({cat:'Kayıt cihazı',name:'Kayıt cihazı '+n+' Kanal',spec:n+' Kanal',icon:'dvr'});
+for(const s of ['256 GB','512 GB','1 TB','2 TB','3 TB','4 TB','5 TB'])products.push({cat:'HDD',name:'HDD '+s,spec:s,icon:'hdd'});
+for(const s of ['8 GB','16 GB','32 GB','64 GB','128 GB','256 GB','512 GB','1 TB'])products.push({cat:'SD kart',name:'SD kart '+s,spec:s,icon:'sd'});
+for(const s of ['10 × 10 cm','15 × 15 cm','20 × 20 cm'])products.push({cat:'Aksesuar',name:'Kare buat '+s,spec:s,icon:'square'});
+for(const s of ['10 cm','12 cm','15 cm'])products.push({cat:'Aksesuar',name:'Yuvarlak buat '+s,spec:s,icon:'round'});
+for(const [name,icon] of [['BNC','bnc'],['Power jak','jack'],['BNC + Power jak set','combo']])products.push({cat:'Aksesuar',name,spec:'',icon});
+for(const n of [4,8,16,24,48])products.push({cat:'PoE switch',name:'PoE switch '+n+' Kanal',spec:n+' Kanal',icon:'switch'});
+for(const n of [2,3,5,10,16])products.push({cat:'Adaptör',name:'Adaptör '+n+'A',spec:n+'A',icon:'adapter'});
+products.push({cat:'Kablo',name:'Kamera kablosu',spec:'',icon:'cable'},{cat:'Kablo',name:'CAT6 kablo',spec:'',icon:'cat6'});
+const categories=[...new Set(products.map(p=>p.cat))],cat=document.querySelector('#cat'),q=document.querySelector('#q'),root=document.querySelector('#catalog'),count=document.querySelector('#count');
+categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cat.append(o)});
+function render(){const term=q.value.toLocaleLowerCase('tr'),chosen=cat.value;const shown=products.filter(p=>(!chosen||p.cat===chosen)&&(!term||(p.name+' '+p.cat+' '+p.spec).toLocaleLowerCase('tr').includes(term)));count.textContent=shown.length+' / '+products.length+' kalem';root.innerHTML='';for(const c of categories){const group=shown.filter(p=>p.cat===c);if(!group.length)continue;const sec=document.createElement('section');sec.innerHTML='<h2>'+c+' · '+group.length+' kalem</h2><table><thead><tr><th>Ürün ve görsel prototipi</th><th>Özellik</th><th>Görsel türü</th></tr></thead><tbody>'+group.map(p=>'<tr><td><div class="product"><div class="visual"><svg viewBox="0 0 120 80"><use href="#'+p.icon+'"/></svg></div><div class="name">'+p.name+'</div></div></td><td class="spec">'+(p.spec||'—')+'</td><td class="tag">'+p.icon+'</td></tr>').join('')+'</tbody></table>';root.append(sec)}}q.addEventListener('input',render);cat.addEventListener('change',render);render();
+</script></body></html>
