@@ -40,7 +40,7 @@ final class AnkaUi {
         GOLD=0xffffca49, NAVY=0xff08316a, WHITE=0xffffffff, PAPER=0xfff4f5f9;
     static final int RADIUS=12, SPACE=14;
     static final String FONT="sans-serif";
-    private final Map<String,Bitmap> referenceArt=new HashMap<>();
+    
     private LinearLayout headerRow;
     private Dialog activePanel;
     private TextView panelNotice;
@@ -62,7 +62,7 @@ final class AnkaUi {
     private Quote draft,selected;
     private EditText wizardName,wizardPhone,wizardAddress,wizardDiscount,wizardVat,wizardValidity,wizardNotes;
     private boolean editing=false;
-    AnkaUi(Activity a, Store data){this.a=a;this.data=data;this.remoteCatalog=new Catalog(a);this.BG=a.getColor(R.color.anka_background);this.BLUE=a.getColor(R.color.anka_accent);loadReferenceArt();}
+    AnkaUi(Activity a, Store data){this.a=a;this.data=data;this.remoteCatalog=new Catalog(a);this.BG=a.getColor(R.color.anka_background);this.BLUE=a.getColor(R.color.anka_accent);}
     void start(){a.getWindow().setStatusBarColor(BG);a.getWindow().setNavigationBarColor(BG);home();}
     boolean back(){
         hideKeyboard();
@@ -79,12 +79,17 @@ final class AnkaUi {
     }
     // Native density-independent units: portrait height must never stretch cards or glyphs.
     private int dp(float v){return Math.round(v*a.getResources().getDisplayMetrics().density);}
-    private void loadReferenceArt(){
-        try(BufferedReader in=new BufferedReader(new InputStreamReader(a.getAssets().open("reference_art.txt"),java.nio.charset.StandardCharsets.UTF_8))){
-            String entry;while((entry=in.readLine())!=null){int split=entry.indexOf('=');if(split<1)continue;String key=entry.substring(0,split);if(!key.startsWith("product_")&&!key.startsWith("wizard_"))continue;byte[] bytes=android.util.Base64.decode(entry.substring(split+1),android.util.Base64.DEFAULT);Bitmap bitmap=BitmapFactory.decodeByteArray(bytes,0,bytes.length);if(bitmap!=null)referenceArt.put(key,bitmap);}
-        }catch(IOException ex){throw new IllegalStateException("ANKA tasarım varlıkları eksik",ex);}
+    private View productPhoto(String asset){
+        ImageView image=new ImageView(a);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setAdjustViewBounds(true);
+        image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        if(asset!=null&&!asset.isEmpty()){
+            try(InputStream in=a.getAssets().open(asset)){image.setImageBitmap(BitmapFactory.decodeStream(in));}
+            catch(IOException ignored){image.setImageDrawable(null);}
+        }
+        return image;
     }
-    private ImageView artwork(String name){ImageView image=new ImageView(a);image.setImageBitmap(referenceArt.get(name));image.setScaleType(ImageView.ScaleType.FIT_CENTER);image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);return image;}
     private android.graphics.drawable.Drawable mark(int tint){android.graphics.drawable.Drawable v=a.getDrawable(R.drawable.anka_mark).mutate();v.setTint(tint);return v;}
     private void paintMark(Canvas canvas,float x,float y,float w,float h,int color){android.graphics.drawable.Drawable v=mark(color);v.setBounds(Math.round(x),Math.round(y),Math.round(x+w),Math.round(y+h));v.draw(canvas);}
     private class HeroWaves extends View {
@@ -313,7 +318,7 @@ final class AnkaUi {
             if(owned.contains(item.key())||!categoryMatches(item.category,category)||("Kamera".equals(category)&&!cameraSubcategoryMatches(item,inWizard))||!item.search().contains(q))continue;
             matching++;if(shown>=catalogLimit)continue;shown++;
             LinearLayout b=row();card(b);pad(b,8,8);
-            b.setMinimumHeight(dp(inWizard?70:76));b.addView(productArtwork(item,inWizard),new LinearLayout.LayoutParams(dp(inWizard?56:60),dp(inWizard?54:60)));gap(b,8);
+            b.setMinimumHeight(dp(inWizard?70:76));b.addView(productPhoto(item.imageAsset),new LinearLayout.LayoutParams(dp(inWizard?56:60),dp(inWizard?54:60)));gap(b,8);
             LinearLayout c=column();add(c,text(item.name(),14,TEXT,true));if(!item.spec.isEmpty()){gap(c,4);add(c,text(item.spec,12,MUTED,false));}
             gap(c,4);add(c,text("Fiyat belirle",12,BLUE,true));weight(b,c);
             b.addView(square("next","Fiyat belirle: "+item.name(),()->catalogPrice(item,inWizard)),new LinearLayout.LayoutParams(dp(40),dp(42)));
@@ -358,31 +363,16 @@ final class AnkaUi {
     private void renderProducts(LinearLayout list,String q){
         list.removeAllViews();for(Product p:data.products){
             if(!categoryMatches(p.category,productCategory)||("Kamera".equals(productCategory)&&!"Tümü".equals(cameraSubcategory))||!matches(p.name+" "+p.category+" "+p.catalogSpec,q))continue;
-            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(76));b.addView(productArtwork(p.category,false),new LinearLayout.LayoutParams(dp(60),dp(60)));gap(b,10);
+            LinearLayout b=row();card(b);pad(b,8,8);b.setMinimumHeight(dp(76));b.addView(productPhoto(productImageAsset(p)),new LinearLayout.LayoutParams(dp(60),dp(60)));gap(b,10);
             LinearLayout c=column();add(c,text(p.name,14,TEXT,true));gap(c,4);TextView price=text("Alış: "+Money.format(p.cost)+"    Satış: "+Money.format(p.price),12,TEXT,false);add(c,price);gap(c,3);add(c,text("Kâr: "+Money.markup(p.cost,p.price),12,GREEN,true));if(!p.catalogSpec.isEmpty())add(c,text(p.catalogSpec,11,MUTED,false));weight(b,c);
             b.addView(square("more","Ürün işlemleri",()->productMenu(p)),new LinearLayout.LayoutParams(dp(24),dp(42)));click(b,()->productEdit(p));add(list,b);gap(list,10);
         }
         appendCatalog(list,q,productCategory,false);
     }
-    private View productArtwork(String category,boolean wizard){
-        String key="Kamera".equals(category)?"camera":"Kayıt Cihazı".equals(category)?"xvr":"Disk".equals(category)?"disk":("Aksesuar".equals(category)||"Kablo".equals(category))?"cable":null;
-        if("BNC / Konnektör".equals(category))return new Glyph("connector",BLUE);
-        if("PoE Switch".equals(category))return new Glyph("networkSwitch",BLUE);
-        if("Adaptör".equals(category))return new Glyph("powerAdapter",BLUE);
-        if("Montaj".equals(category))return new Glyph("mount",BLUE);
-        if(key==null)return new Glyph("edit",BLUE);
-        String asset=(wizard&&!"cable".equals(key)?"wizard_":"product_")+key;
-        return artwork(asset);
-    }
-    private View productArtwork(Catalog.Item item,boolean wizard){
-        String m=item.model.toUpperCase(Locale.ROOT);
-        if("Power Jak".equals(item.category))return new Glyph(m.contains("ERKEK")?"powerMale":m.contains("DISI")?"powerFemale":m.contains("COKL")?"powerSplitter":"powerAdapter",BLUE);
-        if("BNC / Konnektör".equals(item.category))return new Glyph(m.contains("VIDALI")?"bncScrew":m.contains("YAYLI")?"bncSpring":m.contains("SIKMALI")?"bncCrimp":m.contains("LEHIMLI")?"bncSolder":m.contains("DISI")?"bncFemale":m.contains("BIRLESTIRICI")?"bncJoin":m.startsWith("RJ45")?"rj45":m.contains("BALUN")?"videoBalun":"connector",BLUE);
-        if("Kablo".equals(item.category))return new Glyph((m.contains("RG")||item.spec.toUpperCase(Locale.ROOT).contains("75 Ω"))?"coaxCable":"ethernetCable",BLUE);
-        if("PoE Switch".equals(item.category))return new Glyph("networkSwitch",BLUE);
-        if("Adaptör".equals(item.category))return new Glyph("powerAdapter",BLUE);
-        if("Aksesuar".equals(item.category))return new Glyph(m.startsWith("KARE")?"boxSquare":m.startsWith("YUVARLAK")?"boxRound":m.startsWith("SU-GECIRMEZ")?"boxWater":m.startsWith("DIREK")?"mountPole":m.startsWith("KOS")?"mountCorner":m.contains("KAMERA")?"cameraBracket":"mount",BLUE);
-        return productArtwork(item.category,wizard);
+    private String productImageAsset(Product product){
+        if(product==null||product.catalogKey==null||product.catalogKey.isEmpty()||catalogSnapshot==null)return "";
+        for(Catalog.Item item:catalogSnapshot.items)if(product.catalogKey.equals(item.key()))return item.imageAsset;
+        return "";
     }
     private void productMenu(Product p){choose(p.name,new String[]{"Düzenle","Sil"},i->{if(i==0)productEdit(p);else confirm("Ürün silinsin mi?","Önceden kaydedilmiş teklifler değişmez.",()->{data.products.remove(p);if(saved())products();});});}
     private void productEdit(Product p){
