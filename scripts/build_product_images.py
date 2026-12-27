@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Fetch one verified representative photo for each generic camera type/MP group.
-Camera images are checked against the representative source model; recorder and accessory
-photos retain exact-model verification. Missing/ambiguous images stay blank.
+"""Bundle representative product photos from each catalog item source.
+HTML product pages use their declared primary product image; multi-product PDFs retain
+exact model matching to avoid assigning unrelated photos. Missing images stay blank.
 """
 import hashlib, html, json, pathlib, re, urllib.parse, urllib.request, time
 from html.parser import HTMLParser
@@ -82,7 +82,8 @@ def main():
             if cache_key not in source_cache:
                 data,ctype,final=get(source)
                 page_text=""; candidates=[]
-                if "pdf" in ctype or data.startswith(b"%PDF"):
+                is_pdf = "pdf" in ctype or data.startswith(b"%PDF")
+                if is_pdf:
                     import fitz
                     doc=fitz.open(stream=data,filetype="pdf")
                     page_text=" ".join(page.get_text() for page in doc)
@@ -104,7 +105,10 @@ def main():
                     candidates=[(urllib.request.urljoin(final,html.unescape(u)),"url") for u in selected]
                 source_cache[cache_key]=(page_text,candidates)
             page_text,candidates=source_cache[cache_key]
-            if not camera and not token_present(page_text,model): raise ValueError("model not verified on source page")
+            # HTML sources are item-specific product pages; use their declared primary image.
+            # PDFs can contain many products, so keep exact model matching for those.
+            if is_pdf and not camera and not token_present(page_text,model):
+                raise ValueError("model not verified in source PDF")
             accepted=False
             for candidate,kind in candidates:
                 if kind=="url":
