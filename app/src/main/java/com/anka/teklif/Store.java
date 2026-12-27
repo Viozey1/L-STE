@@ -7,7 +7,7 @@ import java.util.*;
 
 /** Local persistent storage. Quotes retain snapshots of products and customer information. */
 final class Store {
-    static final String[] CATEGORIES = {"Kamera","Kayıt Cihazı","Disk","Aksesuar","Kablo","BNC / Konnektör","Power Jak","PoE Switch","Adaptör","Montaj","İşçilik"};
+    static final String[] CATEGORIES = {"Kamera","Kayıt Cihazı","Disk","Aksesuar","Kablo","PoE Switch","Adaptör","İşçilik"};
     final List<Product> products = new ArrayList<>();
     final List<Customer> customers = new ArrayList<>();
     final List<Quote> quotes = new ArrayList<>();
@@ -19,7 +19,7 @@ final class Store {
         try {
             JSONObject data = new JSONObject(prefs.getString("data","{}"));
             JSONArray p=data.optJSONArray("products"), c=data.optJSONArray("customers"), q=data.optJSONArray("quotes");
-            if(p!=null) for(int i=0;i<p.length();i++) products.add(Product.read(p.getJSONObject(i)));
+            if(p!=null) for(int i=0;i<p.length();i++){Product item=Product.read(p.getJSONObject(i));if("BNC / Konnektör".equals(item.category)||"Power Jak".equals(item.category)||"Montaj".equals(item.category))item.category="Aksesuar";products.add(item);}
             if(c!=null) for(int i=0;i<c.length();i++) customers.add(Customer.read(c.getJSONObject(i)));
             if(q!=null) for(int i=0;i<q.length();i++) quotes.add(Quote.read(q.getJSONObject(i)));
             nextNumber=Math.max(1,data.optInt("nextNumber",1));
