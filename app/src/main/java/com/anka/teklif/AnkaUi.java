@@ -247,7 +247,7 @@ final class AnkaUi {
         if("Tümü".equals(filter)||filter.equals(category))return true;
         return "Aksesuar".equals(filter)&&"Aksesuar".equals(category);
     }
-    private boolean cameraSubcategoryMatches(Catalog.Item item,boolean inWizard){String filter=inWizard?wizardCameraSubcategory:cameraSubcategory;return "Tümü".equals(filter)||filter.equals(item.subCategory);}
+    private boolean cameraSubcategoryMatches(Catalog.Item item,boolean inWizard){String filter=inWizard?wizardCameraSubcategory:cameraSubcategory;return "Tümü".equals(filter)||item.subCategory.contains("|"+filter+"|")||filter.equals(item.subCategory);}
     private boolean matches(String text,String query){return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));}
     // No sample product creation. Catalog is downloaded only on first use or explicit refresh.
     private void requestCatalog(boolean force){

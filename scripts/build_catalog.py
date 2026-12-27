@@ -2,6 +2,7 @@
 """Build an offline technical catalog from public CC0 data; no personal prices."""
 import json
 import pathlib
+import re
 import time
 import urllib.request
 from collections import Counter
@@ -29,8 +30,23 @@ def normalize(row, recorder):
     category = "Kayıt Cihazı" if recorder else "Kamera"
     kind = scalar(row.get("kind" if recorder else "type"))
     connectivity = [scalar(v).casefold() for v in row.get("connectivity", []) or []] if not recorder else []
-    sub_category = "Wi-Fi kamera" if any(v in {"wifi", "wi-fi"} for v in connectivity) else ("IP kamera" if not recorder else "")
+    features = " ".join(scalar(v).casefold() for v in row.get("features", []) or []) if not recorder else ""
+    if recorder:
+        sub_category = ""
+    elif any(v in {"coax", "analog"} for v in connectivity):
+        formats = []
+        if "ahd" in features: formats.append("AHD kamera")
+        if re.search(r"\b(?:hd[- ]?)?tvi\b", features): formats.append("HD-TVI kamera")
+        if re.search(r"\b(?:hd[- ]?)?cvi\b", features): formats.append("HD-CVI kamera")
+        if re.search(r"\b(?:cvbs|pal|ntsc)\b", features): formats.append("Analog kamera")
+        sub_category = "|" + "|".join(formats or ["Analog kamera"]) + "|"
+    else:
+        sub_category = "|Wi-Fi kamera|" if any(v in {"wifi", "wi-fi"} for v in connectivity) else "|IP kamera|"
     details = [TYPES.get(kind.lower(), kind)] if kind else []
+    if connectivity:
+        details.append("Bağlantı: " + (", ".join(connectivity) if connectivity else ""))
+    if not recorder and sub_category and "coax" in connectivity:
+        details.append("Video formatı: " + ", ".join(x.replace(" kamera","") for x in sub_category.strip("|").split("|")))
     fields = [("resolution", "label", "Çözünürlük"),
               ("resolution", "megapixels", "MP"), ("lens", "focal_length_mm", "Lens (mm)"),
               ("night_vision", "range_m", "Gece görüşü (m)"), ("channels", "ip", "IP kanal"),

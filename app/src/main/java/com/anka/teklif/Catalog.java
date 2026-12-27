@@ -25,7 +25,7 @@ final class Catalog {
         String name(){return brand+" "+model;}
         String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
         JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory);}
-        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");if(i.subCategory.isEmpty()&&"Kamera".equals(i.category))i.subCategory="IP kamera";return i;}
+        static Item read(JSONObject o){Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");if(i.subCategory.isEmpty()&&"Kamera".equals(i.category))i.subCategory="|IP kamera|";return i;}
     }
     static final class Snapshot {
         final List<Item> items; final long updated;
@@ -104,7 +104,7 @@ final class Catalog {
         while(r.hasNext()){
             if(++count>MAX_RECORDS)throw new IOException("Katalog sınırı aşıldı.");
             Item i=new Item();i.category=recorder?"Kayıt Cihazı":"Kamera";
-            LinkedHashMap<String,String> specs=new LinkedHashMap<>();
+            LinkedHashMap<String,String> specs=new LinkedHashMap<>();String connectivity="",features="";
             r.beginObject();
             while(r.hasNext()){
                 String field=r.nextName();
@@ -120,7 +120,8 @@ final class Catalog {
                     case "storage":if(recorder)nested(r,specs,"bays","Disk yuvası","max_capacity_per_bay_tb","Disk başına TB");else r.skipValue();break;
                     case "poe":nested(r,specs,"ports","PoE port");break;
                     case "audio":nested(r,specs,"microphone","Mikrofon","two_way","Çift yönlü ses");break;
-                    case "connectivity":i.subCategory=connectivity(r);break;
+                    case "connectivity":connectivity=readValues(r);break;
+                    case "features":features=readValues(r);break;
                     case "markets":i.turkey=containsTurkey(r);break;
                     case "sources":i.source=firstSource(r);break;
                     default:r.skipValue();
@@ -128,7 +129,11 @@ final class Catalog {
             }
             r.endObject();
             String brand=canonical(i.brand);if(brand==null||i.model.isEmpty())continue;i.brand=brand;
-            if(i.subCategory.isEmpty())i.subCategory="IP kamera";
+            if(!recorder){
+                i.subCategory=classifyCamera(connectivity,features);
+                if(!connectivity.isEmpty())specs.put("Bağlantı",connectivity.replace("coax","Koaksiyel"));
+                if(connectivity.contains("coax")||connectivity.contains("analog"))specs.put("Video formatı",i.subCategory.replace("|","").replace(" kamera","").replace("|",", "));
+            }
             String type=translatedType(i.type);
             StringJoiner description=new StringJoiner(" • ");if(!type.isEmpty())description.add(type);
             for(Map.Entry<String,String> s:specs.entrySet())if(!s.getValue().isEmpty())description.add(s.getKey()+": "+s.getValue());
@@ -136,9 +141,23 @@ final class Catalog {
         }
         r.endArray();
     }
-    private static String connectivity(JsonReader r) throws IOException{
-        if(r.peek()!=JsonToken.BEGIN_ARRAY){r.skipValue();return "IP kamera";}
-        boolean wifi=false;r.beginArray();while(r.hasNext()){String v=value(r);if(v.equalsIgnoreCase("wifi")||v.equalsIgnoreCase("wi-fi"))wifi=true;}r.endArray();return wifi?"Wi-Fi kamera":"IP kamera";
+    private static String readValues(JsonReader r) throws IOException{
+        StringJoiner values=new StringJoiner(" ");
+        if(r.peek()==JsonToken.BEGIN_ARRAY){r.beginArray();while(r.hasNext()){String v=value(r);if(!v.isEmpty())values.add(v);}r.endArray();}
+        else {String v=value(r);if(!v.isEmpty())values.add(v);}
+        return values.toString().toLowerCase(Locale.ROOT);
+    }
+    private static String classifyCamera(String connectivity,String features){
+        String c=connectivity.toLowerCase(Locale.ROOT),f=features.toLowerCase(Locale.ROOT);
+        if(c.contains("coax")||c.contains("analog")){
+            ArrayList<String> formats=new ArrayList<>();
+            if(f.contains("ahd"))formats.add("AHD kamera");
+            if(f.matches(".*\\b(?:hd[- ]?)?tvi\\b.*"))formats.add("HD-TVI kamera");
+            if(f.matches(".*\\b(?:hd[- ]?)?cvi\\b.*"))formats.add("HD-CVI kamera");
+            if(f.matches(".*\\b(?:cvbs|pal|ntsc)\\b.*"))formats.add("Analog kamera");
+            StringJoiner out=new StringJoiner("|","|","|");for(String v:formats)out.add(v);return out.toString();
+        }
+        return c.contains("wifi")||c.contains("wi-fi")?"|Wi-Fi kamera|":"|IP kamera|";
     }
     private static String canonical(String s){for(String b:BRANDS)if(b.equalsIgnoreCase(s))return b;return null;}
     private static String value(JsonReader r) throws IOException {
