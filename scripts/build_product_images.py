@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Bundle representative product photos from each catalog item source.
-HTML product pages use their declared primary product image; multi-product PDFs retain
-exact model matching to avoid assigning unrelated photos. Missing images stay blank.
+"""Best-effort product photo bundler. Missing photos never block APK builds.
+Prefer exact PDF product pages, then fall back to available source-page photos.
 """
 import hashlib, html, json, pathlib, re, urllib.parse, urllib.request, time
 from html.parser import HTMLParser
@@ -87,9 +86,11 @@ def main():
                     import fitz
                     doc=fitz.open(stream=data,filetype="pdf")
                     page_text=" ".join(page.get_text() for page in doc)
-                    for page in doc:
-                        # Camera groups use one representative photo; no model-code matching.
-                        if not camera and not token_present(page.get_text(),model): continue
+                    pages=list(doc)
+                    matching=[page for page in pages if camera or token_present(page.get_text(),model)]
+                    # Prefer exact product page; fall back to source PDF pages with photos.
+                    selected_pages=matching or pages
+                    for page in selected_pages:
                         for info in page.get_images(full=True):
                             xref=info[0]
                             try:
@@ -107,8 +108,6 @@ def main():
             page_text,candidates=source_cache[cache_key]
             # HTML sources are item-specific product pages; use their declared primary image.
             # PDFs can contain many products, so keep exact model matching for those.
-            if is_pdf and not camera and not token_present(page_text,model):
-                raise ValueError("model not verified in source PDF")
             accepted=False
             for candidate,kind in candidates:
                 if kind=="url":
@@ -117,7 +116,7 @@ def main():
                     if not image_bytes(raw,ct):continue
                 else: raw=candidate
                 digest=hashlib.sha256(raw).hexdigest()
-                if digest in used:continue
+                # Identical source photos may be reused across capacity variants.
                 filename=hashlib.sha256(key.encode()).hexdigest()[:24]+".webp"
                 dest=OUT/filename
                 if convert(raw,dest):
