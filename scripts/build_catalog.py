@@ -8,6 +8,33 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGET = ROOT / "app/src/main/assets/catalog_seed.json"
 
 
+def photo(category, model, kind):
+    if category == "Kamera":
+        filename = {
+            "Kamera": "camera", "Dome kamera": "dome-camera",
+            "IP kamera": "ip-camera", "Wi-Fi kamera": "wifi-camera",
+        }[kind]
+    elif category == "HDD / SD":
+        filename = "hdd" if model.startswith("HDD ") else "sd-card"
+    elif category == "Aksesuar":
+        if model.startswith("Kare buat "):
+            filename = "square-junction-box"
+        elif model.startswith("Yuvarlak buat "):
+            filename = "round-junction-box"
+        else:
+            filename = {"BNC": "bnc", "Power jak": "power-jack",
+                        "BNC + Power jak set": "bnc-power-jack-set"}[model]
+    elif category == "PoE Switch":
+        filename = "poe-switch"
+    elif category == "Adaptör":
+        filename = "adapter"
+    elif category == "Kablo":
+        filename = {"Kamera kablosu": "camera-cable", "CAT6 kablo": "cat6-cable"}[model]
+    else:
+        return ""
+    return f"product_images/{filename}.webp"
+
+
 def item(category, model, spec="", kind="", subcategory="", megapixels=""):
     return {
         "brand": "",
@@ -21,6 +48,7 @@ def item(category, model, spec="", kind="", subcategory="", megapixels=""):
         "megapixels": megapixels,
         "photoModel": "",
         "photoBrand": "",
+        "imageAsset": photo(category, model, kind),
     }
 
 
@@ -56,6 +84,9 @@ def build():
 
     assert len(rows) == len({(r["category"], r["model"]) for r in rows})
     assert all(not r["brand"] and not r["photoBrand"] for r in rows)
+    photos = {r["imageAsset"] for r in rows if r["imageAsset"]}
+    assert len(photos) == 15 and sum(bool(r["imageAsset"]) for r in rows) == 76
+    assert all((TARGET.parent / path).is_file() for path in photos)
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(
         json.dumps({"updated": int(time.time() * 1000), "items": rows}, ensure_ascii=False, separators=(",", ":")),

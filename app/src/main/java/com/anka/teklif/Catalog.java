@@ -23,9 +23,9 @@ final class Catalog {
         String key(){return category+"|"+brand.toUpperCase(Locale.ROOT)+"|"+model.toUpperCase(Locale.ROOT);}
         String name(){return model;}
         String search(){return (name()+" "+spec+" "+category).toLowerCase(Locale.ROOT);}
-        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory).put("type",type).put("megapixels",megapixels).put("photoModel",photoModel).put("photoBrand",photoBrand);}
+        JSONObject json() throws JSONException {return new JSONObject().put("brand",brand).put("model",model).put("category",category).put("spec",spec).put("source",source).put("turkey",turkey).put("subCategory",subCategory).put("type",type).put("megapixels",megapixels).put("photoModel",photoModel).put("photoBrand",photoBrand).put("imageAsset",imageAsset);}
         static Item read(JSONObject o){
-            Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");i.type=o.optString("type");i.megapixels=o.optString("megapixels");i.photoModel=o.optString("photoModel");i.photoBrand=o.optString("photoBrand");
+            Item i=new Item();i.brand=o.optString("brand");i.model=o.optString("model");i.category=o.optString("category");i.spec=o.optString("spec");i.source=o.optString("source");i.turkey=o.optBoolean("turkey");i.subCategory=o.optString("subCategory");i.type=o.optString("type");i.megapixels=o.optString("megapixels");i.photoModel=o.optString("photoModel");i.photoBrand=o.optString("photoBrand");i.imageAsset=o.optString("imageAsset");
             if("Kamera".equals(i.category)){
                 if(i.subCategory.isEmpty())i.subCategory="|IP kamera|";
                 if(i.type.isEmpty()){String first=i.spec.split(" • ",2)[0].trim();if(first.toLowerCase(Locale.ROOT).endsWith("kamera"))i.type=first;}
