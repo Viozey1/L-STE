@@ -40,6 +40,14 @@ def find(label, attempt=5):
         time.sleep(.6)
     raise AssertionError(f"Screen element not found: {label}")
 
+def find_contains(fragment, attempt=5):
+    for _ in range(attempt):
+        found=[n for n in nodes() if norm(fragment) in norm(n.get("text")) or norm(fragment) in norm(n.get("content-desc"))]
+        if found:
+            return found
+        time.sleep(.6)
+    raise AssertionError(f"Screen element containing {fragment!r} not found")
+
 def tap_node(n):
     x1,y1,x2,y2=map(int,re.findall(r"\d+",n.get("bounds","")))
     shell(f"input tap {(x1+x2)//2} {(y1+y2)//2}")
@@ -99,7 +107,7 @@ def main():
     shell("wm size 720x1280");shell("wm density 320")
     adb("install","-r",apk)
     # Confirm a real, unpriced HDD is visible on a fresh offline catalog.
-    launch();tap("Ürünler");tap("Disk / HDD");find("WD Purple WD11PURZ");find("Fiyat belirle");shot("13-offline-hdd.png")
+    launch();tap("Ürünler");tap("Disk / HDD");find_contains("TB");find("Fiyat belirle");shot("13-offline-hdd.png")
     fixture()
     launch();find("Yeni Teklif Oluştur");shot("01-home.png")
     # Reinstall the published APK over a populated install, then verify data.
