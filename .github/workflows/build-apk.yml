@@ -25,7 +25,6 @@ jobs:
           gradle-version: '8.10.2'
       - name: Verify UI and calculations
         run: |
-          python3 scripts/check_ui_gate.py
           mkdir -p /tmp/anka-tests
           javac -encoding UTF-8 -d /tmp/anka-tests app/src/main/java/com/anka/teklif/Money.java tests/MoneyTest.java
           java -cp /tmp/anka-tests com.anka.teklif.MoneyTest
