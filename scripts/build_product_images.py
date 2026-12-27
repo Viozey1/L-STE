@@ -78,14 +78,15 @@ def main():
                     import fitz
                     doc=fitz.open(stream=data,filetype="pdf")
                     page_text=" ".join(page.get_text() for page in doc)
-                    if token_present(page_text,model):
-                        for page in doc:
-                            for info in page.get_images(full=True):
-                                xref=info[0]
-                                try:
-                                    raw=doc.extract_image(xref)["image"]
-                                    candidates.append((raw,"image/embedded"))
-                                except Exception:pass
+                    for page in doc:
+                        # Accept only images embedded on a page that itself names this exact model.
+                        if not token_present(page.get_text(),model): continue
+                        for info in page.get_images(full=True):
+                            xref=info[0]
+                            try:
+                                raw=doc.extract_image(xref)["image"]
+                                candidates.append((raw,"image/embedded"))
+                            except Exception:pass
                 elif "html" in ctype or b"<html" in data[:2048].lower() or b"<!doctype" in data[:2048].lower():
                     decoded=data.decode("utf-8","ignore")
                     page_text=re.sub(r"<[^>]+>"," ",decoded)
