@@ -70,7 +70,7 @@ final class AnkaUi {
             case "home":return false;
             case "wizard": if(step>0){collectStep(false);step--;wizard();}else confirm("Tekliften çıkılsın mı?","Kaydedilmemiş değişiklikler silinir.",()->{if(editing&&selected!=null)detail(selected);else home();});break;
             case "pdf":detail(selected);break;
-            case "detail":quotes();break;
+            case "detail":home();break;
             case "productEdit":products();break;
             case "customerEdit":customers();break;
             default:home();
@@ -211,11 +211,9 @@ final class AnkaUi {
         FrameLayout.LayoutParams logoParams=new FrameLayout.LayoutParams(-1,-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL);logoParams.topMargin=dp(10);hero.addView(logo,logoParams);
         FrameLayout.LayoutParams menu=new FrameLayout.LayoutParams(dp(46),dp(46),Gravity.START|Gravity.TOP);menu.leftMargin=dp(10);menu.topMargin=dp(6);hero.addView(square("menu","Ayarlar",this::settings),menu);
         LinearLayout content=column();pad(content,14,9);add(body,content);
-        int approved=0;
-        for(Quote q:data.quotes)if("Onaylandı".equals(q.status))approved++;
-        LinearLayout r=row();homeCell(r,homeStat("file","Toplam Teklif",String.valueOf(data.quotes.size()),BLUE),62);gap(r,10);homeCell(r,homeStat("check","Onaylanan",String.valueOf(approved),GREEN),62);add(content,r);gap(content,10);
-        View create=button("Yeni Teklif Oluştur","plus",true,()->newQuote(null));content.addView(create,new LinearLayout.LayoutParams(-1,dp(46)));gap(content,12);
-        r=row();homeCell(r,homeTile("users","Müşteriler",this::customers),64);gap(r,10);homeCell(r,homeTile("file","Teklifler",()->{quoteFilter="Tümü";quotes();}),64);gap(r,10);homeCell(r,homeTile("chart","Raporlar",this::reports),64);add(content,r);
+        if(data.quotes.isEmpty())add(content,empty("Henüz teklif oluşturulmadı.",null,null));
+        else for(Quote q:data.quotes){add(content,quoteCard(q));gap(content,10);}
+        footer(button("Yeni Teklif Oluştur","plus",true,()->newQuote(null)));
     }
     private void homeCell(LinearLayout r,View child,int height){r.addView(child,new LinearLayout.LayoutParams(0,dp(height),1));}
     private View homeStat(String icon,String caption,String value,int color){
@@ -450,14 +448,17 @@ final class AnkaUi {
         begin("quotes","Teklifler");chips(body,new String[]{"Tümü","Bekliyor","Onaylandı","Reddedildi"},quoteFilter,x->{quoteFilter=x;quotes();});LinearLayout list=column();search(body,"Teklif veya müşteri ara...",q->renderQuotes(list,q));add(body,list);renderQuotes(list,"");footer(button("Yeni Teklif","plus",true,()->newQuote(null)));
     }
     private void renderQuotes(LinearLayout list,String query){
-        list.removeAllViews();for(Quote q:data.quotes){if(!("Tümü".equals(quoteFilter)||q.status.equals(quoteFilter))||!matches(q.customer+" "+q.number,query))continue;LinearLayout b=column();card(b);LinearLayout r=row();weight(r,text(q.number,18,TEXT,true));r.addView(badge(q.status,statusColor(q.status)));add(b,r);gap(b,10);pair(b,q.customer,Money.format(q.total()),TEXT,true);add(b,text(date(q.created),12,MUTED,false));click(b,()->detail(q));add(list,b);gap(list,10);}
+        list.removeAllViews();for(Quote q:data.quotes){if(!("Tümü".equals(quoteFilter)||q.status.equals(quoteFilter))||!matches(q.customer+" "+q.number,query))continue;add(list,quoteCard(q));gap(list,10);}
         if(list.getChildCount()==0)add(list,empty("Henüz bu filtrede teklif yok.",null,null));
+    }
+    private View quoteCard(Quote q){
+        LinearLayout b=column();card(b);LinearLayout r=row();weight(r,text(q.number,18,TEXT,true));r.addView(badge(q.status,statusColor(q.status)));add(b,r);gap(b,10);pair(b,q.customer,Money.format(q.total()),TEXT,true);add(b,text(date(q.created),12,MUTED,false));click(b,()->detail(q));return b;
     }
     private int statusColor(String state){return "Onaylandı".equals(state)?GREEN:"Reddedildi".equals(state)?0xffff8990:GOLD;}
     private String date(long time){return new SimpleDateFormat("dd.MM.yyyy",Money.TR).format(new Date(time));}
     private void detail(Quote q){
         selected=q;begin("detail","Teklif Detayı");
-        headerAction("more","Teklif işlemleri",()->choose(q.number,new String[]{"Teklif bilgileri","Tahmini kâr (özel)","Teklifi sil"},i->{if(i==0)message("Teklif Bilgileri","Geçerlilik: "+q.validity+" gün"+(q.address.isEmpty()?"":"\nAdres: "+q.address)+(q.notes.isEmpty()?"":"\nNot: "+q.notes));else if(i==1)message("Tahmini Kâr",Money.format(q.profit()));else confirm("Teklif silinsin mi?","Bu işlem geri alınamaz.",()->{data.quotes.remove(q);if(saved())quotes();});}));
+        headerAction("more","Teklif işlemleri",()->choose(q.number,new String[]{"Teklif bilgileri","Tahmini kâr (özel)","Teklifi sil"},i->{if(i==0)message("Teklif Bilgileri","Geçerlilik: "+q.validity+" gün"+(q.address.isEmpty()?"":"\nAdres: "+q.address)+(q.notes.isEmpty()?"":"\nNot: "+q.notes));else if(i==1)message("Tahmini Kâr",Money.format(q.profit()));else confirm("Teklif silinsin mi?","Bu işlem geri alınamaz.",()->{data.quotes.remove(q);if(saved())home();});}));
         LinearLayout b=row();card(b);b.setMinimumHeight(dp(48));weight(b,text(q.number,21,TEXT,true));View status=badge(q.status,statusColor(q.status));click(status,()->choose("Teklif Durumu",new String[]{"Bekliyor","Onaylandı","Reddedildi"},i->{q.status=new String[]{"Bekliyor","Onaylandı","Reddedildi"}[i];if(saved())detail(q);}));b.addView(status);add(body,b);gap(body,12);
         quoteInfo(q,true);gap(body,12);LinearLayout r=row();weight(r,tile("file","PDF",()->pdf(q)));gap(r,12);weight(r,tile("share","Paylaş",()->share(q)));gap(r,12);weight(r,tile("edit","Düzenle",()->newQuote(q)));add(body,r);
     }
