@@ -268,6 +268,8 @@ final class AnkaUi {
         },"anka-catalog-download").start();
     }
     private void connectCatalogList(LinearLayout list,boolean inWizard){
+        String selectedCategory=inWizard?wizardCategory:productCategory;
+        if("İşçilik".equals(selectedCategory)){add(body,list);showLaborPrice(list,inWizard);return;}
         final String[] query={""};
         if((!inWizard&&productSearchOpen)||inWizard)search(body,"Marka, model veya ürün ara...",q->{query[0]=q;catalogLimit=CATALOG_PAGE;if(catalogRedraw!=null)catalogRedraw.run();});
         if(inWizard)chips(body,cats(),wizardCategory,c->{wizardCategory=c;wizardCameraSubcategory="Tümü";wizard();});
@@ -275,6 +277,26 @@ final class AnkaUi {
         add(body,list);
         catalogRedraw=()->{if(inWizard)renderWizardProducts(list,query[0]);else renderProducts(list,query[0]);};
         catalogRedraw.run();requestCatalog(false);
+    }
+    private void showLaborPrice(LinearLayout list,boolean inWizard){
+        list.removeAllViews();
+        EditText price=field("İşçilik fiyatı (₺)","",DEC,list);
+        add(list,button(inWizard?"Teklife Ekle":"Kaydet","check",true,()->{
+            try{
+                long amount=Money.parse(value(price));
+                if(amount<=0)throw new IllegalArgumentException();
+                Product labor=null;
+                for(Product p:data.products)if("İşçilik".equals(p.category)){labor=p;break;}
+                if(labor==null){labor=new Product();labor.id="labor:default";labor.name="İşçilik";labor.category="İşçilik";data.products.add(labor);}
+                long old=labor.price;labor.price=amount;labor.cost=0;
+                if(inWizard){
+                    Line line=draftLine(labor.id);
+                    if(line==null){line=Line.from(labor);line.qty=1;draft.lines.add(line);}else line.price=amount;
+                    refreshWizardAmount();wizard();
+                }else if(saved())products();
+                else labor.price=old;
+            }catch(RuntimeException ex){toast("İşçilik fiyatını kontrol edin.");}
+        }));
     }
     private Product catalogProduct(Catalog.Item item){
         for(Product p:data.products)if(item.key().equals(p.catalogKey))return p;return null;
