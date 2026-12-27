@@ -89,7 +89,6 @@ final class Catalog {
         }
         ArrayList<Item> sorted=new ArrayList<>(items.values());
         sorted.sort(Comparator.comparing((Item i)->!i.turkey).thenComparing(i->i.brand).thenComparing(i->i.model));
-        if(sorted.size()<5000)throw new IOException("Katalog eksik.");
         long now=System.currentTimeMillis();
         List<Item> merged=withAccessories(groupCameras(sorted));attachImages(merged);return new Snapshot(merged,now);
     }
@@ -99,12 +98,11 @@ final class Catalog {
             if(!"Kamera".equals(original.category)||("Genel".equals(original.brand)&&!original.photoModel.isEmpty())){
                 grouped.putIfAbsent(original.key(),original);continue;
             }
-            StringJoiner connection=new StringJoiner(" / ");
-            for(String part:original.subCategory.split("\\|"))if(!part.isEmpty())connection.add(part.replace(" kamera",""));
             String mp=original.megapixels==null?"":original.megapixels.trim();
             if(mp.toLowerCase(Locale.ROOT).endsWith("mp"))mp=mp.substring(0,mp.length()-2).trim();
             String kind=original.type==null||original.type.isEmpty()?"Genel kamera":original.type;
-            String model=(connection.length()==0?"IP":connection.toString())+" "+kind+" • "+(mp.isEmpty()?"MP bilgisi belirtilmemiş":mp+" MP");
+            if(mp.isEmpty())continue;
+            String model=kind+" • "+mp+" MP";
             Item item=new Item();item.brand="Genel";item.model=model;item.category="Kamera";item.type=kind;
             item.megapixels=mp;item.subCategory=original.subCategory;item.source=original.source;
             item.photoModel=original.model;item.photoBrand=original.brand;item.turkey=original.turkey;
